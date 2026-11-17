@@ -259,6 +259,18 @@ window.COURS = {
         { id: "pipes", title: "Pipes, processus, scripts bash et SSH", badge: "Module 2", desc: "Redirections, filtres de texte, processus, systemd, scripts robustes, cron, clés SSH.", file: "matieres/linux/md/1-pipes-processus-ssh.md" },
       ],
     },
+    {
+      code: "API",
+      name: "APIs REST & FastAPI",
+      emoji: "🔌",
+      color: "#8b5cf6",
+      desc: "HTTP, méthodes et codes de statut, conception REST, puis FastAPI : validation Pydantic, documentation automatique, authentification et service d'un modèle de ML testé.",
+      tags: ["HTTP", "REST", "FastAPI", "Pydantic", "ML en production"],
+      modules: [
+        { id: "http-rest", title: "HTTP et conception d'une API REST", badge: "Module 1", desc: "Requêtes et réponses, méthodes, idempotence, codes de statut, ressources, pagination, versions.", file: "matieres/api/md/0-http-rest.md" },
+        { id: "fastapi", title: "FastAPI — de la route au modèle de ML en production", badge: "Module 2", desc: "Routes typées, Pydantic, dépendances, clé d'API et JWT, servir un Pipeline, tests.", file: "matieres/api/md/1-fastapi-ml.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
