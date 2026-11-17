@@ -37,9 +37,10 @@ Deux types de chaînes, souvent source de confusion :
 ```rust
 let s: String = String::from("hello");
 let vue: &str = &s;              // emprunt -> &str
+let f = format!("{vue} !");      // format! emprunte : s reste utilisable
 let litt: &str = "monde";        // les littéraux sont des &str
 let concat = s + " " + litt;     // + consomme s (move) et emprunte le reste
-let f = format!("{vue} !");      // format! n'emprunte pas destructivement
+// println!("{vue}");            // ERREUR E0505 : s a été déplacée, vue ne peut plus servir
 ```
 
 ::: why Le « pourquoi » de Rust

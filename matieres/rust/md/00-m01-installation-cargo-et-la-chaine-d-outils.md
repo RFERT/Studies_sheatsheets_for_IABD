@@ -88,6 +88,148 @@ En Python, un script `hello.py` s’exécute directement avec `python hello.py`,
 Ne confonds pas **debug** et **release**. Par défaut `cargo run` compile en mode debug : le binaire est lent et gros mais compile vite et garde les vérifications de débordement. Pour mesurer les performances, utilise toujours `--release`.
 :::
 
+## Approfondissement — ce qui se passe vraiment
+
+### Du code source au binaire : le pipeline de compilation
+
+Comprendre le pipeline explique pourquoi Rust compile « lentement » mais attrape autant de bugs :
+
+```
+main.rs ──parse──► AST ──expansion des macros──► HIR ──typage, traits──►
+MIR ──borrow checker, optimisations──► LLVM IR ──LLVM──► code machine ──édition de liens──► binaire
+```
+
+| Étape | Ce qui est vérifié / produit |
+| --- | --- |
+| Expansion | `println!`, `vec!`, `#[derive]` sont **réécrits** en code Rust ordinaire |
+| HIR | résolution des noms, **inférence de types**, résolution des traits |
+| MIR | représentation simplifiée sur laquelle tourne le **borrow checker** |
+| LLVM | optimisations agressives (inlining, vectorisation) — l'essentiel du temps en `--release` |
+
+`cargo check` s'arrête **après le MIR** : tu as toutes les erreurs de types et d'emprunts, sans payer LLVM. C'est pour cela qu'il est 3 à 10 fois plus rapide qu'un `build`.
+
+::: def Crate, package, dépendance
+Un **crate** est l'unité de compilation (un binaire ou une bibliothèque). Un **package** est un dossier avec un `Cargo.toml` qui contient un ou plusieurs crates. Les dépendances téléchargées depuis **crates.io** sont aussi des crates : elles sont compilées **depuis les sources** sur ta machine (puis mises en cache dans `target/`).
+:::
+
+### Anatomie d'un `Cargo.toml`
+
+```toml
+[package]
+name = "analyse_logs"
+version = "0.1.0"        # SemVer : MAJEUR.MINEUR.CORRECTIF
+edition = "2021"         # édition du langage (2015, 2018, 2021, 2024)
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }  # fonctionnalités optionnelles
+regex = "1"
+
+[dev-dependencies]       # uniquement pour les tests/benchmarks
+proptest = "1"
+
+[profile.release]
+lto = true               # optimisation à l'édition de liens (binaire plus rapide)
+```
+
+::: info Les exigences de version (SemVer « caret »)
+`regex = "1.10.2"` ne veut **pas** dire « exactement 1.10.2 » : c'est `^1.10.2`, soit « ≥ 1.10.2 et < 2.0.0 » (toute version compatible). Pour les versions `0.x`, le mineur compte comme majeur : `"0.8"` = « ≥ 0.8.0 et < 0.9.0 ». La version **exacte** effectivement utilisée est figée dans `Cargo.lock` ; `cargo update` la fait avancer dans les bornes autorisées.
+:::
+
+::: tip Faut-il versionner `Cargo.lock` ?
+Oui, en règle générale. Depuis 2023, l'équipe Cargo recommande de le commiter **aussi pour les bibliothèques** (builds reproductibles en CI) ; pour un binaire, c'est indispensable. Il n'est jamais utilisé par les crates qui *dépendent* de ta bibliothèque : eux résolvent leurs propres versions.
+:::
+
+### Debug vs release : ce qui change réellement
+
+| Profil | Commande | `opt-level` | Débordement d'entier | Usage |
+| --- | --- | --- | --- | --- |
+| `dev` | `cargo build` / `run` | 0 | **panique** | développement, débogage |
+| `release` | `cargo build --release` | 3 | **boucle** (wrapping) | mesures, production |
+
+Les binaires vont dans `target/debug/` et `target/release/`. Un écart de vitesse de ×10 à ×50 entre les deux est courant : **ne mesure jamais** les performances en debug.
+
+### Lire une erreur du compilateur
+
+Le compilateur Rust est réputé pour ses messages : apprends à les lire en entier, ils contiennent souvent **la correction**.
+
+```text
+error[E0384]: cannot assign twice to immutable variable `x`
+ --> src/main.rs:3:5
+  |
+2 |     let x = 5;
+  |         - first assignment to `x`
+3 |     x = 6;
+  |     ^^^^^ cannot assign twice to immutable variable
+  |
+help: consider making this binding mutable
+  |
+2 |     let mut x = 5;
+  |         +++
+```
+
+1. Le **code d'erreur** (`E0384`) : `rustc --explain E0384` affiche une explication longue avec exemples.
+2. La **position** `fichier:ligne:colonne`.
+3. Les **étiquettes** (`-` et `^^^`) relient plusieurs endroits du code : ici la cause et le symptôme.
+4. Le **help** propose un correctif (les `+++` indiquent le texte à ajouter).
+
+::: warn Piège fréquent
+Ne corrige pas la **dernière** erreur affichée en premier : une seule erreur de type en amont peut en provoquer dix en cascade. Corrige **la première**, relance `cargo check`, recommence.
+:::
+
+### Toolchains, éditions et outils annexes
+
+- **Canaux** : `stable` (nouvelle version toutes les **6 semaines**), `beta`, `nightly` (fonctionnalités expérimentales). `rustup toolchain install nightly`, `cargo +nightly build`.
+- **Épingler une version** pour un projet : un fichier `rust-toolchain.toml` à la racine (`[toolchain]` puis `channel = "1.85"`).
+- **Éditions** : elles permettent des changements incompatibles (nouveaux mots-clés…) **sans** casser l'écosystème : des crates d'éditions différentes se lient sans problème. `cargo fix --edition` aide à migrer.
+- `cargo doc --open` : génère la documentation HTML de ton projet **et de toutes tes dépendances**, consultable hors ligne.
+- `cargo tree` : arbre des dépendances (utile pour repérer les doublons de versions).
+- `cargo install ripgrep` : installe un binaire publié sur crates.io dans `~/.cargo/bin`.
+
+::: py Comparaison Python / C / Java
+- **Python** : `pip` + `venv` + `pyproject.toml` + `pytest` + `black` + `ruff` = une demi-douzaine d'outils à assembler. En Rust, **Cargo** fait tout, de façon standardisée : chaque projet Rust se construit avec `cargo build`.
+- **C/C++** : pas de gestionnaire de paquets standard (Make, CMake, vcpkg, Conan…). Ajouter une bibliothèque en C est un projet ; en Rust, c'est une ligne.
+- **Java** : Maven/Gradle sont l'équivalent le plus proche, mais Java compile vers du bytecode exécuté par une JVM (JIT, GC). Rust produit un **exécutable natif autonome**, sans runtime à installer.
+:::
+
+::: exo Exercice A — Lire un manifeste
+Voici un extrait de `Cargo.toml` :
+
+```toml
+[dependencies]
+rand = "0.8.5"
+serde = { version = "1.0.190", features = ["derive"] }
+[dev-dependencies]
+criterion = "0.5"
+```
+
+1. Quelle plage de versions de `rand` est acceptée ? Cargo peut-il choisir `0.9.0` ?
+2. Même question pour `serde` : `1.0.215` est-elle acceptable ? et `2.0.0` ?
+3. `criterion` sera-t-il compilé dans le binaire livré par `cargo build --release` ?
+4. Ton collègue obtient une version de `rand` différente de la tienne. Quel fichier aurait dû être versionné ?
+
+?? Voir la correction
+1. `"0.8.5"` = `^0.8.5` → **≥ 0.8.5 et < 0.9.0**. Pour les versions `0.x`, un changement de mineur est considéré comme cassant : `0.9.0` est **refusée**.
+2. `^1.0.190` → **≥ 1.0.190 et < 2.0.0** : `1.0.215` est acceptée, `2.0.0` non (changement majeur = API potentiellement incompatible). `features = ["derive"]` active en plus le code optionnel des macros `#[derive(Serialize, Deserialize)]`.
+3. **Non** : les `dev-dependencies` ne servent qu'aux tests, exemples et benchmarks (`cargo test`, `cargo bench`).
+4. **`Cargo.lock`** : il fige la version exacte résolue de chaque dépendance (transitive comprise). Sans lui, chacun résout « la plus récente compatible » au moment du build.
+:::
+
+::: exo Exercice B — Quelle commande ?
+Pour chaque situation, donne la commande Cargo la plus adaptée :
+1. Tu tapes du code et veux savoir au plus vite s'il compile.
+2. Tu veux comparer la vitesse de deux algorithmes.
+3. Tu veux voir pourquoi `syn` est compilé deux fois en versions différentes.
+4. Tu ne comprends pas l'erreur `E0502`.
+5. Tu veux que tout le code de l'équipe ait la même mise en forme, vérifiée en CI.
+
+?? Voir la correction
+1. `cargo check` — analyse complète (types, emprunts) sans génération de code.
+2. `cargo run --release` (ou un benchmark `cargo bench`) — jamais en debug, où l'absence d'optimisation fausse tout.
+3. `cargo tree` (par exemple `cargo tree -d` pour n'afficher que les doublons).
+4. `rustc --explain E0502`.
+5. `cargo fmt` en local, et `cargo fmt --check` en CI (échoue si un fichier n'est pas formaté). On y ajoute souvent `cargo clippy -- -D warnings`.
+:::
+
 ## Quiz d'entraînement
 
 ::: quiz Quiz 1

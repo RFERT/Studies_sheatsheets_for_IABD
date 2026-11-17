@@ -93,6 +93,253 @@ exemple: fonction
 Passer par valeur, c'est un **move** : le paramètre devient propriétaire et libère le tas à la fin de la fonction. Repère l'étape où `s` devient inutilisable dans `main`, puis demande-toi comment l'éviter (`&s`, ou renvoyer la valeur).
 :::
 
+## Approfondissement — ownership en profondeur
+
+### Le modèle mental : « qui libère ? »
+
+Tout langage doit répondre à la question : **quand la mémoire d'une valeur est-elle rendue ?**
+
+| Langage | Réponse | Coût / risque |
+| --- | --- | --- |
+| C | le programmeur appelle `free` | fuites, double free, use-after-free |
+| C++ moderne | destructeurs (RAII) + pointeurs intelligents | règles complexes, copies implicites |
+| Java, Go | un **ramasse-miettes** (GC) parcourt la mémoire | pauses, surconsommation, pas de destruction déterministe |
+| Python | comptage de références + GC pour les cycles | coût à chaque affectation, GIL |
+| **Rust** | le **propriétaire unique**, à la fin de sa portée, **vérifié à la compilation** | courbe d'apprentissage |
+
+L'idée-clé : l'endroit où la mémoire est libérée est **connu statiquement**. Le compilateur insère lui-même l'appel à `drop` au bon endroit, exactement comme tu l'aurais fait à la main en C — mais sans jamais oublier ni doubler.
+
+### Observer les `drop` : ordre et RAII
+
+```rust
+struct Bruyant(&'static str);
+
+impl Drop for Bruyant {
+    fn drop(&mut self) {
+        println!("drop {}", self.0);
+    }
+}
+
+fn main() {
+    let _a = Bruyant("a");
+    let b = Bruyant("b");
+    {
+        let _c = Bruyant("c");
+        println!("fin du bloc");
+    }                          // _c sort de portée ici
+    let d = b;                 // move : rien n'est libéré, d devient propriétaire
+    drop(d);                   // libération anticipée explicite
+    let _ = Bruyant("e");      // `_` ne lie RIEN : la valeur est droppée immédiatement
+    println!("fin de main");
+}                              // _a droppé en dernier
+```
+
+Sortie :
+
+```text
+fin du bloc
+drop c
+drop b
+drop e
+fin de main
+drop a
+```
+
+::: def RAII (Resource Acquisition Is Initialization)
+La ressource est acquise à la création de la valeur et **libérée dans son `drop`**. En Rust, ce n'est pas seulement la mémoire : un `File` se ferme, un verrou `MutexGuard` se relâche, une connexion se termine — automatiquement, à la fin de la portée du propriétaire, même en cas d'erreur propagée par `?` ou de panique. C'est l'équivalent garanti du `with open(...)` de Python… sans avoir à écrire le `with`.
+:::
+
+::: warn Piège fréquent
+`let _ = valeur;` et `let _x = valeur;` ne font **pas** la même chose : `_` est un motif qui ne lie rien, la valeur temporaire est donc détruite immédiatement ; `_x` est une vraie variable (le `_` initial ne fait que taire l'avertissement « unused »), détruite en fin de portée. Avec un verrou (`let _ = mutex.lock()`), la première forme relâche le verrou tout de suite — bug subtil.
+:::
+
+### Où se produisent les moves ?
+
+Un move a lieu à **chaque** transfert d'une valeur non-`Copy` :
+
+```rust
+fn consomme(s: String) -> usize { s.len() }
+
+fn main() {
+    let a = String::from("un");
+    let b = a;                         // 1) affectation
+    let n = consomme(b);               // 2) passage en argument
+    let v = vec![String::from("x")];   // 3) construction d'une collection
+    for s in v {                       // 4) for sur la collection elle-même (into_iter)
+        println!("{s}");
+    }
+    // println!("{v:?}");              // E0382 : v a été consommé par le for
+    println!("{n}");
+}
+```
+
+Mécaniquement, un move est une **copie bit à bit** de la partie sur la pile (pour une `String` : 24 octets — pointeur, longueur, capacité) suivie de l'**invalidation statique** de la source. Aucune donnée du tas n'est touchée : un move est toujours bon marché, quelle que soit la taille de la chaîne.
+
+::: warn Erreur de compilation typique — move dans une boucle
+```rust
+fn consomme(s: String) {}
+
+fn main() {
+    let s = String::from("x");
+    for _ in 0..2 {
+        consomme(s);   // ❌ ne compile pas : E0382 value moved here, in previous iteration of loop
+    }
+}
+```
+À la deuxième itération, `s` a déjà été donnée. Solutions selon l'intention : emprunter (`fn consomme(s: &str)`), cloner à chaque tour (`consomme(s.clone())`), ou déplacer l'appel hors de la boucle.
+:::
+
+### Moves partiels et sortir une valeur d'une collection
+
+```rust
+struct Personne {
+    nom: String,
+    age: u32,
+}
+
+fn main() {
+    let p = Personne { nom: String::from("Ada"), age: 36 };
+    let nom = p.nom;              // move PARTIEL : seul le champ nom est déplacé
+    println!("{} {}", nom, p.age);   // p.age reste utilisable (u32 est Copy)
+    // let q = p;                 // E0382 : use of partially moved value: `p`
+}
+```
+
+```rust
+fn main() {
+    let v = vec![String::from("a"), String::from("b")];
+    // let s = v[0];              // E0507 : cannot move out of index of `Vec<String>`
+    let r = &v[0];                // 1) emprunter (le plus courant)
+    let c = v[0].clone();         // 2) copier explicitement
+    let mut v = v;
+    let premier = std::mem::take(&mut v[0]);   // 3) prendre en laissant String::new() à la place
+    let dernier = v.pop();                      // 4) retirer de la collection -> Option<String>
+    println!("{c} {premier} {dernier:?} {:?}", v);   // a a Some("b") [""]
+}
+```
+
+::: why Le « pourquoi » de Rust
+Pourquoi `let s = v[0];` est-il interdit ? Si on déplaçait l'élément, le `Vec` contiendrait un « trou » : une case dont il croit encore posséder la `String` et qu'il libérerait à son propre `drop` → double free. Rust refuse donc de déplacer **hors** d'une référence ou d'un index (E0507), et propose des opérations qui laissent la collection dans un état valide : `remove`, `pop`, `swap_remove`, `std::mem::take` (remplace par `Default`) ou `std::mem::replace` (remplace par la valeur de ton choix).
+:::
+
+::: viz ownership clone() : deux propriétaires, deux tampons
+exemple: clone
+Compare avec le scénario « move » plus haut : ici `clone()` alloue un **second** tampon sur le tas. Chaque variable possède le sien, et la fin de portée libère les deux, dans l'ordre inverse de déclaration.
+:::
+
+### `Copy` vs `Clone`
+
+| | `Copy` | `Clone` |
+| --- | --- | --- |
+| Déclenchement | **implicite** (affectation, argument) | **explicite** : `.clone()` |
+| Coût | copie bit à bit, toujours bon marché | quelconque (peut allouer, O(n)) |
+| Condition | tous les champs `Copy`, et **pas** de `Drop` | aucune |
+| Exemples | entiers, `f64`, `bool`, `char`, `&T`, tuples/tableaux de `Copy` | `String`, `Vec<T>`, `HashMap`… |
+
+```rust
+#[derive(Debug, Clone, Copy)]   // Copy exige aussi Clone
+struct Point { x: f64, y: f64 }
+
+fn main() {
+    let a = Point { x: 1.0, y: 2.0 };
+    let b = a;                  // copie implicite : a reste valide
+    println!("{a:?} {b:?}");
+}
+```
+
+::: warn Erreur de compilation typique
+`#[derive(Clone, Copy)] struct Nom { s: String }` → **E0204** *the trait `Copy` cannot be implemented for this type* : `String` possède un tampon sur le tas, la copier bit à bit créerait deux propriétaires du même tampon. Un `&mut T` n'est jamais `Copy` non plus (ce serait deux emprunts exclusifs).
+:::
+
+### Rendre la propriété : le style « consommer et renvoyer »
+
+```rust
+fn ajouter_signature(mut texte: String) -> String {
+    texte.push_str("\n-- Ada");   // on possède texte : on peut le modifier
+    texte                          // et on rend la propriété à l'appelant
+}
+
+fn main() {
+    let lettre = String::from("Bonjour");
+    let lettre = ajouter_signature(lettre);   // move aller, move retour (shadowing)
+    println!("{lettre}");
+}
+```
+
+Ce style est idiomatique pour les **transformations** (et pour les *builders*, Module 7) ; pour une simple lecture, on préfère emprunter (`&str`), ce qui évite tout aller-retour.
+
+::: exo Exercice A — Prédire l'ordre des drops
+Quelle est la sortie exacte ?
+
+```rust
+struct T(u8);
+impl Drop for T {
+    fn drop(&mut self) { println!("drop {}", self.0); }
+}
+
+fn fabrique(n: u8) -> T {
+    let _tmp = T(n * 10);
+    T(n)
+}
+
+fn main() {
+    let x = fabrique(1);
+    let v = vec![T(2), T(3)];
+    let y = T(4);
+    drop(x);
+    println!("milieu");
+}
+```
+
+?? Voir la correction
+```text
+drop 10
+drop 1
+milieu
+drop 4
+drop 2
+drop 3
+```
+
+- Dans `fabrique(1)`, `_tmp` (10) est locale : droppée à la fin de la fonction. La valeur `T(1)` est **renvoyée** (move vers `x`), donc pas droppée.
+- `drop(x)` libère 1 immédiatement, avant « milieu ».
+- En fin de `main`, les variables sont droppées dans l'ordre **inverse de déclaration** : `y` (4) d'abord, puis `v`. Un `Vec` droppe ses éléments dans l'ordre **de l'index** (2 puis 3). `x`, déjà déplacée dans `drop`, n'est pas libérée une seconde fois.
+:::
+
+::: exo Exercice B — Corriger sans `clone`
+Ce code ne compile pas. Explique l'erreur puis corrige-le **sans aucun `clone`** en changeant la signature de `compter_voyelles`.
+
+```rust
+fn compter_voyelles(s: String) -> usize {
+    s.chars().filter(|c| "aeiouy".contains(*c)).count()
+}
+
+fn main() {
+    let mot = String::from("ownership");
+    let n = compter_voyelles(mot);
+    println!("{mot} contient {n} voyelles");   // ❌ ne compile pas
+}
+```
+
+?? Voir la correction
+Erreur **E0382** *borrow of moved value: `mot`* : `compter_voyelles` prend la `String` **par valeur**, donc `mot` y est déplacé puis libéré à la fin de la fonction. La fonction ne fait que **lire** : elle doit emprunter.
+
+```rust
+fn compter_voyelles(s: &str) -> usize {
+    s.chars().filter(|c| "aeiouy".contains(*c)).count()
+}
+
+fn main() {
+    let mot = String::from("ownership");
+    let n = compter_voyelles(&mot);   // &String se convertit automatiquement en &str
+    println!("{mot} contient {n} voyelles");   // ownership contient 3 voyelles
+    println!("{}", compter_voyelles("littéral aussi"));   // &str marche directement
+}
+```
+
+Prendre `&str` plutôt que `&String` est l'idiome : la fonction accepte alors une `String` empruntée **et** un littéral (« deref coercion » `&String → &str`). Les voyelles de « ownership » sont `o`, `e`, `i` → 3.
+:::
+
 ## Quiz d'entraînement
 
 ::: exo Quiz 1

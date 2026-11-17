@@ -1533,7 +1533,30 @@
       [5, [["main", [["s", "#1", "moved"]]], ["prend", [["t", "#1"]]]], [["#1", '"hey"']], "Passer par valeur = <b>move</b> : le paramètre t devient propriétaire. Un nouveau cadre de pile est créé pour prend."],
       [2, [["main", [["s", "#1", "moved"]]]], [["#1", '"hey"', "freed"]], "Au retour de prend, t sort de portée → <b>drop</b> : le tas est libéré. Pour garder s, passer <code>&s</code> (emprunt) ou renvoyer la String."],
       [3, [["main", [["s", "#1", "moved"]]]], [["#1", '"hey"', "freed"]], "Utiliser s ici → <b>E0382</b> : elle a été déplacée dans prend.", 1],
-      [4, [["main", []]], [["#1", '"hey"', "freed"]], "Fin de main : s étant déplacée, il n'y a rien à libérer."]]]
+      [4, [["main", []]], [["#1", '"hey"', "freed"]], "Fin de main : s étant déplacée, il n'y a rien à libérer."]]],
+    mutref: ["Emprunt exclusif &mut T", [
+      'let mut s = String::from("ab");', "let r = &mut s;", 'r.push_str("c");', '// println!("{s}");  ← E0502', 'println!("{r}");', "s.push('d');", "}"], [
+      [0, [["main", [["s", "#1"]]]], [["#1", '"ab"']], "s possède le tampon « ab ». Elle est déclarée <code>mut</code> : condition nécessaire pour prêter en écriture."],
+      [1, [["main", [["s", "#1"], ["r", "&mut s"]]]], [["#1", '"ab"']], "<b>r = &mut s</b> : un emprunt <b>exclusif</b>. Tant que r sert, <b>personne d'autre</b> — pas même s — ne peut lire ni écrire la valeur."],
+      [2, [["main", [["s", "#1"], ["r", "&mut s"]]]], [["#1", '"abc"']], "On modifie à travers r : le tas change, s reste propriétaire."],
+      [3, [["main", [["s", "#1"], ["r", "&mut s"]]]], [["#1", '"abc"']], "Lire s ici alors que r sert encore après → <b>E0502</b> (lecture pendant un emprunt mutable). Un seul accès à la fois : c'est l'invariant « aliasing XOR mutation ».", 1],
+      [4, [["main", [["s", "#1"], ["r", "&mut s"]]]], [["#1", '"abc"']], "Dernière utilisation de r : l'emprunt exclusif se termine (NLL)."],
+      [5, [["main", [["s", "#1"]]]], [["#1", '"abcd"']], "s retrouve tous ses droits et peut à nouveau être modifiée directement."],
+      [6, [["main", []]], [["#1", '"abcd"', "freed"]], "Fin de portée : s est libérée, une seule fois."]]],
+    dangle: ["Référence pendouillante (E0106/E0515)", [
+      "fn main() {", "    let r = pendouille();     // refusé", "}", "fn pendouille() -> &String {   // E0106", '    let s = String::from("x");', "    &s                          // E0515", "}   // s est libérée ici"], [
+      [1, [["main", [["r", "?"]]]], [], "main appelle pendouille() et veut recevoir une référence."],
+      [4, [["main", [["r", "?"]]], ["pendouille", [["s", "#1"]]]], [["#1", '"x"']], "Un nouveau cadre de pile : s est <b>locale</b> à pendouille et possède « x » sur le tas."],
+      [5, [["main", [["r", "?"]]], ["pendouille", [["s", "#1"]]]], [["#1", '"x"']], "On voudrait renvoyer <code>&s</code>, une référence vers une variable locale…", 1],
+      [6, [["main", [["r", "&#1"]]]], [["#1", '"x"', "freed"]], "… mais à la fin de la fonction, s est <b>droppée</b> : r pointerait vers de la mémoire libérée (<i>use-after-free</i> en C). Rust refuse : <b>E0106</b> (aucune entrée d'où emprunter) puis <b>E0515</b>. Solution : renvoyer la <code>String</code> elle-même (move vers l'appelant).", 1]]],
+    rc: ["Rc<T> : plusieurs propriétaires", [
+      'let a = Rc::new(String::from("data"));', "let b = Rc::clone(&a);", "{", "    let c = Rc::clone(&a);", "}                       // c droppé", "drop(a);", "}                       // b droppé"], [
+      [0, [["main", [["a", "#1"]]]], [["#1", '"data"  strong=1']], "<code>Rc::new</code> place la String <b>et un compteur</b> sur le tas. a est un pointeur vers ce bloc."],
+      [1, [["main", [["a", "#1"], ["b", "#1"]]]], [["#1", '"data"  strong=2']], "<b>Rc::clone</b> ne copie pas « data » : il incrémente le compteur. a et b sont deux propriétaires <b>à égalité</b>."],
+      [3, [["main", [["a", "#1"], ["b", "#1"], ["c", "#1"]]]], [["#1", '"data"  strong=3']], "Un troisième propriétaire dans un bloc interne : strong_count = 3. Le contenu est <b>immuable</b> à travers un Rc (sinon RefCell)."],
+      [4, [["main", [["a", "#1"], ["b", "#1"]]]], [["#1", '"data"  strong=2']], "Fin du bloc : c est droppé → le compteur <b>décrémente</b>, la donnée reste."],
+      [5, [["main", [["a", "#1", "moved"], ["b", "#1"]]]], [["#1", '"data"  strong=1']], "<code>drop(a)</code> : a disparaît, compteur à 1. b suffit à garder la donnée en vie."],
+      [6, [["main", []]], [["#1", '"data"  strong=0', "freed"]], "Dernier propriétaire droppé : compteur à 0 → la String est <b>libérée</b>. C'est le modèle de CPython (refcount), mais opt-in, mono-thread (Arc pour les threads) et sans collecte des cycles (→ Weak)."]]]
   };
   function Ownership(body, o) {
     var key = OWN[o.exemple] ? o.exemple : "move", idx = 0;
