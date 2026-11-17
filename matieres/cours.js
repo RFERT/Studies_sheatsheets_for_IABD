@@ -283,6 +283,18 @@ window.COURS = {
         { id: "deploiement", title: "Déployer et surveiller un modèle", badge: "Module 2", desc: "Batch, API, streaming ; shadow, canary, A/B ; dérives, PSI, réentraînement.", file: "matieres/mlops/md/1-deploiement-monitoring.md" },
       ],
     },
+    {
+      code: "RGPD",
+      name: "RGPD, éthique & IA responsable",
+      emoji: "⚖️",
+      color: "#ef4444",
+      desc: "Données personnelles, principes et bases légales du RGPD, droits des personnes, anonymisation ; biais, équité, explicabilité et AI Act (calendrier 2026 à jour).",
+      tags: ["RGPD", "anonymisation", "équité", "SHAP", "AI Act"],
+      modules: [
+        { id: "rgpd", title: "RGPD — données personnelles, bases légales, droits et anonymisation", badge: "Module 1", desc: "Principes de l'article 5, bases légales, droits, AIPD, pseudonymisation vs anonymisation, k-anonymat.", file: "matieres/rgpd/md/0-rgpd-donnees-personnelles.md" },
+        { id: "ia-responsable", title: "IA responsable — biais, équité, explicabilité et AI Act", badge: "Module 2", desc: "Sources de biais, métriques d'équité, SHAP et permutation, niveaux de risque et calendrier de l'AI Act.", file: "matieres/rgpd/md/1-ia-responsable-ai-act.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
