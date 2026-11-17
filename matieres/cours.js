@@ -271,6 +271,18 @@ window.COURS = {
         { id: "fastapi", title: "FastAPI — de la route au modèle de ML en production", badge: "Module 2", desc: "Routes typées, Pydantic, dépendances, clé d'API et JWT, servir un Pipeline, tests.", file: "matieres/api/md/1-fastapi-ml.md" },
       ],
     },
+    {
+      code: "MLOPS",
+      name: "MLOps",
+      emoji: "🤖",
+      color: "#06b6d4",
+      desc: "Industrialiser le ML : cycle de vie, suivi d'expériences et registre MLflow, versionnement DVC, déploiement progressif, dérives (PSI) et réentraînement.",
+      tags: ["MLflow", "DVC", "déploiement", "monitoring", "dérive"],
+      modules: [
+        { id: "cycle-suivi", title: "Cycle de vie, suivi d'expériences et versionnement", badge: "Module 1", desc: "Dette technique du ML, maturité, MLflow (runs, registre, alias), DVC et pipelines.", file: "matieres/mlops/md/0-cycle-suivi-versions.md" },
+        { id: "deploiement", title: "Déployer et surveiller un modèle", badge: "Module 2", desc: "Batch, API, streaming ; shadow, canary, A/B ; dérives, PSI, réentraînement.", file: "matieres/mlops/md/1-deploiement-monitoring.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
