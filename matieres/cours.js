@@ -307,6 +307,18 @@ window.COURS = {
         { id: "mocks-tdd", title: "Mocks, couverture et TDD", badge: "Module 2", desc: "Doubles de test, injection, monkeypatch, couverture de branches, rouge-vert-refactor, CI.", file: "matieres/tests/md/1-mocks-couverture-tdd.md" },
       ],
     },
+    {
+      code: "ALGO",
+      name: "Algorithmique & structures de données",
+      emoji: "🧮",
+      color: "#10b981",
+      desc: "Complexité, structures Python (list, deque, set, dict, heapq), tris et dichotomie, techniques d'entretien, arbres, tas, graphes (BFS, DFS, Dijkstra) et programmation dynamique — code vérifié.",
+      tags: ["complexité", "tris", "graphes", "programmation dynamique", "entretiens"],
+      modules: [
+        { id: "complexite", title: "Complexité, structures de données, tris et recherche", badge: "Module 1", desc: "Notation O, coût des structures Python, tri fusion, quicksort, dichotomie, deux pointeurs, fenêtre glissante.", file: "matieres/algo/md/0-complexite-structures-tris.md" },
+        { id: "graphes-dp", title: "Arbres, tas, graphes, récursivité et programmation dynamique", badge: "Module 2", desc: "Récursivité, ABR, tas et top-k, BFS/DFS/Dijkstra, tri topologique, mémoïsation et tabulation.", file: "matieres/algo/md/1-arbres-graphes-dp.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
