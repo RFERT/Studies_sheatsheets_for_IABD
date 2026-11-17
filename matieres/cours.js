@@ -231,7 +231,7 @@ window.COURS = {
         { id: "m15-concurrence-threads-et-channels", title: "Module 15 — Concurrence : threads & channels", badge: "Module 15", desc: "La « concurrence sans peur » : le borrow checker élimine les data races à la compilation.", file: "matieres/rust/md/17-m15-concurrence-threads-et-channels.md" },
         { id: "m16-modules-crates-packages-et-organisation", title: "Module 16 — Modules, crates, packages & organisation", badge: "Module 16", desc: "Structurer un vrai projet Rust et adopter les conventions idiomatiques.", file: "matieres/rust/md/18-m16-modules-crates-packages-et-organisation.md" },
         { id: "cp-niveau-intermediaire-confirme", title: "Checkpoint — Niveau Intermédiaire confirmé", badge: "✔ Checkpoint", desc: "Synthèse des modules 11 à 16 : traits, lifetimes, iterators, smart pointers, concurrence, organisation.", file: "matieres/rust/md/19-cp-niveau-intermediaire-confirme.md" },
-        { id: "examen-final", title: "Examen final — Tout le langage", badge: "★ Examen final", desc: "15 questions couvrant l’ensemble du parcours. À la fin : évaluation détaillée et feuille de route.", file: "matieres/rust/md/20-examen-final.md" }
+        { id: "examen-final", title: "Examen final — Tout le langage", badge: "★ Examen final", desc: "23 questions couvrant l’ensemble du parcours, dont 8 d’approfondissement. À la fin : évaluation détaillée et feuille de route.", file: "matieres/rust/md/20-examen-final.md" }
       ]
     },
     // ---------- Catalogue « Compétences info » (codes identiques à matieres/competences.js) ----------

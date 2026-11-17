@@ -83,3 +83,79 @@ On a `let mut v = vec![1,2,3];` et on veut une fonction qui calcule la somme **s
 
 Prendre `Vec<i32>` par valeur consommerait `v`. Le slice emprunté `&[i32]` est l’idiome : pas de move, pas de copie, compatible avec plusieurs types de collections.
 :::
+
+## Questions d'approfondissement
+
+::: exo Question 7
+Sans compiler, donne la sortie exacte :
+```rust
+fn main() {
+    let a = 300_i32 as u8;
+    let b = -7 / 2;
+    let c = (-7_i32).rem_euclid(2);
+    let d = 2.9_f64 as i32;
+    println!("{a} {b} {c} {d}");
+}
+```
+?? Voir la correction
+**Sortie attendue :** `44 -3 1 2`
+
+- `300 as u8` garde les 8 bits de poids faible : 300 − 256 = **44** (aucune erreur, aucune panique : c'est pour cela qu'on préfère `u8::try_from`).
+- `/` sur les entiers tronque **vers zéro** : −3,5 → **−3** (Python donnerait −4 avec `//`).
+- `rem_euclid` renvoie toujours un reste positif : −7 = 2 × (−4) + **1**.
+- Flottant → entier avec `as` : troncature vers zéro → **2** (pas d'arrondi).
+:::
+
+::: quiz Question 8
+Quelle ligne libère la valeur **immédiatement** (avant la fin du bloc) ?
+- [ ] `let _garde = Ressource::new();`
+- [x] `let _ = Ressource::new();`
+- [ ] `let r = Ressource::new(); let s = r;`
+- [ ] `let r = &Ressource::new();`
+> Le motif `_` ne lie rien : le temporaire est droppé à la fin de l'instruction. `_garde` est une vraie variable (le `_` initial ne fait que taire l'avertissement), libérée en fin de portée. Le move `let s = r` ne libère rien, il change de propriétaire. Et `&Ressource::new()` dans un `let` voit la vie du temporaire prolongée jusqu'à la fin du bloc.
+:::
+
+::: quiz Question 9
+`let v = vec![String::from("a")];` puis `let s = v[0];`. Que se passe-t-il ?
+- [ ] `s` reçoit une copie de la chaîne
+- [ ] `v` est vidé et `s` reçoit la chaîne
+- [x] Erreur E0507 : on ne peut pas déplacer une valeur hors d'un index
+- [ ] Panique à l'exécution
+> Déplacer l'élément laisserait un « trou » que le `Vec` libérerait quand même à son `drop` (double free). Solutions : emprunter (`&v[0]`), cloner (`v[0].clone()`), ou retirer proprement (`v.remove(0)`, `v.pop()`, `std::mem::take(&mut v[0])`).
+:::
+
+::: exo Question 10
+Cette fonction a un bug pour certaines entrées. Lequel, en debug et en release ? Corrige-la.
+```rust
+fn moyenne(a: u8, b: u8) -> u8 {
+    (a + b) / 2
+}
+```
+?? Voir la correction
+Si `a + b > 255` (ex. `moyenne(200, 100)`), l'addition **déborde** : en **debug**, panique `attempt to add with overflow` ; en **release**, wrapping silencieux : (300 mod 256) / 2 = 22 au lieu de 150. Correction : calculer dans un type plus large, sans perte.
+
+```rust
+fn moyenne(a: u8, b: u8) -> u8 {
+    ((u16::from(a) + u16::from(b)) / 2) as u8   // le résultat ≤ 255 : le `as` final est sûr
+}
+
+fn main() {
+    assert_eq!(moyenne(200, 100), 150);
+    assert_eq!(moyenne(255, 255), 255);
+}
+```
+
+Leçon : un bug qui ne se voit pas en release est le pire. C'est pourquoi on **teste en debug** et on choisit explicitement `checked_`, `wrapping_` ou `saturating_` quand le débordement est possible.
+:::
+
+## Diagnostic : révisions ciblées
+
+| Question ratée | Notion à revoir | Où |
+| --- | --- | --- |
+| 1 | `cargo check`, profils debug/release | Module 1 — Approfondissement |
+| 2, 7 | shadowing, conversions `as`, division entière | Module 2 — Conversions, division |
+| 3 | slices et fat pointers | Module 3 — Approfondissement |
+| 5 | expressions, type `!` | Module 4 — Tout est expression |
+| 4, 6, 9 | moves, emprunt en paramètre, sortir d'une collection | Module 5 — Où se produisent les moves |
+| 8 | ordre des drops, RAII | Module 5 — Observer les drops |
+| 10 | débordement d'entier | Module 2 — Gérer le débordement |

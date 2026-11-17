@@ -76,6 +76,221 @@ Python n’a rien de tel : le GC garde en vie tout objet encore référencé. Le
 let s: &'static str = "je vis toute la durée du programme"; // littéraux = 'static
 ```
 
+## Approfondissement — raisonner avec les lifetimes
+
+### Ce qu'est (et n'est pas) une lifetime
+
+Une lifetime n'est **pas** une durée mesurée à l'exécution, et l'annotation `'a` ne **prolonge** jamais la vie d'une valeur. C'est un **nom donné à une région du code** pendant laquelle un emprunt doit rester valide. Les annotations posent des **contraintes** entre régions (« le résultat ne vit pas plus longtemps que `x` »), et le borrow checker cherche une solution qui les satisfait toutes. S'il n'en existe pas, il refuse le programme.
+
+::: viz ownership Pourquoi on ne peut pas renvoyer une référence vers une locale
+exemple: dangle
+Suis la vie de `s` : elle naît dans le cadre de `pendouille`, et ce cadre disparaît au retour. La référence renvoyée pointerait vers un bloc déjà libéré. Aucune annotation de lifetime ne peut « sauver » ce code : la seule solution est de renvoyer une valeur **possédée**.
+:::
+
+### Les trois règles d'élision (exactes)
+
+Le compilateur complète les signatures avec trois règles, appliquées dans l'ordre :
+
+1. Chaque référence en **entrée** reçoit sa **propre** lifetime : `fn f(a: &str, b: &str)` devient `fn f<'a, 'b>(a: &'a str, b: &'b str)`.
+2. S'il y a **exactement une** lifetime en entrée, elle est donnée à **toutes** les références de sortie : `fn f(a: &str) -> &str` devient `fn f<'a>(a: &'a str) -> &'a str`.
+3. S'il y a plusieurs entrées mais que l'une est `&self` ou `&mut self`, la lifetime de **`self`** est donnée aux sorties.
+
+Si, après ces règles, une référence de sortie n'a toujours pas de lifetime → **E0106**, il faut annoter.
+
+| Signature écrite | Après élision | Annoter ? |
+| --- | --- | --- |
+| `fn premier_mot(s: &str) -> &str` | sortie liée à `s` (règle 2) | non |
+| `fn plus_long(x: &str, y: &str) -> &str` | deux entrées, pas de `self` | **oui** (E0106) |
+| `fn nom(&self) -> &str` | sortie liée à `self` (règle 3) | non |
+| `fn cherche(&self, cle: &str) -> &str` | liée à `self`… même si tu renvoies `cle` ! | oui, si le résultat vient de `cle` |
+
+### Le côté appelant : pourquoi le compilateur refuse
+
+```rust
+fn plus_long<'a>(x: &'a str, y: &'a str) -> &'a str {
+    if x.len() >= y.len() { x } else { y }
+}
+
+fn main() {
+    let a = String::from("une longue chaîne");
+    let res;
+    {
+        let b = String::from("court");
+        res = plus_long(&a, &b);   // 'a = intersection des vies de &a et &b = la vie de b
+        println!("{res}");         // OK : b est encore vivante
+    }
+    // println!("{res}");          // E0597 : `b` does not live long enough
+}
+```
+
+Le compilateur ne regarde **pas** la valeur des chaînes : il ignore que `a` est la plus longue. Il raisonne uniquement sur la signature, qui dit « le résultat peut venir de `x` **ou** de `y` ». Il doit donc supposer le pire : le résultat ne vit pas plus que la plus courte des deux.
+
+::: tip Annoter précisément
+Si le résultat ne dépend que d'**un** paramètre, dis-le : `fn premier<'a>(x: &'a str, _y: &str) -> &'a str` n'impose aucune contrainte sur `_y`, et l'appelant gagne en liberté. Des annotations plus fines = moins de refus injustifiés.
+:::
+
+### Structs avec lifetime : découpler l'emprunt de `self`
+
+```rust
+struct Decoupeur<'a> {
+    reste: &'a str,          // une vue sur un texte qui appartient à quelqu'un d'autre
+}
+
+impl<'a> Decoupeur<'a> {
+    fn new(texte: &'a str) -> Self {
+        Self { reste: texte }
+    }
+
+    // Renvoie &'a str : le mot emprunte le TEXTE d'origine, pas le Decoupeur
+    fn mot_suivant(&mut self) -> Option<&'a str> {
+        let t = self.reste.trim_start();
+        if t.is_empty() {
+            return None;
+        }
+        let fin = t.find(' ').unwrap_or(t.len());
+        let (mot, reste) = t.split_at(fin);
+        self.reste = reste;
+        Some(mot)
+    }
+}
+
+fn main() {
+    let texte = String::from("les lifetimes relient des emprunts");
+    let mut d = Decoupeur::new(&texte);
+    let premier = d.mot_suivant().unwrap();
+    let second = d.mot_suivant().unwrap();   // premier reste valide pendant ce second &mut d
+    let mut tous = vec![premier, second];
+    while let Some(m) = d.mot_suivant() {
+        tous.push(m);
+    }
+    println!("{tous:?}");   // ["les", "lifetimes", "relient", "des", "emprunts"]
+}
+```
+
+::: warn Erreur de compilation typique — la lifetime de `self` par défaut
+Si on écrit `fn mot_suivant(&mut self) -> Option<&str>` (sans `'a`), la règle 3 lie le résultat à **l'emprunt `&mut self`** : tant que `premier` est vivant, `d` reste emprunté en exclusif, et le second appel échoue.
+
+```rust
+struct Decoupeur<'a> { reste: &'a str }
+
+impl<'a> Decoupeur<'a> {
+    fn mot_suivant(&mut self) -> Option<&str> {   // élision : lié à &mut self
+        let t = self.reste.trim_start();
+        let fin = t.find(' ').unwrap_or(t.len());
+        let (mot, reste) = t.split_at(fin);
+        self.reste = reste;
+        if mot.is_empty() { None } else { Some(mot) }
+    }
+}
+
+fn main() {
+    let texte = String::from("a b");
+    let mut d = Decoupeur { reste: &texte };
+    let premier = d.mot_suivant();
+    let second = d.mot_suivant();   // ❌ ne compile pas : E0499, d encore emprunté par premier
+    println!("{premier:?} {second:?}");
+}
+```
+
+Écrire `-> Option<&'a str>` dit la vérité : le mot provient du texte (qui vit `'a`), pas du découpeur. C'est la situation la plus fréquente où une annotation explicite est **nécessaire** alors que le code compile déjà sans elle… mais est inutilisable.
+:::
+
+### `'static` : deux sens à ne pas confondre
+
+| Écriture | Signification | Exemples |
+| --- | --- | --- |
+| `&'static T` | une **référence** valide pendant **tout** le programme | littéraux `"abc"`, `static`, `Box::leak` |
+| `T: 'static` (borne) | le type ne contient **aucune référence non-`'static`** | `String`, `Vec<i32>`, `i32`… mais pas `&'a str` |
+
+```rust
+use std::fmt::Debug;
+
+fn garder_pour_toujours<T: Debug + 'static>(x: T) -> Box<dyn Debug> {
+    Box::new(x)
+}
+
+fn main() {
+    let s = String::from("possédée");
+    let b1 = garder_pour_toujours(s);          // OK : String est 'static (elle possède ses données)
+    let b2 = garder_pour_toujours("littéral"); // OK : &'static str
+    println!("{b1:?} {b2:?}");
+    let locale = String::from("x");
+    // garder_pour_toujours(&locale);          // E0597 : &locale n'est pas 'static
+    println!("{locale}");
+}
+```
+
+::: warn Piège fréquent
+« `T: 'static` » ne veut **pas** dire « vit éternellement » : une `String` satisfait `'static` et sera pourtant libérée normalement. Cela signifie « peut être conservée aussi longtemps qu'on veut, car elle n'emprunte rien ». C'est exactement ce qu'exige `thread::spawn` (Module 15) : le thread peut survivre à la fonction qui l'a lancé, donc il ne doit rien emprunter de local. Et ajouter `'static` à une référence pour « faire taire » le compilateur ne marche presque jamais : la solution est souvent de **posséder** la donnée.
+:::
+
+::: py Comparaison C / C++ / Java
+En C et en C++, renvoyer un pointeur vers une variable locale compile (au mieux avec un avertissement) et produit un comportement indéfini. Java et Python n'ont pas le problème car le GC garde l'objet en vie tant qu'il est référencé — au prix d'un ramasse-miettes. Rust est le seul de ces langages à **prouver** à la compilation que toutes les références sont valides, sans GC : les lifetimes sont le langage de cette preuve.
+:::
+
+::: exo Exercice A — Annoter ou pas ?
+Pour chaque signature, dis si elle compile telle quelle ; sinon, propose l'annotation la plus **permissive** possible pour l'appelant.
+
+1. `fn extension(nom: &str) -> &str`
+2. `fn choisir(a: &str, b: &str, prendre_a: bool) -> &str`
+3. `fn prefixe(texte: &str, n: &usize) -> &str` (renvoie une partie de `texte`)
+4. `fn get(&self, cle: &str) -> Option<&String>` dans `impl Annuaire` (renvoie une valeur stockée dans `self`)
+5. `fn creer() -> &str`
+
+?? Voir la correction
+1. ✅ Une seule entrée → règle 2 : sortie liée à `nom`.
+2. ❌ E0106. Le résultat peut venir de `a` ou de `b` : `fn choisir<'a>(a: &'a str, b: &'a str, prendre_a: bool) -> &'a str`.
+3. ❌ E0106 : il y a **deux** références en entrée (`&usize` en est une !). Le résultat ne vient que de `texte` : `fn prefixe<'a>(texte: &'a str, n: &usize) -> &'a str` — plus permissif que de lier aussi `n`. (Mieux encore : prendre `n: usize` par valeur, et la règle 2 s'applique.)
+4. ✅ Règle 3 : la sortie est liée à `&self`, ce qui est exact puisque la valeur est stockée dans `self`.
+5. ❌ E0106 : aucune entrée d'où emprunter. Soit le résultat est un littéral → `fn creer() -> &'static str`, soit il est construit → renvoyer une `String` possédée.
+:::
+
+::: exo Exercice B — Le plus long mot
+Écris `fn plus_long_mot(texte: &str) -> Option<&str>` qui renvoie le mot le plus long (le premier en cas d'égalité) **sans allouer**. Puis explique pourquoi ce `main` ne compile pas et corrige-le de deux façons.
+
+```rust
+fn main() {
+    let resultat;
+    {
+        let phrase = String::from("le borrow checker veille");
+        resultat = plus_long_mot(&phrase);
+    }
+    println!("{resultat:?}");   // ❌ ne compile pas
+}
+```
+
+?? Voir la correction
+```rust
+fn plus_long_mot(texte: &str) -> Option<&str> {       // élision : la sortie emprunte texte
+    let mut meilleur: Option<&str> = None;
+    for mot in texte.split_whitespace() {
+        match meilleur {
+            Some(m) if m.chars().count() >= mot.chars().count() => {}   // >= : garde le premier
+            _ => meilleur = Some(mot),
+        }
+    }
+    meilleur
+}
+
+fn main() {
+    // Correction 1 : faire vivre la phrase aussi longtemps que le résultat
+    let phrase = String::from("le borrow checker veille");
+    let resultat = plus_long_mot(&phrase);
+    println!("{resultat:?}");                          // Some("checker")
+
+    // Correction 2 : convertir en donnée possédée avant la fin du bloc
+    let possede: Option<String>;
+    {
+        let p = String::from("une phrase temporaire");
+        possede = plus_long_mot(&p).map(|m| m.to_string());   // copie du mot : ne dépend plus de p
+    }
+    println!("{possede:?}");                           // Some("temporaire")
+}
+```
+
+Le `main` d'origine échoue avec **E0597** (*`phrase` does not live long enough*) : `resultat` est une vue **dans** `phrase`, qui est libérée à la fin du bloc, alors que `resultat` est utilisé après. Les deux corrections illustrent les deux options universelles : **allonger la vie du propriétaire** ou **posséder une copie**. (« borrow » et « checker » ont 6 et 7 lettres : « checker » gagne.)
+:::
+
 ## Quiz d'entraînement
 
 ::: exo Quiz 1

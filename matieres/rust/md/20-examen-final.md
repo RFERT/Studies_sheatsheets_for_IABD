@@ -1,6 +1,6 @@
 ---
 title: Examen final — Tout le langage
-subtitle: 15 questions couvrant l’ensemble du parcours. À la fin : évaluation détaillée, niveau estimé et feuille de route.
+subtitle: 23 questions couvrant l’ensemble du parcours (partie 2 : approfondissement). À la fin : évaluation détaillée, niveau estimé et feuille de route.
 domains: DEV
 niveau: Évaluation
 tags: ?, Option, RefCell, Result, borrowing, concurrence
@@ -197,4 +197,163 @@ En 3–4 phrases, explique à un développeur Python ce qui rend Rust fondamenta
 Rust garantit la **sécurité mémoire sans ramasse-miettes** : l’**ownership** (un propriétaire unique, libération automatique) et le **borrowing** (lecteurs multiples XOR un écrivain) sont vérifiés **à la compilation**, éliminant use-after-free, double-free et data races sans coût à l’exécution. Là où Python résout « qui libère » via un GC au runtime et signale les échecs par exceptions, Rust résout tout statiquement et fait des erreurs des **valeurs typées** (`Result`/`Option`). Le prix est une phase d’apprentissage (ownership, lifetimes, traits) en échange de performances natives et d’une robustesse forte.
 
 Points clés attendus : sécurité mémoire garantie à la compilation, pas de GC (coût zéro), ownership/borrowing comme mécanismes centraux, erreurs comme valeurs plutôt qu’exceptions, et le compromis apprentissage ↔ performance/robustesse. Si tu as cité tout cela, tu as le modèle mental correct de Rust.
+:::
+
+## Partie 2 — Questions d'approfondissement
+
+::: exo Question 16
+Sans compiler, donne la sortie exacte :
+```rust
+struct D(&'static str);
+impl Drop for D {
+    fn drop(&mut self) { print!("-{} ", self.0); }
+}
+
+fn passe(d: D) -> D { d }
+
+fn main() {
+    let a = D("a");
+    let b = passe(D("b"));
+    {
+        let _c = D("c");
+        let _ = D("tmp");
+    }
+    drop(a);
+    print!("fin ");
+}
+```
+?? Voir la correction
+**Sortie attendue :** `-tmp -c -a fin -b `
+
+- `passe` reçoit `D("b")` et le **renvoie** (move aller-retour) : rien n'est libéré.
+- Dans le bloc, `let _ = D("tmp")` est détruit **immédiatement** (le motif `_` ne lie rien), puis `_c` en fin de bloc.
+- `drop(a)` libère `a` avant « fin ».
+- En fin de `main`, il ne reste que `b`.
+:::
+
+::: quiz Question 17
+`let mut v: Vec<String> = …;` Tu veux récupérer la `String` d'indice 2 **sans cloner** et sans décaler les autres éléments, en laissant une chaîne vide à sa place. Quelle expression ?
+- [ ] `let s = v[2];`
+- [ ] `let s = v.remove(2);`
+- [x] `let s = std::mem::take(&mut v[2]);`
+- [ ] `let s = &v[2];`
+> `v[2]` seul → E0507 (pas de move hors d'un index). `remove` décale tous les éléments suivants (O(n)). `&v[2]` emprunte au lieu de récupérer. `mem::take` échange la valeur avec `String::default()` : la collection reste valide, sans copie.
+:::
+
+::: exo Question 18
+On écrit un itérateur de lignes sur un texte emprunté. Laquelle de ces deux signatures permet de garder plusieurs lignes en même temps (`let l1 = it.suivante(); let l2 = it.suivante(); println!("{l1:?} {l2:?}");`) ? Explique.
+```rust
+struct Lignes<'a> { reste: &'a str }
+
+impl<'a> Lignes<'a> {
+    // Version A
+    fn suivante_a(&mut self) -> Option<&str> { todo!() }
+    // Version B
+    fn suivante_b(&mut self) -> Option<&'a str> { todo!() }
+}
+```
+?? Voir la correction
+**La version B.** En A, la lifetime de sortie est élidée par la règle n° 3 : elle est liée à l'emprunt **`&mut self`**. Tant que `l1` est vivant, `it` reste emprunté en exclusif et le second appel échoue (**E0499**). En B, `&'a str` dit la vérité : la ligne provient du **texte d'origine** (qui vit `'a`), pas de l'itérateur ; l'emprunt `&mut self` se termine à la fin de chaque appel. C'est d'ailleurs ainsi que `str::lines()` est conçu dans la bibliothèque standard.
+:::
+
+::: quiz Question 19
+`fn forme(rond: bool) -> impl Forme { if rond { Cercle(1.0) } else { Carre(2.0) } }` ne compile pas. Pourquoi, et que faire ?
+- [ ] `impl Trait` est interdit en position de retour ; utiliser un générique `<T: Forme>`
+- [x] `impl Trait` désigne **un seul** type concret choisi à la compilation ; renvoyer `Box<dyn Forme>`
+- [ ] Il faut ajouter `'static`
+- [ ] `Cercle` et `Carre` doivent dériver `Clone`
+> `impl Forme` cache le type à l'appelant mais reste **un** type (dispatch statique). Deux types différents selon une condition d'exécution exigent un dispatch **dynamique** : `Box<dyn Forme>` (pointeur + vtable). Un générique `<T: Forme>` en retour ne marche pas non plus : c'est l'**appelant** qui choisirait `T`.
+:::
+
+::: exo Question 20
+Écris `fn parse_scores(texte: &str) -> Result<Vec<(String, u32)>, String>` qui parse des lignes `nom:score` (lignes vides ignorées) en **une seule chaîne d'itérateurs**, en renvoyant une erreur qui indique le numéro de la première ligne invalide.
+?? Voir la correction
+```rust
+fn parse_scores(texte: &str) -> Result<Vec<(String, u32)>, String> {
+    texte
+        .lines()
+        .enumerate()
+        .filter(|(_, l)| !l.trim().is_empty())
+        .map(|(i, l)| {
+            let (nom, score) = l.split_once(':').ok_or(format!("ligne {} : ':' manquant", i + 1))?;
+            let score: u32 = score.trim().parse().map_err(|e| format!("ligne {} : {e}", i + 1))?;
+            Ok((nom.trim().to_string(), score))
+        })
+        .collect()      // Iterator<Item = Result<T, E>> -> Result<Vec<T>, E> : s'arrête à la 1re erreur
+}
+
+fn main() {
+    println!("{:?}", parse_scores("ada: 17\n\nlin:12"));   // Ok([("ada", 17), ("lin", 12)])
+    println!("{:?}", parse_scores("ada: 17\nlin 12"));     // Err("ligne 2 : ':' manquant")
+    println!("{:?}", parse_scores("ada: -3"));             // Err("ligne 1 : invalid digit found in string")
+}
+```
+
+Trois idées combinées : `?` **à l'intérieur** de la closure (qui renvoie elle-même un `Result`), `enumerate` placé **avant** `filter` pour garder les vrais numéros de ligne, et `collect` en `Result<Vec<_>, _>` pour le comportement « tout ou rien ».
+:::
+
+::: quiz Question 21
+Quel est l'avantage principal de `std::thread::scope` sur `std::thread::spawn` ?
+- [ ] Les threads scopés sont plus rapides
+- [ ] Ils évitent d'avoir à appeler `join`… et ne peuvent donc pas paniquer
+- [x] Ils peuvent **emprunter** des variables locales, car la portée garantit qu'ils sont terminés avant sa sortie
+- [ ] Ils permettent d'utiliser `Rc` entre threads
+> `spawn` exige `'static` (le thread pourrait survivre à la fonction), d'où `move` et `Arc`. `scope` attend automatiquement tous ses threads à la sortie : un simple `&données` suffit. `Rc` reste interdit (pas `Send`), scope ou pas.
+:::
+
+::: quiz Question 22
+Parmi ces bugs, lequel le compilateur Rust **n'empêche pas** ?
+- [ ] Une data race sur un `Vec` partagé entre deux threads
+- [ ] Un use-after-free via une référence pendouillante
+- [ ] Une itération sur un `Vec` pendant qu'on le modifie
+- [x] Un interblocage entre deux threads qui prennent deux `Mutex` dans des ordres opposés
+> Les trois premiers sont rejetés à la compilation (`Send`/`Sync`, lifetimes, règle d'emprunt). Les interblocages, les fuites (cycles `Rc`) et les erreurs de logique restent possibles : ce sont des propriétés **dynamiques** du programme, hors de portée du système de types.
+:::
+
+::: exo Question 23
+Une bibliothèque lit un fichier de configuration (`io::Error` possible) et en parse des nombres (`ParseIntError` possible). Écris un type d'erreur `ConfigError` et les implémentations minimales pour que `fs::read_to_string(p)?` et `s.parse::<u32>()?` fonctionnent dans `fn charger(p: &str) -> Result<u32, ConfigError>`, avec un message lisible.
+?? Voir la correction
+```rust
+use std::fmt;
+use std::fs;
+use std::num::ParseIntError;
+
+#[derive(Debug)]
+enum ConfigError {
+    Io(std::io::Error),
+    Nombre(ParseIntError),
+}
+
+impl fmt::Display for ConfigError {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            ConfigError::Io(e) => write!(f, "lecture impossible : {e}"),
+            ConfigError::Nombre(e) => write!(f, "nombre invalide : {e}"),
+        }
+    }
+}
+
+impl std::error::Error for ConfigError {}
+
+impl From<std::io::Error> for ConfigError {
+    fn from(e: std::io::Error) -> Self { ConfigError::Io(e) }
+}
+impl From<ParseIntError> for ConfigError {
+    fn from(e: ParseIntError) -> Self { ConfigError::Nombre(e) }
+}
+
+fn charger(p: &str) -> Result<u32, ConfigError> {
+    let s = fs::read_to_string(p)?;     // io::Error -> ConfigError::Io
+    Ok(s.trim().parse::<u32>()?)        // ParseIntError -> ConfigError::Nombre
+}
+
+fn main() {
+    match charger("absent.cfg") {
+        Ok(n) => println!("{n}"),
+        Err(e) => println!("{e}"),      // lecture impossible : …
+    }
+}
+```
+
+`Display` pour le message, `Error` pour s'intégrer à l'écosystème (`Box<dyn Error>`, `anyhow`), `From` pour que `?` convertisse. Un enum (plutôt qu'une `String`) permet à l'appelant de **réagir** différemment selon la cause. En production, `#[derive(thiserror::Error)]` génère tout ce code.
 :::
