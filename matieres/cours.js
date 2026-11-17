@@ -295,6 +295,18 @@ window.COURS = {
         { id: "ia-responsable", title: "IA responsable — biais, équité, explicabilité et AI Act", badge: "Module 2", desc: "Sources de biais, métriques d'équité, SHAP et permutation, niveaux de risque et calendrier de l'AI Act.", file: "matieres/rgpd/md/1-ia-responsable-ai-act.md" },
       ],
     },
+    {
+      code: "TEST",
+      name: "Tests logiciels & TDD",
+      emoji: "🧪",
+      color: "#10b981",
+      desc: "Pyramide des tests, pytest (assertions, fixtures, paramétrage), tests de code data, mocks et injection de dépendances, couverture et TDD — exemples exécutés et vérifiés.",
+      tags: ["pytest", "fixtures", "mocks", "couverture", "TDD"],
+      modules: [
+        { id: "pytest", title: "Tester avec pytest", badge: "Module 1", desc: "Pourquoi tester, pyramide, assert, approx, fixtures, parametrize, tests de données.", file: "matieres/tests/md/0-pytest.md" },
+        { id: "mocks-tdd", title: "Mocks, couverture et TDD", badge: "Module 2", desc: "Doubles de test, injection, monkeypatch, couverture de branches, rouge-vert-refactor, CI.", file: "matieres/tests/md/1-mocks-couverture-tdd.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
