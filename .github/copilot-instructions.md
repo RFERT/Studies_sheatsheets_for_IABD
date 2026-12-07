@@ -51,18 +51,18 @@ Un cours peut être écrit en **Markdown pur** et rendu automatiquement, sans co
 - Intégration AUTO : `portal.js` (`mergeManifestCourses`) crée la carte + les entrées de recherche ;
   `nav.js` (`addManifestToMenu`) ajoute le cours au menu sur toutes les pages. URL : `cours.html?c=CODE[&m=ID]`.
 - Progression stockée sous `cours-<code>-done` (doneMap des modules).
-- Pour ajouter un cours : créer `matieres/<x>/md/*.md` + ajouter l'entrée dans `matieres/cours.js`. Rien d'autre.
+- Pour ajouter un cours : créer `Cours/<x>/md/*.md` + ajouter l'entrée dans `matieres/cours.js`. Rien d'autre.
 - **Priorité au cours codé (auto)** : si une matière codée sur-mesure existe (même `code` ou même dossier
   `matieres/<x>/` qu'une entrée de `SUBJECTS` dans `portal.js`), le Markdown est ignoré et la page codée est
   utilisée partout (`codedPageFor` dans portal.js, filtre équivalent dans nav.js, redirection dans course.js).
   Champ optionnel `page:` dans un sujet de `cours.js` pour pointer explicitement vers une page codée.
-- Modèle : `matieres/_MODELE-de-cours.md` ; guide : `docs/CREER-UN-COURS.md`. Exemple : matière `GIT`.
-- **Antisèches (aide-mémoire)** : même système « zéro build ». Un sujet peut déclarer `aide: "matieres/<x>/md/aide.md"`
+- Modèle : `Cours/_modeles/_MODELE-de-cours.md` ; guide : `docs/CREER-UN-COURS.md`. Exemple : matière `GIT`.
+- **Antisèches (aide-mémoire)** : même système « zéro build ». Un sujet peut déclarer `aide: "Cours/<x>/md/aide.md"`
   (un seul `.md`). Le moteur `aide.html` + `assets/cheatsheet.js` (+ `cheatsheet.css`) rend une **fiche dense en
   colonnes, imprimable (PDF)** avec boutons Imprimer / Copier / Télécharger `.md`. Chaque `##` devient une carte.
   Intégration AUTO : `portal.js` ajoute un lien « ⚡ Antisèche » sur la carte + recherche ; `nav.js` l'ajoute à la
   section « Antisèches » ; `course.js` met un bouton sur la page de la matière. URL : `aide.html?c=CODE`.
-  Modèle : `matieres/_MODELE-aide-memoire.md` ; exemple réel : `matieres/git/md/aide.md`.
+  Modèle : `Cours/_modeles/_MODELE-aide-memoire.md` ; exemple réel : `Cours/git/md/aide.md`.
 - **Visualisations** : bloc `::: viz <widget> <légende>` (+ options `clé: valeur`) → `<figure class="viz">` monté par
   `assets/viz.js` (chargé à la demande par course.js / cheatsheet.js ; CSS `viz.css` injecté par viz.js).
   Widgets : `relation`, `matrice`, `gradient`, `regression`, `normale` ; galerie `labo.html`. Ajouter un widget =

@@ -591,14 +591,14 @@ function renderSubjects() {
    + entrées de recherche, sans rien coder à la main. */
 
 /* Dossier d'une matière du manifeste, déduit du chemin de ses modules
-   ("matieres/<x>/md/*.md" -> "matieres/<x>"). */
+   ("Cours/<x>/md/*.md" -> "matieres/<x>", dossier de la page codée). */
 function manifestFolder(c) {
   const mods = (c && c.modules) || [];
   for (let i = 0; i < mods.length; i++) {
     const f = mods[i] && mods[i].file;
     if (typeof f === "string") {
-      const m = f.match(/^\.?\/?(.*?)\/md\//);
-      if (m) return m[1];
+      const m = f.match(/^\.?\/?(?:Cours|matieres)\/([^\/]+)\/(?:md|fiches)\//);
+      if (m) return "matieres/" + m[1];
     }
   }
   return null;

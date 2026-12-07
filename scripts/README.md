@@ -32,7 +32,7 @@ seul réglage à faire côté utilisateur — voir aussi `parametrage.html`).
    ```powershell
    powershell -File scripts\cours-sync.ps1
    ```
-2. Rédiger les cours (`matieres/**/md/*.md` + `matieres/cours.js`), committer normalement.
+2. Rédiger les cours (`Cours/**/md/*.md` + `matieres/cours.js`), committer normalement.
 
 ### Côté SITE (dans le dossier principal, branche `main`)
 Pour rapatrier les cours écrits par le prof dans `main`, les valider et les pousser :
@@ -65,7 +65,7 @@ On ne committe jamais le travail d'une autre session sans l'accord de l'utilisat
 ## Règles pour ne pas se gêner
 - Le **PROF ne touche pas** au périmètre site (`assets/`, `sw.js`, `index.html`, pages HTML…)
   sauf nécessité réelle, qu'il signale.
-- La **SITE ne réécrit pas** les cours (`matieres/**/md/*.md`).
+- La **SITE ne réécrit pas** les cours (`Cours/**/md/*.md`).
 - Le fichier `matieres/cours.js` (manifeste) peut être touché par les deux : garder des
   modifications **ciblées** pour limiter les conflits. En cas de conflit, c'est quasi
   toujours une simple concaténation d'entrées.

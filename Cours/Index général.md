@@ -1,0 +1,26 @@
+# Index général des cours
+
+> Point d'entrée de la vue graphe Obsidian. Chaque matière a son hub ; chaque module renvoie à son hub, à ses voisins et aux thèmes transverses.
+
+## Matières
+
+- 🧮 [[Cours/mathematiques/Index Mathématiques|Mathématiques]] — Fondations du Big Data et de l'IA : relations binaires, algèbre linéaire, probabilités, statistiques, optimisation, graphes, théorie de l'information.
+- 🐍 [[Cours/python/Index Python & Data|Python & Data]] — Python avancé, NumPy, Pandas, visualisation, nettoyage des données et scikit-learn.
+- 🤖 [[Cours/machine-learning/Index Machine Learning|Machine Learning]] — Apprentissage supervisé et non supervisé, arbres et ensembles, évaluation des modèles.
+- 🧠 [[Cours/deep-learning/Index Deep Learning|Deep Learning]] — Réseaux de neurones, entraînement, régularisation, PyTorch, CNN, séquences et transformers.
+- 🗄️ [[Cours/big-data/Index Big Data|Big Data]] — Hadoop / MapReduce, Spark, stockage distribué et traitement en streaming.
+- 🌿 [[Cours/git/Index Git|Git]] — Historique, branches, rebase, workflows et pull requests.
+- 🐳 [[Cours/docker/Index Docker|Docker]] — Conteneurs, images, Docker Compose et mise en production.
+- 🐧 [[Cours/linux/Index Linux|Linux]] — Fichiers, permissions, pipes, processus et SSH.
+- 🔧 [[Cours/langage-c/Index Langage C|Langage C]] — Bases du C : outils, premiers programmes, entrées / sorties.
+- 🦀 [[Cours/rust/Index Rust|Rust]] — Ownership, borrowing, types, traits, lifetimes, concurrence et écosystème Cargo.
+- 🧮 [[Cours/sql/Index SQL|SQL]] — Bases de données relationnelles et requêtes SQL.
+
+## Modèles
+
+- [[Cours/_modeles/_MODELE-de-cours|Modèle de cours]]
+- [[Cours/_modeles/_MODELE-aide-memoire|Modèle d'antisèche]]
+
+## Pharmacie
+
+- 💊 [[Pharmacie/Index Pharmacie|Index Pharmacie]] (notes dans le dossier `Pharmacie/`)

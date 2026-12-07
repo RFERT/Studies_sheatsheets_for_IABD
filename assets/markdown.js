@@ -55,6 +55,11 @@
     text = text.replace(/\\\(([\s\S]+?)\\\)/g, function (_, m) { return keep("\\(" + m + "\\)"); });
     // 2. code inline `...`
     text = text.replace(/`([^`]+?)`/g, function (_, m) { return keep("<code>" + esc(m) + "</code>"); });
+    // 2a. wikilinks Obsidian [[Cours/…|libellé]] / [[Pharmacie/…]] : affichés en texte (liens du graphe Obsidian)
+    text = text.replace(/\[\[((?:Cours|Pharmacie)\/[^\]|]+)(?:\|([^\]]+))?\]\]/g, function (_, target, label) {
+      return keep('<span class="wl" title="Lien de la vue graphe Obsidian">' +
+        esc((label || target.split("/").pop()).trim()) + "</span>");
+    });
     // 2b. glossaire [[terme|définition]] -> terme avec bulle d'aide au survol/focus
     text = text.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, function (_, term, def) {
       return keep('<span class="gloss" tabindex="0" data-def="' + escAttr(def.trim()) + '">' +

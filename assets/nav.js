@@ -184,7 +184,7 @@
     var mods = (s && s.modules) || [];
     for (var i = 0; i < mods.length; i++) {
       var f = mods[i] && mods[i].file;
-      if (typeof f === "string") { var m = f.match(/^\.?\/?(.*?)\/md\//); if (m) return m[1]; }
+      if (typeof f === "string") { var m = f.match(/^\.?\/?(?:Cours|matieres)\/([^\/]+)\/(?:md|fiches)\//); if (m) return "matieres/" + m[1]; }
     }
     // Matière codée déclarée seulement pour son antisèche : dossier déduit de `page`.
     var pm = s && typeof s.page === "string" && s.page.match(/^\.?\/?(matieres\/[^\/]+)\//);

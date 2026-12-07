@@ -5,7 +5,7 @@
    Chaque cours est d'abord une coquille « À venir » avec son programme prévu.
 
    👉 Pour REMPLIR un cours du catalogue :
-      écris-le normalement en Markdown (matieres/<x>/md/*.md) et déclare-le
+      écris-le normalement en Markdown (Cours/<x>/md/*.md) et déclare-le
       dans matieres/cours.js avec LE MÊME `code` qu'ici.
       La carte devient automatiquement « Disponible » et pointe vers le cours.
       Rien d'autre à toucher dans ce fichier.

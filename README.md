@@ -68,12 +68,12 @@ matieres/
 ### 🏭 Méthode « industrielle » (recommandée, sans coder)
 Écris un simple fichier **Markdown** et le moteur fabrique toute la page (sommaire, quiz,
 exercices, encarts, maths), l'ajoute au portail, à la navbar et à la recherche.
-1. Crée `matieres/<matiere>/md/` et écris tes modules en `.md`
-   (modèle : [`matieres/_MODELE-de-cours.md`](matieres/_MODELE-de-cours.md)).
+1. Crée `Cours/<matiere>/md/` et écris tes modules en `.md`
+   (modèle : [`Cours/_modeles/_MODELE-de-cours.md`](Cours/_modeles/_MODELE-de-cours.md)).
 2. Déclare la matière dans [`matieres/cours.js`](matieres/cours.js) (manifeste).
 3. C'est tout — guide complet : [`docs/CREER-UN-COURS.md`](docs/CREER-UN-COURS.md).
 
-Exemple vivant : la matière **Git & GitHub** (`matieres/git/md/`), servie par `cours.html?c=GIT`.
+Exemple vivant : la matière **Git & GitHub** (`Cours/git/md/`), servie par `cours.html?c=GIT`.
 
 ### ✍️ Méthode « HTML sur-mesure » (cours historiques)
 Pour un cours très spécifique (maths, python, rust), on peut toujours écrire des pages HTML dédiées :

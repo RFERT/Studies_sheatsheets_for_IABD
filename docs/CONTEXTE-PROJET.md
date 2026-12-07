@@ -16,8 +16,8 @@ utilisable sur PC et sur téléphone (Samsung S26 Ultra), hors-ligne, et publiab
 | Portail | tableau de bord (progression, séries, objectif hebdo, calendrier d'activité), recherche globale, favoris, reprise du dernier module |
 | Outils | navbar commune, Pomodoro, couleur d'accent, flashcards (répétition espacée), quiz mélangeables, mode examen chronométré, export PDF (maths) |
 | Technique | PWA (manifest + service worker), thème clair/sombre, responsive mobile, guides « accès mobile » et « GitHub Pages » |
-| Industrialisation | **Système de cours Markdown « zéro build »** : un `.md` + une ligne dans `matieres/cours.js` → page, portail, navbar et recherche auto (moteur `cours.html`/`course.js`/`markdown.js`). Exemple : matière **Git**. Modèle `matieres/_MODELE-de-cours.md`, guide `docs/CREER-UN-COURS.md` |
-| Miroirs Markdown | Les cours **maths** (`matieres/mathematiques/md/`) et **python** (`matieres/python/md/`) existent aussi en `.md` (générés depuis le HTML). **Non câblés au manifeste** : les pages HTML restent les versions live, les `.md` sont une source éditable / base de future migration |
+| Industrialisation | **Système de cours Markdown « zéro build »** : un `.md` + une ligne dans `matieres/cours.js` → page, portail, navbar et recherche auto (moteur `cours.html`/`course.js`/`markdown.js`). Exemple : matière **Git**. Modèle `Cours/_modeles/_MODELE-de-cours.md`, guide `docs/CREER-UN-COURS.md` |
+| Miroirs Markdown | Les cours **maths** (`Cours/mathematiques/md/`) et **python** (`Cours/python/md/`) existent aussi en `.md` (générés depuis le HTML). **Non câblés au manifeste** : les pages HTML restent les versions live, les `.md` sont une source éditable / base de future migration |
 | Culture | encarts « Culture & histoire » dans les cours existants |
 | Portail Pharmacie | **2ᵉ portail autonome** (`matieres/pharmacie/`, DEUST Préparateur en pharmacie) : 9 modules HTML, parité fonctionnelle avec le portail IABD (flashcards SM‑2, examen blanc, antisèches, glossaire, suivi, PWA…), stockage `pharma-*`, `sw.js` et manifeste propres. Voir la section « Portail Pharmacie (autonome) » ci-dessous |
 
@@ -118,5 +118,5 @@ automatiquement, et `.github/instructions/creer-un-cours.instructions.md` (règl
 s'attache dès qu'il crée/édite un fichier de cours. Tu n'as donc qu'à donner la tâche :
 > Je continue le projet de portail de cours IABD (dépôt `Studies_sheatsheets_for_IABD`). On travaille **uniquement
 > sur le contenu des cours** (`matieres/**`), via le système Markdown « zéro build » (voir le guide
-> `docs/CREER-UN-COURS.md` et le modèle `matieres/_MODELE-de-cours.md`). Aujourd'hui je veux un cours sur :
+> `docs/CREER-UN-COURS.md` et le modèle `Cours/_modeles/_MODELE-de-cours.md`). Aujourd'hui je veux un cours sur :
 > **[matière / sujet]**. Mon partiel est le : **[date]**.
