@@ -16,12 +16,12 @@ Le moteur (`cours.html` + `assets/course.js` + `assets/markdown.js`) rend la pag
 portail / la navbar / la recherche se remplissent automatiquement depuis le manifeste.
 
 👉 Référence complète : [`docs/CREER-UN-COURS.md`](../../docs/CREER-UN-COURS.md)
-👉 Modèle copiable avec toute la syntaxe : [`matieres/_MODELE-de-cours.md`](../../matieres/_MODELE-de-cours.md)
-👉 Exemple réel : `matieres/git/md/*.md` (matière `GIT`)
+👉 Modèle copiable avec toute la syntaxe : [`Cours/_modeles/_MODELE-de-cours.md`](../../Cours/_modeles/_MODELE-de-cours.md)
+👉 Exemple réel : `Cours/git/md/*.md` (matière `GIT`)
 
 ## Procédure (3 étapes, sans coder)
 
-1. **Crée** `matieres/<matiere>/md/` et écris un fichier `.md` par module.
+1. **Crée** `Cours/<matiere>/md/` et écris un fichier `.md` par module.
 2. **Déclare** la matière dans [`matieres/cours.js`](../../matieres/cours.js) (`window.COURS.subjects`) :
    ```js
    {
@@ -29,7 +29,7 @@ portail / la navbar / la recherche se remplissent automatiquement depuis le mani
      desc: "Phrase affichée sur la carte du portail.", tags: ["SQL", "jointures"],
      modules: [
        { id: "intro", title: "Introduction au SQL", desc: "…",
-         badge: "Module 1", file: "matieres/sql/md/0-intro.md" }
+         badge: "Module 1", file: "Cours/sql/md/0-intro.md" }
      ]
    }
    ```
@@ -52,22 +52,22 @@ portail / la navbar / la recherche se remplissent automatiquement depuis le mani
 Une **antisèche** est une fiche de révision dense et imprimable, générée
 automatiquement depuis **un seul fichier Markdown**, sans coder de page.
 
-1. **Écris** `matieres/<matiere>/md/aide.md` (modèle : [`matieres/_MODELE-aide-memoire.md`](../../matieres/_MODELE-aide-memoire.md)).
+1. **Écris** `Cours/<matiere>/md/aide.md` (modèle : [`Cours/_modeles/_MODELE-aide-memoire.md`](../../Cours/_modeles/_MODELE-aide-memoire.md)).
 2. **Déclare-la** dans [`matieres/cours.js`](../../matieres/cours.js) en ajoutant au sujet :
    ```js
-   aide: "matieres/<matiere>/md/aide.md",
+   aide: "Cours/<matiere>/md/aide.md",
    ```
 3. **Rien d'autre.** L'antisèche est servie par `aide.html?c=CODE`, reliée
    automatiquement (carte du portail, menu « Antisèches », recherche, bouton sur
    la page du cours), avec boutons **Imprimer/PDF**, **Copier**, **Télécharger .md**.
 
 > 🧩 **Matière codée sur-mesure** (Maths, Python, SQL…) : déclare une entrée sans `modules`
-> avec `page: "matieres/<x>/index.html"` + `aide: "matieres/<x>/md/aide.md"`. Le cours codé
+> avec `page: "matieres/<x>/index.html"` + `aide: "Cours/<x>/md/aide.md"`. Le cours codé
 > reste utilisé ; seule l'antisèche est générée et greffée à sa carte, au menu et à la recherche.
 
 > 📐 **Mise en page** : chaque titre `##` devient une **carte** qui coule en colonnes.
 > Garde les cartes **courtes et autonomes** (une notion = une carte). Même syntaxe que
-> les cours (`:::`, quiz, `exo`, `culture`, LaTeX, code). Exemple réel : `matieres/git/md/aide.md`.
+> les cours (`:::`, quiz, `exo`, `culture`, LaTeX, code). Exemple réel : `Cours/git/md/aide.md`.
 
 ## Structure d'un fichier `.md`
 

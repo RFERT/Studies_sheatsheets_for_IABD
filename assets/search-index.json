@@ -987,7 +987,7 @@
 "type": "section",
 "t": "Hachage & collisions",
 "u": "matieres/mathematiques/modules/module-9-big-data.html#hash",
-"k": "Module 9 — Maths du Big Data fonction de hachage collision tables de hachage sharding consistent hashing Quiz 1.1"
+"k": "Module 9 — Maths du Big Data fonction de hachage collision tables de hachage sharding consistent hashing Quiz 1.1 🧪 Labo — Répartir des clés sur des machines hash mod N hachage cohérent"
 },
 {
 "s": "Mathématiques",
@@ -1032,7 +1032,7 @@
 "type": "section",
 "t": "Streaming & MapReduce",
 "u": "matieres/mathematiques/modules/module-9-big-data.html#stream",
-"k": "Module 9 — Maths du Big Data flux continu résumé Map Shuffle Reduce associatives et commutatives Quiz 6.1 Quiz 6.2"
+"k": "Module 9 — Maths du Big Data flux continu résumé Map Shuffle Reduce associatives et commutatives Quiz 6.1 Quiz 6.2 🧪 Labo — MapReduce : map, shuffle, reduce hash(clé) mod R"
 },
 {
 "s": "Mathématiques",
@@ -1670,7 +1670,7 @@
 "color": "#3b82f6",
 "type": "fiche",
 "t": "Fiche de révision — Module 0 : Python avancé & idiomatique",
-"u": "matieres/python/fiches/fiche-0-python-avance.md",
+"u": "Cours/python/fiches/fiche-0-python-avance.md",
 "k": "fiche révision téléchargeable python"
 },
 {
@@ -1679,7 +1679,7 @@
 "color": "#3b82f6",
 "type": "fiche",
 "t": "Fiche de révision — Module 1 : NumPy",
-"u": "matieres/python/fiches/fiche-1-numpy.md",
+"u": "Cours/python/fiches/fiche-1-numpy.md",
 "k": "fiche révision téléchargeable python"
 },
 {
@@ -1688,7 +1688,7 @@
 "color": "#3b82f6",
 "type": "fiche",
 "t": "Fiche de révision — Module 2 : Pandas",
-"u": "matieres/python/fiches/fiche-2-pandas.md",
+"u": "Cours/python/fiches/fiche-2-pandas.md",
 "k": "fiche révision téléchargeable python"
 },
 {
@@ -1697,7 +1697,7 @@
 "color": "#3b82f6",
 "type": "fiche",
 "t": "Fiche de révision — Module 3 : Visualisation",
-"u": "matieres/python/fiches/fiche-3-visualisation.md",
+"u": "Cours/python/fiches/fiche-3-visualisation.md",
 "k": "fiche révision téléchargeable python"
 },
 {
@@ -1706,7 +1706,7 @@
 "color": "#3b82f6",
 "type": "fiche",
 "t": "Fiche de révision — Module 4 : Nettoyage & feature engineering",
-"u": "matieres/python/fiches/fiche-4-nettoyage-features.md",
+"u": "Cours/python/fiches/fiche-4-nettoyage-features.md",
 "k": "fiche révision téléchargeable python"
 },
 {
@@ -1715,7 +1715,7 @@
 "color": "#3b82f6",
 "type": "fiche",
 "t": "Fiche de révision — Module 5 : scikit-learn & workflow ML",
-"u": "matieres/python/fiches/fiche-5-scikit-learn.md",
+"u": "Cours/python/fiches/fiche-5-scikit-learn.md",
 "k": "fiche révision téléchargeable python"
 },
 {
@@ -1724,7 +1724,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Examen blanc final — Partiel type (toutes notions)",
-"u": "matieres/mathematiques/fiches/examen-blanc-final.md",
+"u": "Cours/mathematiques/fiches/examen-blanc-final.md",
 "k": "fiche révision téléchargeable"
 },
 {
@@ -1733,7 +1733,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Fiche de révision — Module 0 : Fondations",
-"u": "matieres/mathematiques/fiches/fiche-0-fondations.md",
+"u": "Cours/mathematiques/fiches/fiche-0-fondations.md",
 "k": "fiche révision téléchargeable"
 },
 {
@@ -1742,7 +1742,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Fiche de révision — Module 1 : Relations binaires",
-"u": "matieres/mathematiques/fiches/fiche-1-relations-binaires.md",
+"u": "Cours/mathematiques/fiches/fiche-1-relations-binaires.md",
 "k": "fiche révision téléchargeable"
 },
 {
@@ -1751,7 +1751,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Fiche de révision — Module 10 : Combinatoire avancée",
-"u": "matieres/mathematiques/fiches/fiche-10-combinatoire.md",
+"u": "Cours/mathematiques/fiches/fiche-10-combinatoire.md",
 "k": "fiche révision téléchargeable"
 },
 {
@@ -1760,7 +1760,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Fiche de révision — Module 2 : Algèbre linéaire",
-"u": "matieres/mathematiques/fiches/fiche-2-algebre-lineaire.md",
+"u": "Cours/mathematiques/fiches/fiche-2-algebre-lineaire.md",
 "k": "fiche révision téléchargeable"
 },
 {
@@ -1769,7 +1769,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Fiche de révision — Module 3 : Probabilités",
-"u": "matieres/mathematiques/fiches/fiche-3-probabilites.md",
+"u": "Cours/mathematiques/fiches/fiche-3-probabilites.md",
 "k": "fiche révision téléchargeable"
 },
 {
@@ -1778,7 +1778,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Fiche de révision — Module 4 : Statistiques",
-"u": "matieres/mathematiques/fiches/fiche-4-statistiques.md",
+"u": "Cours/mathematiques/fiches/fiche-4-statistiques.md",
 "k": "fiche révision téléchargeable"
 },
 {
@@ -1787,7 +1787,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Fiche de révision — Module 5 : Analyse & Optimisation",
-"u": "matieres/mathematiques/fiches/fiche-5-optimisation.md",
+"u": "Cours/mathematiques/fiches/fiche-5-optimisation.md",
 "k": "fiche révision téléchargeable"
 },
 {
@@ -1796,7 +1796,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Fiche de révision — Module 6 : Théorie des graphes",
-"u": "matieres/mathematiques/fiches/fiche-6-graphes.md",
+"u": "Cours/mathematiques/fiches/fiche-6-graphes.md",
 "k": "fiche révision téléchargeable"
 },
 {
@@ -1805,7 +1805,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Fiche de révision — Module 7 : Discret & Complexité",
-"u": "matieres/mathematiques/fiches/fiche-7-discret-complexite.md",
+"u": "Cours/mathematiques/fiches/fiche-7-discret-complexite.md",
 "k": "fiche révision téléchargeable"
 },
 {
@@ -1814,7 +1814,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Fiche de révision — Module 8 : Théorie de l'information",
-"u": "matieres/mathematiques/fiches/fiche-8-information.md",
+"u": "Cours/mathematiques/fiches/fiche-8-information.md",
 "k": "fiche révision téléchargeable"
 },
 {
@@ -1823,7 +1823,7 @@
 "color": "#6c8cff",
 "type": "fiche",
 "t": "Fiche de révision — Module 9 : Maths du Big Data",
-"u": "matieres/mathematiques/fiches/fiche-9-big-data.md",
+"u": "Cours/mathematiques/fiches/fiche-9-big-data.md",
 "k": "fiche révision téléchargeable"
 },
 {

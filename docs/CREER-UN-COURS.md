@@ -4,17 +4,17 @@ Ce portail intègre un **système de cours industrialisé** : tu écris un simpl
 Markdown (`.md`), et le moteur fabrique automatiquement la page complète (sommaire, quiz,
 exercices, encarts, maths), l'ajoute au **portail**, à la **navbar** et à la **recherche**.
 
-> 🧭 Modèle prêt à copier avec toute la syntaxe : [`matieres/_MODELE-de-cours.md`](../matieres/_MODELE-de-cours.md)
+> 🧭 Modèle prêt à copier avec toute la syntaxe : [`Cours/_modeles/_MODELE-de-cours.md`](../Cours/_modeles/_MODELE-de-cours.md)
 
 ## Les 3 étapes pour ajouter un cours
 
 ### 1. Crée un dossier pour la matière
 ```
-matieres/<nom-matiere>/md/
+Cours/<nom-matiere>/md/
 ```
 
 ### 2. Écris tes modules en Markdown
-Un fichier `.md` par module, par exemple `matieres/<nom-matiere>/md/0-intro.md`.
+Un fichier `.md` par module, par exemple `Cours/<nom-matiere>/md/0-intro.md`.
 Commence par le **front-matter** (bloc entre `---`), puis le contenu :
 
 ```markdown
@@ -50,7 +50,7 @@ Ouvre [`matieres/cours.js`](../matieres/cours.js) et ajoute une entrée dans `su
   tags: ["commit", "branch"],
   modules: [
     { id: "bases", title: "Les bases", desc: "…",
-      badge: "Module 1", file: "matieres/git/md/0-bases.md" }
+      badge: "Module 1", file: "Cours/git/md/0-bases.md" }
   ]
 }
 ```

@@ -109,7 +109,7 @@ add("python", "fiche", "Antisèche Python & Data (aide-mémoire)",
     "cheat sheet référence rapide numpy pandas groupby comprehension broadcasting dict liste")
 
 # ---- Fiches Python téléchargeables ----
-py_fic = ROOT / "matieres" / "python" / "fiches"
+py_fic = ROOT / "Cours" / "python" / "fiches"
 for f in sorted(py_fic.glob("*.md")):
     first = ""
     for line in f.read_text(encoding="utf-8").splitlines():
@@ -119,7 +119,7 @@ for f in sorted(py_fic.glob("*.md")):
     add("python", "fiche", first or f.stem, rel(f), "fiche révision téléchargeable python")
 
 # ---- Fiches de révision téléchargeables ----
-fic_dir = ROOT / "matieres" / "mathematiques" / "fiches"
+fic_dir = ROOT / "Cours" / "mathematiques" / "fiches"
 for f in sorted(fic_dir.glob("*.md")):
     first = ""
     for line in f.read_text(encoding="utf-8").splitlines():
