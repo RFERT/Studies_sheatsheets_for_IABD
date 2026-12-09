@@ -387,6 +387,23 @@ mon_app/
 - Builder pattern, newtype (`struct Metres(f64)`), `impl From<…>` pour les conversions.
 - `cargo clippy` + `cargo fmt` avant chaque commit.
 
+## Approfondissements clés
+
+| Sujet | À retenir |
+| --- | --- |
+| Débordement | constant → refusé à la compilation ; à l'exécution : panique en debug, wrapping en release ; choisir `checked_` / `wrapping_` / `saturating_` / `overflowing_` |
+| Conversions | `From`/`into` sans perte · `TryFrom`/`try_into` faillible · `as` tronque (`300 as u8 == 44`) et sature flottant → entier |
+| Division signée | `-7 / 2 == -3`, `-7 % 2 == -1` ; comportement « Python » : `div_euclid` / `rem_euclid` |
+| Flottants | pas `Eq`/`Ord` (NaN) : trier avec `sort_by(\|a, b\| a.total_cmp(b))` |
+| Fat pointers | `&[T]`, `&str` = ptr + longueur (16 o) ; `&dyn Trait` = ptr + vtable |
+| Drops | ordre inverse de déclaration ; `let _ = x` libère tout de suite, `let _x = x` en fin de portée |
+| Sortir d'une collection | pas `v[i]` (E0507) : `remove`, `pop`, `swap_remove`, `mem::take`, `mem::replace` |
+| Élision | 1) une lifetime par entrée · 2) une seule entrée → sortie · 3) `&self` → sortie |
+| `'static` | `&'static T` = vit tout le programme ; `T: 'static` = ne contient aucun emprunt non-`'static` |
+| Closures | `Fn` (lit) ⊂ `FnMut` (modifie) ⊂ `FnOnce` (consomme) ; `move` = mode de capture, pas le trait |
+| Threads | `Send` = déplaçable, `Sync` = partageable par `&` ; `thread::scope` permet d'emprunter |
+| Pointeurs | `Box` unique · `Rc` partagé · `Rc<RefCell>` partagé mutable · `Arc<Mutex>` multi-thread · `Weak` sans posséder · `Cell` pour un petit `Copy` |
+
 ## Checklist « ce code compile-t-il ? »
 
 1. La valeur a-t-elle été **déplacée** avant cet usage ? (E0382)
@@ -397,6 +414,8 @@ mon_app/
 6. Le type générique a-t-il les **bornes** nécessaires ? (E0277/E0369)
 7. Le `?` est-il dans une fonction qui renvoie `Result`/`Option` ?
 8. Les données envoyées dans un thread sont-elles `Send` et capturées avec `move` ? (E0373)
+9. Déplace-t-on hors d'un index ou d'une référence (E0507), ou une valeur encore empruntée (E0505) ? Réaffecte-t-on une valeur empruntée (E0506) ?
+10. Emprunte-t-on un temporaire détruit à la fin de l'instruction ? (E0716)
 
 ## Trous à réviser
 
@@ -406,6 +425,10 @@ mon_app/
 - Les itérateurs sont ==paresseux== : sans consommateur, rien n'est calculé.
 - `RefCell` vérifie les règles d'emprunt ==à l'exécution== et panique en cas de violation.
 - Pour partager une donnée modifiable entre threads : ==`Arc<Mutex<T>>`==.
+- Un cycle de `Rc` provoque une ==fuite mémoire== ; on le casse avec un ==`Weak`==.
+- Avec `&self` en entrée, la lifetime de sortie élidée est celle de ==`self`==.
+- `take_while` s'arrête au ==premier élément qui échoue==, contrairement à `filter`.
+- `?` convertit l'erreur grâce au trait ==`From`==.
 
 ::: quiz Auto-test — ownership
 Que se passe-t-il ? `let v = vec![1]; let w = v; println!("{:?}", v);`

@@ -4,8 +4,8 @@ subtitle: Relier les scores aux erreurs réelles et éviter de sélectionner un 
 domains: IA, DATA
 tags: métriques, matrice de confusion, précision, rappel, F1, validation croisée, seuil, ROC-AUC
 niveau: Intermédiaire
-duree: 40 min
-objectifs: Lire une matrice de confusion ; choisir des métriques selon les coûts d'erreur ; comparer des modèles sans contaminer le test final.
+duree: 90 min
+objectifs: Lire une matrice de confusion ; choisir des métriques selon les coûts d'erreur ; interpréter ROC-AUC et aire précision-rappel ; fixer un seuil par les coûts ; vérifier la calibration ; comparer des modèles sans contaminer le test final (validation imbriquée).
 ---
 
 ## 1. Une métrique répond à une question
@@ -113,6 +113,185 @@ Si les fraudes sont rares, un modèle qui prédit toujours « légitime » peut 
 Sur la même validation, le modèle A a précision 0,90 et rappel 0,40 ; le modèle B a précision 0,70 et rappel 0,75. Lequel choisir pour un premier tri médical où manquer un patient atteint est très coûteux ? Quelle vérification reste indispensable ?
 ?? Voir la solution
 Le modèle B est un meilleur candidat si l'objectif prioritaire est de réduire les faux négatifs, car son rappel est supérieur. Il faut cependant examiner le nombre de faux positifs, la qualité des données, les performances par sous-population et le protocole de validation. La décision finale dépend du contexte clinique et ne se réduit pas à un score unique.
+:::
+
+## 7. Approfondissement — évaluer comme un professionnel
+
+### Une démonstration complète en classe rare
+
+```python
+import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import average_precision_score, confusion_matrix, roc_auc_score
+from sklearn.model_selection import train_test_split
+
+X, y = make_classification(n_samples=20000, n_features=10, n_informative=5, weights=[0.98],
+                           class_sep=1.0, random_state=0)          # environ 2,6 % de positifs
+Xtr, Xte, ytr, yte = train_test_split(X, y, stratify=y, test_size=0.5, random_state=0)
+s = LogisticRegression(max_iter=1000).fit(Xtr, ytr).predict_proba(Xte)[:, 1]
+
+pos, neg = s[yte == 1], s[yte == 0]
+print("ROC-AUC     :", round(roc_auc_score(yte, s), 4))
+print("P(s+ > s-)  :", round(float(np.mean(pos[:, None] > neg[None, :])), 4))   # même valeur !
+print("AP (aire PR):", round(average_precision_score(yte, s), 3))
+for seuil in (0.5, 0.2, 0.05):
+    tn, fp, fn, tp = confusion_matrix(yte, (s >= seuil).astype(int)).ravel()
+    print(f"seuil {seuil}: VP={tp} FP={fp} FN={fn} précision={tp / (tp + fp):.2f} rappel={tp / (tp + fn):.2f}")
+```
+
+| Seuil | VP | FP | FN | Précision | Rappel |
+| --- | --- | --- | --- | --- | --- |
+| 0,5 | 108 | 3 | 148 | 0,97 | 0,42 |
+| 0,2 | 144 | 53 | 112 | 0,73 | 0,56 |
+| 0,05 | 178 | 598 | 78 | 0,23 | 0,70 |
+
+Le **même** modèle, avec les **mêmes** probabilités, peut être « très précis » ou « très sensible » : le seuil est une décision, pas une propriété du modèle. L'accuracy au seuil 0,5 serait de 98,5 %… à peine mieux que les 97,4 % du « toujours négatif ».
+
+::: def Ce que mesure vraiment l'AUC
+La ROC-AUC est égale à la **probabilité qu'un positif tiré au hasard reçoive un score plus élevé qu'un négatif tiré au hasard** (statistique de Mann-Whitney). Le code le vérifie : 0,8539 dans les deux calculs. Conséquences : l'AUC ne dépend **pas** du seuil, ni de la calibration (toute transformation croissante des scores la laisse inchangée), ni directement de la prévalence. C'est une mesure de **classement**.
+:::
+
+### ROC ou précision-rappel ?
+
+Ici, ROC-AUC = 0,85 mais **AP** (*average precision*, l'aire sous la courbe précision-rappel) = 0,64. Les deux ne mesurent pas la même chose :
+
+- La courbe ROC utilise le **taux de faux positifs** \(FP/(FP+VN)\). Avec 9 744 négatifs, 598 faux positifs ne font que 6 % : la courbe reste flatteuse.
+- La courbe PR utilise la **précision** \(VP/(VP+FP)\) : ces mêmes 598 faux positifs noient les 178 vrais positifs (précision 0,23). C'est ce que vit l'équipe qui traite les alertes.
+
+Une AP « aléatoire » vaut la **prévalence** (0,026 ici), alors qu'une ROC-AUC aléatoire vaut 0,5. Pour une classe rare où l'on agit sur les positifs prédits (fraude, maladie rare, recherche d'information), la courbe précision-rappel est plus parlante.
+
+### Choisir le seuil par les coûts
+
+Si un faux négatif coûte \(c_{FN}\) et un faux positif \(c_{FP}\), il vaut mieux prédire « positif » dès que le coût attendu est plus faible : \(p\,c_{FN} > (1-p)\,c_{FP}\), soit
+
+\[ p > t^\star = \frac{c_{FP}}{c_{FP} + c_{FN}} \]
+
+… **à condition que les probabilités soient calibrées**. Avec \(c_{FN} = 10\) et \(c_{FP} = 1\), \(t^\star = 1/11 \approx 0{,}09\). En pratique, on choisit le seuil qui minimise le coût sur un jeu de **validation** :
+
+```python
+import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+
+X, y = make_classification(n_samples=20000, n_features=10, n_informative=5, weights=[0.98],
+                           class_sep=1.0, random_state=0)
+Xtr, Xte, ytr, yte = train_test_split(X, y, stratify=y, test_size=0.5, random_state=0)
+Xa, Xv, ya, yv = train_test_split(Xtr, ytr, stratify=ytr, random_state=1)   # train / validation
+
+def cout(scores, verite, t, c_fn=10, c_fp=1):
+    fn = np.sum((scores < t) & (verite == 1))
+    fp = np.sum((scores >= t) & (verite == 0))
+    return c_fn * fn + c_fp * fp
+
+m = LogisticRegression(max_iter=1000).fit(Xa, ya)
+sv = m.predict_proba(Xv)[:, 1]
+seuils = np.round(np.arange(0.01, 1.0, 0.01), 2)
+t_choisi = seuils[np.argmin([cout(sv, yv, t) for t in seuils])]   # choisi sur la VALIDATION
+st = m.predict_proba(Xte)[:, 1]
+print("seuil choisi :", t_choisi)                                       # 0.11 (théorie : 0.091)
+print("coût test à 0.5 :", cout(st, yte, 0.5), "| au seuil choisi :", cout(st, yte, t_choisi))   # 1453 | 1116
+```
+
+Le seuil appris (0,11) est proche du seuil théorique (0,09), et le coût sur le **test** baisse de 23 %. Depuis scikit-learn 1.5, `TunedThresholdClassifierCV` automatise cette recherche par validation croisée, avec une métrique de ton choix.
+
+### Calibration : une probabilité tient-elle sa promesse ?
+
+Un modèle est **calibré** si, parmi les cas auxquels il attribue 0,8, environ 80 % sont réellement positifs. Le **score de Brier** \(\frac{1}{n}\sum_i (p_i - y_i)^2\) mesure à la fois la discrimination et la calibration (plus bas = mieux). Sur les données précédentes, en regardant les cas où le modèle annonce plus de 0,8 :
+
+| Modèle | Brier | ROC-AUC | Probabilité moyenne annoncée (p > 0,8) | Taux réel de positifs |
+| --- | --- | --- | --- | --- |
+| Régression logistique | 0,0134 | 0,854 | 0,92 | 1,00 |
+| Bayes naïf gaussien | 0,0200 | 0,826 | 0,94 | 0,88 |
+
+Le Bayes naïf est **trop sûr de lui** (son hypothèse d'indépendance des variables multiplie des évidences corrélées). La régression logistique, qui optimise directement la log-loss, est en général mieux calibrée — ici même légèrement prudente pour les scores élevés. Outils : `calibration_curve` (diagramme de fiabilité) et `CalibratedClassifierCV` (calibration *sigmoid* de Platt ou *isotonic*, apprise sur des plis séparés).
+
+::: warn Rééquilibrer les classes casse la calibration
+Sur-échantillonner les positifs (SMOTE) ou utiliser `class_weight="balanced"` change la prévalence vue par le modèle : ses probabilités ne correspondent plus à la réalité (elles sont gonflées). Ce n'est pas grave si l'on ne regarde que le classement (AUC) ou si l'on ajuste le seuil sur validation ; c'est un vrai problème si l'on utilise \(p\) comme une probabilité (calcul de coûts attendus, tarification). Souvent, garder les données d'origine et **déplacer le seuil** est plus simple et plus sain.
+:::
+
+### Validation croisée imbriquée : le coût caché du réglage
+
+Le `best_score_` d'un `GridSearchCV` est le **maximum** de plusieurs scores bruités : il est optimiste. Démonstration sur des étiquettes **aléatoires**, où aucune configuration ne peut faire mieux que 50 % :
+
+```python
+import numpy as np
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_score
+from sklearn.svm import SVC
+
+rng = np.random.default_rng(2)
+X = rng.normal(size=(200, 20))
+y = rng.integers(0, 2, 200)                              # aucune information à apprendre
+grille = {"C": [0.01, 0.1, 1, 10, 100, 1000], "gamma": [0.0001, 0.001, 0.01, 0.1, 1, 10]}
+interne = StratifiedKFold(5, shuffle=True, random_state=0)
+externe = StratifiedKFold(5, shuffle=True, random_state=1)
+
+gs = GridSearchCV(SVC(), grille, cv=interne).fit(X, y)
+imbrique = cross_val_score(GridSearchCV(SVC(), grille, cv=interne), X, y, cv=externe)
+print("best_score_ :", round(gs.best_score_, 3), "| validation imbriquée :", round(imbrique.mean(), 3))
+# best_score_ : 0.585 | validation imbriquée : 0.5
+```
+
+En choisissant la meilleure de 36 configurations, on obtient 58,5 % sur du bruit pur. La **validation imbriquée** répète toute la recherche d'hyperparamètres à l'intérieur de chaque pli externe : le pli externe n'a jamais servi à choisir, son score (50 %) est honnête. Plus la grille est grande et le jeu petit, plus l'écart est important. Le schéma « train/validation pour régler, test final consulté une fois » réalise la même idée.
+
+### L'incertitude d'un score
+
+Un score n'est qu'une **estimation**. Sur 256 positifs de test, un rappel de 0,56 a un intervalle de confiance à 95 % d'environ ± 0,06 (approximation binomiale \(\pm 1{,}96\sqrt{p(1-p)/n}\)). Avant de conclure qu'un modèle à 0,57 bat un modèle à 0,55 :
+
+- regarder l'**écart-type** des scores entre plis de validation croisée (`cross_val_score(...).std()`) ;
+- comparer les modèles sur les **mêmes plis** (différences appariées), ou par bootstrap du jeu de test ;
+- se demander si l'écart a une **valeur métier**.
+
+### Classification multiclasse : quelle moyenne ?
+
+| Moyenne | Calcul | Usage |
+| --- | --- | --- |
+| `micro` | compte VP, FP, FN sur toutes les classes ensemble | = accuracy en monolabel ; dominée par les grandes classes |
+| `macro` | moyenne simple des scores par classe | chaque classe compte autant : révèle les classes rares mal traitées |
+| `weighted` | moyenne pondérée par l'effectif de chaque classe | intermédiaire |
+
+`classification_report(y_true, y_pred)` affiche les trois, ainsi que précision, rappel et F1 par classe : c'est le premier réflexe en multiclasse.
+
+::: quiz Quiz 5.5 — Lire une AUC
+Un modèle a une ROC-AUC de 0,85. Quelle interprétation est correcte ?
+
+- [ ] Il classe correctement 85 % des exemples
+- [x] Un positif tiré au hasard a 85 % de chances d'avoir un score plus élevé qu'un négatif tiré au hasard
+- [ ] Sa précision vaut 0,85 au seuil 0,5
+- [ ] Ses probabilités sont exactes à 85 %
+  > L'AUC est une mesure de **classement**, indépendante du seuil et de la calibration. Le même modèle peut avoir une précision de 0,97 ou de 0,23 selon le seuil choisi.
+:::
+
+::: quiz Quiz 5.6 — Seuil optimal
+Un faux négatif coûte 20 €, un faux positif 2 €. Avec des probabilités bien calibrées, à partir de quelle probabilité faut-il prédire « positif » ?
+
+- [ ] 0,5
+- [ ] 0,1 exactement parce que 2/20 = 0,1
+- [x] \(2/(2+20) \approx 0{,}09\)
+- [ ] 0,91
+  > On prédit positif quand le coût attendu de l'ignorer, \(20p\), dépasse celui d'une fausse alerte, \(2(1-p)\), soit \(p > 2/22\). La formule exige des probabilités calibrées ; sinon, on choisit le seuil empiriquement sur validation.
+:::
+
+::: exo Exercice — De la matrice aux métriques
+Sur 1 000 dossiers dont 50 frauduleux, un modèle produit VP = 40, FN = 10, FP = 60.
+1. Calcule VN, l'accuracy, la précision, le rappel et le F1.
+2. Quelle est l'accuracy du modèle « jamais de fraude » ?
+3. Le coût d'une fraude manquée est 500 €, celui d'une enquête inutile 20 €. Compare le coût total des deux modèles.
+?? Voir la solution
+1. VN \(= 950 - 60 = 890\). Accuracy \(= (40 + 890)/1000 = 0{,}93\). Précision \(= 40/(40+60) = 0{,}40\). Rappel \(= 40/50 = 0{,}80\). F1 \(= 2 \times 0{,}4 \times 0{,}8/(0{,}4 + 0{,}8) \approx 0{,}53\).
+2. « Jamais de fraude » : \(950/1000 = 0{,}95\) — **meilleure** accuracy que le modèle !
+3. Modèle : \(10 \times 500 + 60 \times 20 = 5\,000 + 1\,200 = 6\,200\) €. « Jamais de fraude » : \(50 \times 500 = 25\,000\) €. Le modèle à l'accuracy la plus faible économise 18 800 € : l'accuracy mesurait la mauvaise chose. (Pour être complet, on ajouterait le coût des 40 enquêtes justifiées, \(40 \times 20 = 800\) €, ce qui ne change pas la conclusion.)
+:::
+
+::: exo Exercice — Trouver la faille du protocole
+Une data scientist annonce : « Après avoir testé 200 combinaisons d'hyperparamètres avec `GridSearchCV(cv=5)` sur mes 300 lignes, mon meilleur modèle atteint 0,91 de F1. J'ai ensuite rééquilibré les classes avec SMOTE sur l'ensemble des données puis refait la recherche : 0,94. » Relève les problèmes et propose un protocole correct.
+?? Voir la solution
+- **Optimisme de sélection** : 0,91 est le maximum de 200 estimations bruitées sur un petit jeu ; ce n'est pas une estimation de la performance future.
+- **Fuite** : SMOTE appliqué **avant** la validation croisée crée des exemples synthétiques interpolés entre des points qui se retrouvent ensuite dans les plis de validation. Les plis de validation contiennent des quasi-copies de l'entraînement : 0,94 est gonflé.
+- Pas de test final indépendant.
+
+Protocole : mettre à part un test (ou utiliser une validation **imbriquée**, vu la petite taille) ; placer le rééquilibrage **dans** le pipeline (`imblearn.pipeline.Pipeline`, pour qu'il ne s'applique qu'aux plis d'entraînement), ou plutôt ne pas rééquilibrer et ajuster le **seuil** ; réduire la grille ; rapporter moyenne **et** écart-type des scores, comparés à une baseline.
 :::
 
 ::: culture La mesure fait partie du modèle

@@ -75,6 +75,197 @@ Les conditions doivent être des `bool` stricts. `if 3 { ... }` ne compile pas (
 La boucle `loop` qui peut renvoyer une valeur via `break valeur` est unique : elle remplace élégamment les motifs « répéter jusqu’à obtenir un résultat ». `for i in 0..5` utilise un **intervalle** (`Range`), qui est un itérateur — pas une liste matérialisée (comme `range` en Python 3).
 :::
 
+## Approfondissement — tout est expression
+
+### Le type de chaque construction
+
+| Construction | Type de l'expression |
+| --- | --- |
+| `{ a; b; c }` | type de `c` (dernière expression sans `;`) |
+| `{ a; b; }` | `()` |
+| `if c { x } else { y }` | type commun de `x` et `y` (ils doivent être identiques) |
+| `if c { x }` (sans `else`) | `()` — donc `x` doit être `()` |
+| `loop { … break v; }` | type de `v` |
+| `while …` / `for …` | toujours `()` |
+| `return`, `break`, `continue`, `panic!()`, `loop {}` sans `break` | `!` (« never ») |
+
+::: warn Erreur de compilation typique
+`let x = if n > 0 { 1 };` → **E0317** *if may be missing an else clause* : sans `else`, l'expression vaudrait `()` quand la condition est fausse. Et `if c { 1 } else { "un" }` → **E0308** : les deux branches doivent avoir le même type.
+:::
+
+### Le type `!` : pourquoi `return` « rentre » dans n'importe quel type
+
+Une expression de type `!` ne produit **jamais** de valeur (elle quitte la fonction, la boucle, ou fait planter) ; le compilateur l'accepte donc là où n'importe quel type est attendu :
+
+```rust
+fn parse_ou_zero(s: &str) -> i32 {
+    let n: i32 = match s.parse() {
+        Ok(v) => v,          // i32
+        Err(_) => return 0,  // type ! : compatible avec i32
+    };
+    n * 2
+}
+
+fn erreur_fatale(msg: &str) -> ! {   // fonction « divergente » : ne retourne jamais
+    panic!("fatal : {msg}");
+}
+
+fn main() {
+    println!("{}", parse_ou_zero("21"));   // 42
+    println!("{}", parse_ou_zero("abc"));  // 0
+    let x: u8 = if true { 7 } else { erreur_fatale("impossible") };
+    println!("{x}");
+}
+```
+
+### `let … else` : sortir tôt proprement (Rust 1.65+)
+
+```rust
+fn premier_mot_en_nombre(ligne: &str) -> Option<i32> {
+    let Some(mot) = ligne.split_whitespace().next() else {
+        return None;            // le bloc else DOIT diverger (return, break, panic…)
+    };
+    let Ok(n) = mot.parse::<i32>() else {
+        return None;
+    };
+    Some(n)                     // mot et n sont utilisables ici, sans imbrication
+}
+
+fn main() {
+    println!("{:?}", premier_mot_en_nombre("12 pommes"));  // Some(12)
+    println!("{:?}", premier_mot_en_nombre("douze"));      // None
+}
+```
+
+C'est l'équivalent typé du *guard clause* Python (`if not x: return None`) : le cas nominal reste au premier niveau d'indentation.
+
+### Boucles étiquetées et blocs étiquetés
+
+```rust
+fn main() {
+    let grille = [[1, 4, 7], [2, 5, 8], [3, 6, 9]];
+    let mut trouve = None;
+    'lignes: for (i, ligne) in grille.iter().enumerate() {
+        for (j, &v) in ligne.iter().enumerate() {
+            if v == 5 {
+                trouve = Some((i, j));
+                break 'lignes;          // sort des DEUX boucles d'un coup
+            }
+        }
+    }
+    println!("{trouve:?}");             // Some((1, 1))
+
+    let n = 12;
+    let categorie = 'calcul: {          // un bloc peut aussi être étiqueté
+        if n < 0 { break 'calcul "négatif"; }
+        if n % 2 == 0 { break 'calcul "pair"; }
+        "impair"
+    };
+    println!("{categorie}");            // pair
+}
+```
+
+::: py Comparaison Python
+Python n'a pas de `break` multi-niveaux : on utilise un drapeau, une exception ou une fonction avec `return`. Rust a des **étiquettes** (`'nom:`) utilisables avec `break` et `continue`. Le `for … else` de Python n'existe pas ; on le remplace par une recherche qui renvoie une `Option` (ou par les itérateurs : `iter().position(...)`, Module 13).
+:::
+
+### Intervalles et `for`
+
+```rust
+fn main() {
+    for i in (0..10).step_by(3) { print!("{i} "); }   // 0 3 6 9
+    println!();
+    for i in (1..=3).rev() { print!("{i} "); }        // 3 2 1
+    println!();
+    let v = ["a", "b", "c"];
+    for (i, x) in v.iter().enumerate() { print!("{i}={x} "); } // 0=a 1=b 2=c
+    println!();
+}
+```
+
+`a..b` exclut `b`, `a..=b` l'inclut. Un intervalle **décroissant** comme `10..0` est simplement **vide** (pas d'erreur) : pour compter à rebours, c'est `(0..10).rev()`.
+
+### Ce qui n'existe pas (et par quoi on le remplace)
+
+| Python / Java | Rust | Remplacement idiomatique |
+| --- | --- | --- |
+| Arguments par défaut `def f(x, y=0)` | absent | `Option<T>` en paramètre, ou un *builder*, ou `Default` |
+| Arguments nommés `f(y=2)` | absent | une struct de configuration |
+| Surcharge `f(int)` / `f(String)` | absent | des noms différents, ou un trait générique (`impl Into<String>`) |
+| Nombre variable d'arguments `*args` | absent | une slice `&[T]`, ou une macro (`println!`, `vec!`) |
+| Ternaire `c ? a : b` | absent | `if c { a } else { b }` (c'est une expression) |
+| `x++` | absent | `x += 1` |
+
+::: why Le « pourquoi » de Rust
+Moins de mécanismes implicites = une signature qui dit **exactement** ce qui se passe. La surcharge et les arguments par défaut compliquent l'inférence de types et la lecture (« quelle version est appelée ? »). Les macros `!` existent justement pour les rares cas où un nombre variable d'arguments est indispensable — et le `!` te prévient que ce n'est pas un appel ordinaire.
+:::
+
+::: exo Exercice A — Collatz avec `loop`
+La suite de Syracuse part de `n` ; si `n` est pair on le divise par 2, sinon on le remplace par `3n + 1`, jusqu'à atteindre 1. Écris `fn etapes(n: u64) -> u32` qui renvoie le nombre d'étapes, en utilisant `loop` **comme expression** (le résultat sort par `break`).
+
+?? Voir la correction
+```rust
+fn etapes(mut n: u64) -> u32 {
+    let mut compteur = 0;
+    loop {
+        if n == 1 {
+            break compteur;          // la valeur de la boucle = valeur de la fonction
+        }
+        n = if n % 2 == 0 { n / 2 } else { 3 * n + 1 };   // if-expression
+        compteur += 1;
+    }                                // pas de ; : la boucle est l'expression finale
+}
+
+fn main() {
+    println!("{}", etapes(1));   // 0
+    println!("{}", etapes(6));   // 8 : 6 3 10 5 16 8 4 2 1
+    println!("{}", etapes(27));  // 111
+}
+```
+
+`mut n` dans la signature rend le **paramètre** modifiable localement (l'appelant n'est pas affecté : `u64` est copié). Erreur classique : écrire `loop { … };` avec un point-virgule final, la fonction renverrait alors `()` → E0308.
+:::
+
+::: exo Exercice B — Refactoring en expressions
+Réécris cette fonction sans `return`, sans `mut` et sans variable intermédiaire :
+
+```rust
+fn note(score: u32) -> &'static str {
+    let mut r = "";
+    if score >= 90 {
+        r = "A";
+    } else if score >= 75 {
+        r = "B";
+    } else if score >= 50 {
+        r = "C";
+    } else {
+        r = "D";
+    }
+    return r;
+}
+```
+
+?? Voir la correction
+```rust
+fn note(score: u32) -> &'static str {
+    match score {
+        90.. => "A",
+        75..=89 => "B",
+        50..=74 => "C",
+        _ => "D",
+    }
+}
+
+fn main() {
+    assert_eq!(note(95), "A");
+    assert_eq!(note(75), "B");
+    assert_eq!(note(49), "D");
+}
+```
+
+Une chaîne `if / else if / else` sans `;` fonctionne aussi (`if score >= 90 { "A" } else if …`), mais `match` avec des **intervalles** est plus lisible et le compilateur vérifie que tous les `u32` sont couverts. La version d'origine compile d'ailleurs avec un *warning* « value assigned to `r` is never read » : le `""` initial ne sert à rien, signe que la variable mutable était superflue.
+:::
+
 ## Quiz d'entraînement
 
 ::: exo Quiz 1

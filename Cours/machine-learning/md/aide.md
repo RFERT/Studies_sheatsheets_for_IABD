@@ -235,6 +235,30 @@ grid = GridSearchCV(pipe, {"logisticregression__C": [0.01, 0.1, 1, 10]},
 grid.fit(X_tr, y_tr); print(grid.best_params_, grid.best_score_)
 ```
 
+## Formules et faits à connaître (approfondissement)
+
+| Sujet | À retenir |
+| --- | --- |
+| Risque | réel \(R(f) = \mathbb{E}[\ell(f(X),Y)]\) ; empirique \(\hat R_n\) = moyenne sur l'échantillon ; l'erreur de train est **optimiste** |
+| Biais–variance | \(\mathbb{E}[(y-\hat f)^2] = \text{biais}^2 + \text{variance} + \sigma^2\) ; plus de données aide contre la **variance**, pas contre le biais |
+| Équations normales | \(\mathbf{w}^\star = (X^{\mathsf T}X)^{-1}X^{\mathsf T}\mathbf{y}\) (résoudre, ne pas inverser) ; Ridge : \((X^{\mathsf T}X + \lambda I)^{-1}X^{\mathsf T}\mathbf{y}\) |
+| Vraisemblance | bruit gaussien ⇒ MSE ; Bernoulli ⇒ log-loss |
+| Gradient logistique | \(\frac1n X^{\mathsf T}(\sigma(X\mathbf{w}) - \mathbf{y})\) |
+| Odds ratio | +1 sur \(x_j\) multiplie la cote \(p/(1-p)\) par \(e^{w_j}\) |
+| Pas de gradient | convergence si \(\eta < 2/\lambda_{\max}\) (courbure max) ; standardiser réduit le conditionnement |
+| scikit-learn ≥ 1.8 | `LogisticRegression` : `penalty` déprécié → `l1_ratio` (0 = L2, 1 = L1), `C=np.inf` = sans pénalité |
+| Bagging | \(\operatorname{Var} = \rho\sigma^2 + \frac{1-\rho}{B}\sigma^2\) → décorréler (`max_features`) ; OOB ≈ 36,8 % des lignes par arbre |
+| Boosting | \(F_m = F_{m-1} + \nu h_m\), \(h_m\) ajusté sur les résidus (gradient négatif) ; arrêt précoce |
+| Importances | impureté = biaisée (cardinalité, calculée sur le train) → préférer `permutation_importance` sur le test |
+| Arbres | n'extrapolent pas hors du domaine d'entraînement |
+| K-means | décroît l'inertie à chaque étape, minimum **local** ; k-means++ et `n_init` |
+| Silhouette | \(s = (b-a)/\max(a,b)\) ; favorise les groupes convexes (peut préférer une mauvaise partition) |
+| PCA | axes = vecteurs propres de la covariance (via SVD) ; variance expliquée = \(\lambda_j/\sum\lambda\) ; signe arbitraire |
+| AUC | = P(score d'un positif > score d'un négatif) ; insensible au seuil et à la calibration |
+| AP (aire PR) | baseline = prévalence ; plus parlante que la ROC en classe rare |
+| Seuil par coût | \(t^\star = c_{FP}/(c_{FP}+c_{FN})\) si probabilités calibrées ; sinon choisir sur validation |
+| Réglage | `best_score_` optimiste → validation **imbriquée** ou test final consulté une fois |
+
 ## Trous à réviser
 
 - Le surapprentissage se voit quand l'erreur de ==train est faible et celle de test élevée==.
@@ -243,6 +267,9 @@ grid.fit(X_tr, y_tr); print(grid.best_params_, grid.best_score_)
 - Dans `LogisticRegression`, diminuer C ==augmente== la régularisation.
 - Le Lasso (L1) peut mettre des coefficients ==exactement à zéro==.
 - K-means et PCA exigent de ==standardiser== les features.
+- Toute étape qui a une méthode `fit` (scaler, imputer, sélection, SMOTE) doit être ajustée ==dans chaque pli, dans un Pipeline==.
+- La ROC-AUC est la probabilité qu'un ==positif ait un score plus élevé qu'un négatif==.
+- Une forêt aléatoire ne sur-apprend pas en ajoutant des ==arbres== ; le boosting peut sur-apprendre en ajoutant des ==itérations==.
 
 ::: quiz Auto-test — détection de fraude
 Seulement 0,5 % des transactions sont frauduleuses. Quelle métrique suivre en priorité ?

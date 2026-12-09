@@ -231,7 +231,7 @@ window.COURS = {
         { id: "m15-concurrence-threads-et-channels", title: "Module 15 — Concurrence : threads & channels", badge: "Module 15", desc: "La « concurrence sans peur » : le borrow checker élimine les data races à la compilation.", file: "Cours/rust/md/17-m15-concurrence-threads-et-channels.md" },
         { id: "m16-modules-crates-packages-et-organisation", title: "Module 16 — Modules, crates, packages & organisation", badge: "Module 16", desc: "Structurer un vrai projet Rust et adopter les conventions idiomatiques.", file: "Cours/rust/md/18-m16-modules-crates-packages-et-organisation.md" },
         { id: "cp-niveau-intermediaire-confirme", title: "Checkpoint — Niveau Intermédiaire confirmé", badge: "✔ Checkpoint", desc: "Synthèse des modules 11 à 16 : traits, lifetimes, iterators, smart pointers, concurrence, organisation.", file: "Cours/rust/md/19-cp-niveau-intermediaire-confirme.md" },
-        { id: "examen-final", title: "Examen final — Tout le langage", badge: "★ Examen final", desc: "15 questions couvrant l’ensemble du parcours. À la fin : évaluation détaillée et feuille de route.", file: "Cours/rust/md/20-examen-final.md" }
+        { id: "examen-final", title: "Examen final — Tout le langage", badge: "★ Examen final", desc: "23 questions couvrant l’ensemble du parcours, dont 8 d’approfondissement. À la fin : évaluation détaillée et feuille de route.", file: "Cours/rust/md/20-examen-final.md" }
       ]
     },
     // ---------- Catalogue « Compétences info » (codes identiques à matieres/competences.js) ----------
@@ -257,6 +257,66 @@ window.COURS = {
       modules: [
         { id: "fichiers", title: "Fichiers, arborescence et permissions", badge: "Module 1", desc: "Chemins, manipulation et recherche de fichiers, droits rwx, octal, utilisateurs et sudo.", file: "Cours/linux/md/0-fichiers-permissions.md" },
         { id: "pipes", title: "Pipes, processus, scripts bash et SSH", badge: "Module 2", desc: "Redirections, filtres de texte, processus, systemd, scripts robustes, cron, clés SSH.", file: "Cours/linux/md/1-pipes-processus-ssh.md" },
+      ],
+    },
+    {
+      code: "API",
+      name: "APIs REST & FastAPI",
+      emoji: "🔌",
+      color: "#8b5cf6",
+      desc: "HTTP, méthodes et codes de statut, conception REST, puis FastAPI : validation Pydantic, documentation automatique, authentification et service d'un modèle de ML testé.",
+      tags: ["HTTP", "REST", "FastAPI", "Pydantic", "ML en production"],
+      modules: [
+        { id: "http-rest", title: "HTTP et conception d'une API REST", badge: "Module 1", desc: "Requêtes et réponses, méthodes, idempotence, codes de statut, ressources, pagination, versions.", file: "Cours/api/md/0-http-rest.md" },
+        { id: "fastapi", title: "FastAPI — de la route au modèle de ML en production", badge: "Module 2", desc: "Routes typées, Pydantic, dépendances, clé d'API et JWT, servir un Pipeline, tests.", file: "Cours/api/md/1-fastapi-ml.md" },
+      ],
+    },
+    {
+      code: "MLOPS",
+      name: "MLOps",
+      emoji: "🤖",
+      color: "#06b6d4",
+      desc: "Industrialiser le ML : cycle de vie, suivi d'expériences et registre MLflow, versionnement DVC, déploiement progressif, dérives (PSI) et réentraînement.",
+      tags: ["MLflow", "DVC", "déploiement", "monitoring", "dérive"],
+      modules: [
+        { id: "cycle-suivi", title: "Cycle de vie, suivi d'expériences et versionnement", badge: "Module 1", desc: "Dette technique du ML, maturité, MLflow (runs, registre, alias), DVC et pipelines.", file: "Cours/mlops/md/0-cycle-suivi-versions.md" },
+        { id: "deploiement", title: "Déployer et surveiller un modèle", badge: "Module 2", desc: "Batch, API, streaming ; shadow, canary, A/B ; dérives, PSI, réentraînement.", file: "Cours/mlops/md/1-deploiement-monitoring.md" },
+      ],
+    },
+    {
+      code: "RGPD",
+      name: "RGPD, éthique & IA responsable",
+      emoji: "⚖️",
+      color: "#ef4444",
+      desc: "Données personnelles, principes et bases légales du RGPD, droits des personnes, anonymisation ; biais, équité, explicabilité et AI Act (calendrier 2026 à jour).",
+      tags: ["RGPD", "anonymisation", "équité", "SHAP", "AI Act"],
+      modules: [
+        { id: "rgpd", title: "RGPD — données personnelles, bases légales, droits et anonymisation", badge: "Module 1", desc: "Principes de l'article 5, bases légales, droits, AIPD, pseudonymisation vs anonymisation, k-anonymat.", file: "Cours/rgpd/md/0-rgpd-donnees-personnelles.md" },
+        { id: "ia-responsable", title: "IA responsable — biais, équité, explicabilité et AI Act", badge: "Module 2", desc: "Sources de biais, métriques d'équité, SHAP et permutation, niveaux de risque et calendrier de l'AI Act.", file: "Cours/rgpd/md/1-ia-responsable-ai-act.md" },
+      ],
+    },
+    {
+      code: "TEST",
+      name: "Tests logiciels & TDD",
+      emoji: "🧪",
+      color: "#10b981",
+      desc: "Pyramide des tests, pytest (assertions, fixtures, paramétrage), tests de code data, mocks et injection de dépendances, couverture et TDD — exemples exécutés et vérifiés.",
+      tags: ["pytest", "fixtures", "mocks", "couverture", "TDD"],
+      modules: [
+        { id: "pytest", title: "Tester avec pytest", badge: "Module 1", desc: "Pourquoi tester, pyramide, assert, approx, fixtures, parametrize, tests de données.", file: "Cours/tests/md/0-pytest.md" },
+        { id: "mocks-tdd", title: "Mocks, couverture et TDD", badge: "Module 2", desc: "Doubles de test, injection, monkeypatch, couverture de branches, rouge-vert-refactor, CI.", file: "Cours/tests/md/1-mocks-couverture-tdd.md" },
+      ],
+    },
+    {
+      code: "ALGO",
+      name: "Algorithmique & structures de données",
+      emoji: "🧮",
+      color: "#10b981",
+      desc: "Complexité, structures Python (list, deque, set, dict, heapq), tris et dichotomie, techniques d'entretien, arbres, tas, graphes (BFS, DFS, Dijkstra) et programmation dynamique — code vérifié.",
+      tags: ["complexité", "tris", "graphes", "programmation dynamique", "entretiens"],
+      modules: [
+        { id: "complexite", title: "Complexité, structures de données, tris et recherche", badge: "Module 1", desc: "Notation O, coût des structures Python, tri fusion, quicksort, dichotomie, deux pointeurs, fenêtre glissante.", file: "Cours/algo/md/0-complexite-structures-tris.md" },
+        { id: "graphes-dp", title: "Arbres, tas, graphes, récursivité et programmation dynamique", badge: "Module 2", desc: "Récursivité, ABR, tas et top-k, BFS/DFS/Dijkstra, tri topologique, mémoïsation et tabulation.", file: "Cours/algo/md/1-arbres-graphes-dp.md" },
       ],
     },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.

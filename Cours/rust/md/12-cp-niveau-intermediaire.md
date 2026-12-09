@@ -84,6 +84,88 @@ fn premier_pair(v: &[i32]) -> Option<i32> {
 On renvoie `Some(x)` dès qu’on trouve un pair, sinon `None` à la fin. La version avec `.find(...)` (Module 13) est plus concise et exprime la même chose.
 :::
 
+## Questions d'approfondissement
+
+::: quiz Question 6
+Un test compare `format!("{:?}", map)` (un `HashMap` de 3 entrées) à une chaîne fixe. Il passe parfois et échoue parfois. Pourquoi ?
+- [ ] `format!` est non déterministe
+- [x] L'ordre d'itération d'un `HashMap` est arbitraire et change d'une exécution à l'autre (graine aléatoire du hacheur)
+- [ ] Les clés sont réordonnées à chaque insertion
+- [ ] C'est un bug de la bibliothèque standard
+> Le hacheur par défaut (SipHash) est initialisé aléatoirement pour résister aux attaques par collisions (HashDoS). Pour un ordre stable : `BTreeMap`, ou collecter les paires dans un `Vec` puis trier.
+:::
+
+::: exo Question 7
+Sans compiler, donne la sortie :
+```rust
+fn main() {
+    let a: Result<Vec<i32>, _> = ["4", "8"].iter().map(|s| s.parse::<i32>()).collect();
+    let b: Result<Vec<i32>, _> = ["4", "huit", "x"].iter().map(|s| s.parse::<i32>()).collect();
+    let c: Vec<i32> = ["4", "huit", "15"].iter().filter_map(|s| s.parse().ok()).collect();
+    println!("{:?} {} {:?}", a, b.is_err(), c);
+}
+```
+?? Voir la correction
+**Sortie attendue :** `Ok([4, 8]) true [4, 15]`
+
+`collect` vers `Result<Vec<_>, _>` est **tout ou rien** : il s'arrête à la première erreur (« huit ») et renvoie `Err`, sans même examiner « x ». `filter_map(... .ok())` est la stratégie inverse : on **ignore** silencieusement les échecs. Choisir l'une ou l'autre est une décision métier (une ligne invalide doit-elle invalider tout le fichier ?).
+:::
+
+::: quiz Question 8
+Dans `fn f() -> Result<u16, MonErreur>`, la ligne `let n: u16 = texte.parse()?;` compile. Qu'est-ce que cela implique ?
+- [ ] `MonErreur` est un alias de `ParseIntError`
+- [x] Il existe une implémentation `From<ParseIntError> for MonErreur`
+- [ ] `?` ignore l'erreur et renvoie 0
+- [ ] `parse` renvoie directement une `MonErreur`
+> `?` appelle `From::from` sur l'erreur avant de la renvoyer. C'est ce mécanisme qui permet de convertir les erreurs de bas niveau (`io::Error`, `ParseIntError`…) vers le type d'erreur de ton domaine, sans `map_err` à chaque ligne.
+:::
+
+::: exo Question 9
+Écris `fn compter_par_initiale(mots: &[&str]) -> BTreeMap<char, Vec<String>>` qui regroupe les mots par leur première lettre en minuscule (les mots vides sont ignorés), en utilisant l'API `entry`. Pourquoi un `BTreeMap` ici ?
+?? Voir la correction
+```rust
+use std::collections::BTreeMap;
+
+fn compter_par_initiale(mots: &[&str]) -> BTreeMap<char, Vec<String>> {
+    let mut m: BTreeMap<char, Vec<String>> = BTreeMap::new();
+    for mot in mots {
+        let Some(c) = mot.chars().next() else { continue };   // ignore les mots vides
+        let cle = c.to_lowercase().next().unwrap_or(c);
+        m.entry(cle).or_default().push(mot.to_string());
+    }
+    m
+}
+
+fn main() {
+    let r = compter_par_initiale(&["Rust", "python", "rayon", "", "Pandas"]);
+    println!("{r:?}");   // {'p': ["python", "Pandas"], 'r': ["Rust", "rayon"]}
+}
+```
+
+`entry(cle).or_default()` crée le `Vec` vide si la clé est absente et renvoie un `&mut Vec` dans tous les cas : une seule recherche. Le `BTreeMap` garde les clés **triées** : l'affichage est déterministe, pratique pour un rapport ou un test. `to_lowercase()` renvoie un itérateur car certaines minuscules font plusieurs caractères (ex. « İ »).
+:::
+
+::: exo Question 10
+Explique la différence entre ces trois signatures et donne un cas d'usage pour chacune :
+`fn a(id: u32) -> Option<User>`, `fn b(id: u32) -> Result<User, DbError>`, `fn c(id: u32) -> Result<Option<User>, DbError>`.
+?? Voir la correction
+- **`Option<User>`** : l'utilisateur peut être **absent**, et ce n'est pas une erreur ; aucune cause à fournir. Ex. : recherche dans un `HashMap` en mémoire.
+- **`Result<User, DbError>`** : l'opération peut **échouer** pour une raison (connexion, requête) ; l'absence est elle-même traitée comme une erreur (`DbError::Introuvable`). Ex. : « charger l'utilisateur connecté », qui doit exister.
+- **`Result<Option<User>, DbError>`** : distingue **l'échec technique** (`Err`) de **l'absence normale** (`Ok(None)`). Ex. : `SELECT … WHERE id = ?` — la base peut être en panne, ou simplement ne rien trouver.
+
+Choisir le bon type, c'est documenter le contrat : l'appelant sait exactement quels cas il doit traiter, et le compilateur l'y oblige.
+:::
+
+## Diagnostic : révisions ciblées
+
+| Question ratée | Notion à revoir | Où |
+| --- | --- | --- |
+| 1 | `String` vs `&str`, deref coercion | Module 9 — `String` : un `Vec<u8>` qui garantit l'UTF-8 |
+| 3, 6, 9 | `HashMap`, `entry`, ordre d'itération, `BTreeMap` | Module 9 — Le bon conteneur pour le bon usage |
+| 2, 8 | `?`, conversion `From`, types d'erreur | Module 10 — Un type d'erreur sur mesure |
+| 4, 5, 7 | combinateurs, `collect` sur des `Result` | Module 10 — Combinateurs / tout ou rien |
+| 10 | concevoir une signature d'erreur | Module 10 — Exercice B |
+
 ---
 
 ## 🔗 Voir aussi
