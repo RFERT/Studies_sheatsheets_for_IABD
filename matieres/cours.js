@@ -456,6 +456,30 @@ window.COURS = {
         { id: "asymetrique-tls", title: "Asymétrique, signatures, certificats et TLS", badge: "Module 2", desc: "RSA et DH avec petits nombres, X25519 + HKDF + AES-GCM, Ed25519, certificat X.509, TLS 1.3, Shor et ML-KEM.", file: "Cours/cryptographie/md/1-asymetrique-tls-pki.md" },
       ],
     },
+    {
+      code: "IAC",
+      name: "Infrastructure as Code (Terraform)",
+      emoji: "🏗️",
+      color: "#7c3aed",
+      desc: "Décrire l'infrastructure en code : déclaratif vs impératif, Terraform/OpenTofu (providers, ressources, variables, plan, graphe, for_each), état distant verrouillé, dérive, import/moved, modules, environnements, CI avec OIDC, tests.",
+      tags: ["IaC", "Terraform", "OpenTofu", "cloud", "DevOps"],
+      modules: [
+        { id: "terraform-bases", title: "Infrastructure as Code et bases de Terraform", badge: "Module 1", desc: "Pourquoi l'IaC, HCL, cycle init/plan/apply, lire un plan (-/+), graphe de dépendances, for_each vs count.", file: "Cours/iac/md/0-terraform-bases.md" },
+        { id: "etat-modules", title: "État distant, modules, environnements et travail en équipe", badge: "Module 2", desc: "État et secrets, backend S3 verrouillé, dérive, import/moved, modules, environnements, CI, policy as code, terraform test.", file: "Cours/iac/md/1-etat-modules-equipe.md" },
+      ],
+    },
+    {
+      code: "OBS",
+      name: "Observabilité (logs, métriques, traces)",
+      emoji: "🔭",
+      color: "#f59e0b",
+      desc: "Logs structurés, métriques (compteur, jauge, histogramme), percentiles, cardinalité Prometheus, traces OpenTelemetry, RED/USE ; SLI/SLO et budgets d'erreur, alertes par taux de consommation, incidents, dérive des modèles (PSI, KS).",
+      tags: ["observabilité", "monitoring", "Prometheus", "OpenTelemetry", "SLO", "MLOps"],
+      modules: [
+        { id: "logs-metriques-traces", title: "Logs, métriques et traces", badge: "Module 1", desc: "Logs JSON corrélés, types de métriques, la moyenne ment (p99), explosion de cardinalité, spans et OpenTelemetry.", file: "Cours/observabilite/md/0-logs-metriques-traces.md" },
+        { id: "slo-alertes", title: "SLI, SLO, alertes, incidents et surveillance des modèles", badge: "Module 2", desc: "Budget d'erreur, burn rate 14,4, post-mortem sans blâme, dérive des données et des prédictions (PSI, KS).", file: "Cours/observabilite/md/1-slo-alertes-incidents.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
