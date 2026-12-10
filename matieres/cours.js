@@ -408,6 +408,42 @@ window.COURS = {
         { id: "reseau-iam-couts", title: "Réseau, identités (IAM), sécurité et maîtrise des coûts", badge: "Module 2", desc: "VPC et sous-réseaux, politiques IAM, rôles vs clés, KMS et audit, egress, spot/réservé, FinOps, SecNumCloud.", file: "Cours/cloud/md/1-reseau-iam-couts.md" },
       ],
     },
+    {
+      code: "SECAPP",
+      name: "Sécurité applicative (OWASP)",
+      emoji: "🛡️",
+      color: "#ef4444",
+      desc: "OWASP Top 10:2025 : injections SQL et de commande, traversée de chemin, XSS, CSRF, SSRF, injection de prompt ; contrôle d'accès (IDOR), hachage des mots de passe, sessions et JWT, secrets, dépendances, pickle et sécurité du ML — démonstrations exécutables.",
+      tags: ["sécurité", "OWASP", "injection", "XSS", "authentification", "supply chain"],
+      modules: [
+        { id: "owasp-injections", title: "OWASP Top 10, injections et sécurité du web", badge: "Module 1", desc: "Top 10:2025, injection SQL démontrée puis corrigée, commandes, chemins, XSS et CSP, CSRF, SSRF, LLM.", file: "Cours/securite-applicative/md/0-owasp-injections-web.md" },
+        { id: "acces-auth", title: "Contrôle d'accès, authentification, secrets et dépendances", badge: "Module 2", desc: "IDOR, scrypt/Argon2 et compare_digest, MFA, JWT, secrets, pip-audit et SBOM, pickle, attaques sur les modèles, fail closed.", file: "Cours/securite-applicative/md/1-acces-auth-secrets-dependances.md" },
+      ],
+    },
+    {
+      code: "NET",
+      name: "Réseaux informatiques",
+      emoji: "🌐",
+      color: "#14b8a6",
+      desc: "Modèles OSI et TCP/IP, MAC et ARP, IPv4/CIDR et sous-réseaux, routage par plus long préfixe, IPv6 ; TCP/UDP et sockets, latence et débit, DNS, DHCP, NAT, HTTPS (HTTP/2, HTTP/3) et diagnostic méthodique.",
+      tags: ["réseaux", "TCP/IP", "DNS", "HTTP", "sous-réseaux", "diagnostic"],
+      modules: [
+        { id: "modeles-adressage", title: "Modèles en couches, adressage IP et sous-réseaux", badge: "Module 1", desc: "Encapsulation, MAC/ARP, calculs CIDR, découpage en sous-réseaux, plages privées, routage, IPv6.", file: "Cours/reseaux/md/0-modeles-adressage.md" },
+        { id: "transport-dns-http", title: "TCP/UDP, DNS, NAT, HTTP(S) et diagnostic", badge: "Module 2", desc: "Poignée de main, sockets Python, produit débit-délai, résolution DNS, DHCP, NAT, TLS, outils de diagnostic.", file: "Cours/reseaux/md/1-transport-dns-http-diagnostic.md" },
+      ],
+    },
+    {
+      code: "AIRFLOW",
+      name: "Orchestration de pipelines (Airflow)",
+      emoji: "🌬️",
+      color: "#017cee",
+      desc: "ETL vs ELT, DAGs et tri topologique, architecture d'Airflow 3, TaskFlow (airflow.sdk), opérateurs, XCom ; planification et date logique, idempotence démontrée, retries, capteurs différables, assets, connexions, tests et qualité des données.",
+      tags: ["Airflow", "orchestration", "ETL", "pipelines", "data engineering"],
+      modules: [
+        { id: "dags-taches", title: "Pipelines de données, DAGs et tâches", badge: "Module 1", desc: "ETL/ELT, orchestrateur vs cron, architecture Airflow 3, @dag/@task, BashOperator, XCom et références.", file: "Cours/airflow/md/0-pipelines-dags-taches.md" },
+        { id: "fiabilite-tests", title: "Planification, idempotence, dépendances, tests et supervision", badge: "Module 2", desc: "Date logique (changement Airflow 3), catchup/backfill, idempotence, retries, capteurs, assets, tests, qualité.", file: "Cours/airflow/md/1-planification-fiabilite-tests.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",

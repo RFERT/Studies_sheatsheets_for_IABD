@@ -22,6 +22,9 @@
 - 🔁 [[Cours/cicd/Index CI-CD|CI/CD]] — GitHub Actions, GitLab CI, stratégies de déploiement, secrets et sécurité du pipeline.
 - ☸️ [[Cours/kubernetes/Index Kubernetes|Kubernetes]] — Pods, Deployments, Services, configuration, sondes, autoscaling, Helm.
 - ☁️ [[Cours/cloud/Index Cloud|Cloud computing]] — Modèles de service, calcul, stockage, VPC, IAM, coûts et souveraineté.
+- 🛡️ [[Cours/securite-applicative/Index Sécurité applicative|Sécurité applicative]] — OWASP Top 10:2025, injections, XSS, contrôle d'accès, mots de passe, secrets, dépendances.
+- 🌐 [[Cours/reseaux/Index Réseaux|Réseaux]] — OSI/TCP-IP, adressage et sous-réseaux, TCP/UDP, DNS, NAT, HTTPS, diagnostic.
+- 🌬️ [[Cours/airflow/Index Airflow|Airflow]] — Pipelines ETL/ELT, DAGs, Airflow 3, idempotence, capteurs, assets, tests.
 - 🔌 [[Cours/api/Index API|API]] — APIs REST et FastAPI : HTTP, conception de routes, servir un modèle de ML.
 - 🤖 [[Cours/mlops/Index MLOps|MLOps]] — Cycle de vie des modèles, suivi d'expériences, versionnement, déploiement et monitoring.
 - ⚖️ [[Cours/rgpd/Index RGPD|RGPD]] — RGPD, éthique et IA responsable : données personnelles, biais, explicabilité, AI Act.
