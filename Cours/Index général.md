@@ -17,6 +17,17 @@
 - 🧮 [[Cours/sql/Index SQL|SQL]] — Bases de données relationnelles et requêtes SQL.
 - λ [[Cours/prog-fonctionnelle/Index Programmation fonctionnelle|Programmation fonctionnelle]] — Programmation fonctionnelle en Rust : closures, itérateurs, types algébriques, récursion, monoïdes, parallélisme et data.
 - 🧮 [[Cours/algo/Index Algorithmique|Algorithmique]] — Complexité, structures de données, tris, arbres, graphes et programmation dynamique.
+- 🧩 [[Cours/combinatoire-complexite/Index Combinatoire & complexité|Combinatoire & complexité]] — Récurrences, séries génératrices, Burnside, analyse d'algorithmes, P vs NP, indécidabilité.
+- 🧠 [[Cours/algo-avancee/Index Algorithmique avancée|Algorithmique avancée]] — Graphes avancés, flots, DP avancée, structures avancées, algorithmes probabilistes et de flux.
+- 🔁 [[Cours/cicd/Index CI-CD|CI/CD]] — GitHub Actions, GitLab CI, stratégies de déploiement, secrets et sécurité du pipeline.
+- ☸️ [[Cours/kubernetes/Index Kubernetes|Kubernetes]] — Pods, Deployments, Services, configuration, sondes, autoscaling, Helm.
+- ☁️ [[Cours/cloud/Index Cloud|Cloud computing]] — Modèles de service, calcul, stockage, VPC, IAM, coûts et souveraineté.
+- 🛡️ [[Cours/securite-applicative/Index Sécurité applicative|Sécurité applicative]] — OWASP Top 10:2025, injections, XSS, contrôle d'accès, mots de passe, secrets, dépendances.
+- 🌐 [[Cours/reseaux/Index Réseaux|Réseaux]] — OSI/TCP-IP, adressage et sous-réseaux, TCP/UDP, DNS, NAT, HTTPS, diagnostic.
+- 🌬️ [[Cours/airflow/Index Airflow|Airflow]] — Pipelines ETL/ELT, DAGs, Airflow 3, idempotence, capteurs, assets, tests.
+- 🔐 [[Cours/cryptographie/Index Cryptographie|Cryptographie appliquée]] — Hachage, HMAC, AES-GCM, RSA, Diffie-Hellman, certificats, TLS 1.3, post-quantique.
+- 🏗️ [[Cours/iac/Index IaC|Infrastructure as Code]] — Terraform/OpenTofu, plan et graphe, état distant, modules, environnements, CI.
+- 🔭 [[Cours/observabilite/Index Observabilité|Observabilité]] — Logs, métriques, traces, SLO et budgets d'erreur, alertes, dérive des modèles.
 - 🔌 [[Cours/api/Index API|API]] — APIs REST et FastAPI : HTTP, conception de routes, servir un modèle de ML.
 - 🤖 [[Cours/mlops/Index MLOps|MLOps]] — Cycle de vie des modèles, suivi d'expériences, versionnement, déploiement et monitoring.
 - ⚖️ [[Cours/rgpd/Index RGPD|RGPD]] — RGPD, éthique et IA responsable : données personnelles, biais, explicabilité, AI Act.
