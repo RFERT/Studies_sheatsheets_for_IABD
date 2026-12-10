@@ -17,6 +17,8 @@
 - 🧮 [[Cours/sql/Index SQL|SQL]] — Bases de données relationnelles et requêtes SQL.
 - λ [[Cours/prog-fonctionnelle/Index Programmation fonctionnelle|Programmation fonctionnelle]] — Programmation fonctionnelle en Rust : closures, itérateurs, types algébriques, récursion, monoïdes, parallélisme et data.
 - 🧮 [[Cours/algo/Index Algorithmique|Algorithmique]] — Complexité, structures de données, tris, arbres, graphes et programmation dynamique.
+- 🧩 [[Cours/combinatoire-complexite/Index Combinatoire & complexité|Combinatoire & complexité]] — Récurrences, séries génératrices, Burnside, analyse d'algorithmes, P vs NP, indécidabilité.
+- 🧠 [[Cours/algo-avancee/Index Algorithmique avancée|Algorithmique avancée]] — Graphes avancés, flots, DP avancée, structures avancées, algorithmes probabilistes et de flux.
 - 🔌 [[Cours/api/Index API|API]] — APIs REST et FastAPI : HTTP, conception de routes, servir un modèle de ML.
 - 🤖 [[Cours/mlops/Index MLOps|MLOps]] — Cycle de vie des modèles, suivi d'expériences, versionnement, déploiement et monitoring.
 - ⚖️ [[Cours/rgpd/Index RGPD|RGPD]] — RGPD, éthique et IA responsable : données personnelles, biais, explicabilité, AI Act.

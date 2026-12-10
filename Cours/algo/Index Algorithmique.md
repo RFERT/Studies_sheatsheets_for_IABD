@@ -12,3 +12,8 @@ Retour : [[Cours/Index général|Index général des cours]]
 ## Antisèches et notes annexes
 
 - (antisèche à venir)
+
+## Pour aller plus loin
+
+- [[Cours/combinatoire-complexite/Index Combinatoire & complexité|Combinatoire & complexité]]
+- [[Cours/algo-avancee/Index Algorithmique avancée|Algorithmique avancée]]

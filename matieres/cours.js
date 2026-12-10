@@ -343,6 +343,35 @@ window.COURS = {
         { id: "graphes-dp", title: "Arbres, tas, graphes, récursivité et programmation dynamique", badge: "Module 2", desc: "Récursivité, ABR, tas et top-k, BFS/DFS/Dijkstra, tri topologique, mémoïsation et tabulation.", file: "Cours/algo/md/1-arbres-graphes-dp.md" },
       ],
     },
+    {
+      code: "COMBI",
+      name: "Combinatoire & complexité",
+      emoji: "🧩",
+      color: "#8b5cf6",
+      desc: "Niveau 3e année : récurrences, séries génératrices, inclusion-exclusion et Burnside ; analyse d'algorithmes (théorème maître, amorti, bornes inférieures) ; P, NP, réductions, NP-complétude et indécidabilité — chaque formule vérifiée par force brute.",
+      tags: ["combinatoire", "récurrences", "fonctions génératrices", "complexité", "NP-complétude", "théorème maître"],
+      aide: "Cours/combinatoire-complexite/md/aide.md",
+      modules: [
+        { id: "denombrement", title: "Dénombrement avancé — récurrences, fonctions génératrices et symétries", badge: "Module 1", desc: "Récurrences linéaires, Fibonacci/Binet, séries génératrices (monnaie, partitions d'Euler, Catalan), surjections, dérangements, Burnside, Stirling.", file: "Cours/combinatoire-complexite/md/0-denombrement-avance.md" },
+        { id: "analyse", title: "Analyse d'algorithmes — asymptotique, récurrences, amorti, bornes inférieures", badge: "Module 2", desc: "O/Ω/Θ rigoureux, sommes, théorème maître, Karatsuba, analyse amortie (agrégat, potentiel), quicksort moyen, borne Ω(n log n) du tri.", file: "Cours/combinatoire-complexite/md/1-analyse-algorithmes.md" },
+        { id: "complexite", title: "Complexité calculatoire — P, NP, réductions et limites du calcul", badge: "Module 3", desc: "P, NP et certificats, réductions polynomiales, Cook-Levin et Karp, pseudo-polynomial, approximation, NP-difficulté en ML, problème de l'arrêt et Rice.", file: "Cours/combinatoire-complexite/md/2-complexite-calculatoire.md" },
+      ],
+    },
+    {
+      code: "ALGOAV",
+      name: "Algorithmique avancée",
+      emoji: "🧠",
+      color: "#0ea5e9",
+      desc: "Niveau 3e année : Bellman-Ford, Floyd-Warshall, A*, arbres couvrants, composantes fortes, flots ; glouton prouvé, DP avancée (LCS, Levenshtein, Held-Karp), backtracking et branch and bound ; union-find, Fenwick, tries, LRU, Bloom ; quickselect, reservoir, Count-Min, HyperLogLog, MinHash, KMP — code testé contre force brute.",
+      tags: ["graphes", "flots", "programmation dynamique", "structures de données", "algorithmes probabilistes", "streaming"],
+      aide: "Cours/algo-avancee/md/aide.md",
+      modules: [
+        { id: "graphes", title: "Graphes avancés — poids négatifs, arbres couvrants, CFC et flots", badge: "Module 1", desc: "Bellman-Ford et arbitrage, Floyd-Warshall, A*, Kruskal/Prim, Kosaraju, Edmonds-Karp, flot max = coupe min, couplage biparti.", file: "Cours/algo-avancee/md/0-graphes-avances.md" },
+        { id: "paradigmes", title: "Paradigmes — glouton, DP avancée, backtracking, branch and bound", badge: "Module 2", desc: "Preuve par échange, Huffman, LCS, distance d'édition, sac à dos, TSP de Held-Karp, n reines, séparation-évaluation.", file: "Cours/algo-avancee/md/1-paradigmes.md" },
+        { id: "structures", title: "Structures avancées — union-find, Fenwick, segments, trie, LRU, Bloom", badge: "Module 3", desc: "Requêtes d'intervalles en O(log n), autocomplétion, cache O(1), filtre de Bloom dimensionné, B-arbres.", file: "Cours/algo-avancee/md/2-structures-avancees.md" },
+        { id: "probabiliste", title: "Algorithmes probabilistes, flux et recherche de motifs", badge: "Module 4", desc: "Quickselect, reservoir sampling, Count-Min, HyperLogLog, MinHash, hachage cohérent, KMP et Rabin-Karp.", file: "Cours/algo-avancee/md/3-probabiliste-flux-texte.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
