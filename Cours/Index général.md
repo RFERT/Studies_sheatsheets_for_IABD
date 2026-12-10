@@ -55,6 +55,8 @@
 - 💾 [[Cours/stockage/Index Stockage|Stockage : HDD, SSD, UFS]] — Disque dur, flash NAND, contrôleur de SSD, interfaces, IOPS/débit/latence, SMART, TBW, RAID, systèmes de fichiers.
 - 🎮 [[Cours/gpu/Index GPU|GPU & accélérateurs pour l'IA]] — CPU vs GPU, pipeline graphique, SM et warps, mémoire partagée, VRAM et LLM, roofline, précisions, NPU/TPU, CUDA, nvidia-smi.
 - 🔋 [[Cours/energie/Index Énergie|Énergie : alimentation, batterie & refroidissement]] — Alimentation et 80 PLUS, batteries lithium-ion, BMS, USB PD, DVFS, veille, TDP et throttling, refroidissement.
+- 📺 [[Cours/ecrans/Index Écrans|Écrans & tactile]] — Pixels et densité, LCD/mini-LED/OLED, Hz et LTPO, couleur et contraste WCAG, HDR, PWM, tactile, chaîne d'affichage.
+- 🔗 [[Cours/connectique/Index Connectique|Ports, connectique & radios]] — USB et USB-C, Thunderbolt, HDMI/DisplayPort, audio, Wi-Fi 6/7 et Shannon, Bluetooth, NFC, UWB, Ethernet.
 
 ## Modèles
 

@@ -765,6 +765,30 @@ window.COURS = {
         { id: "gestion-refroidissement", title: "Gestion d'énergie, chaleur et refroidissement", badge: "Module 2", desc: "Coût du turbo en V²f, états P et C, Modern Standby, PL1/PL2, T = T_air + P × ΣR, caloducs et chambres à vapeur, téléphones passifs, PUE.", file: "Cours/energie/md/1-gestion-energie-refroidissement.md" },
       ],
     },
+    {
+      code: "HWDISPLAY",
+      name: "Écrans & tactile",
+      emoji: "📺",
+      color: "#db2777",
+      desc: "Pixels et sous-pixels, densité (ppp) et distance de vision, LCD TN/IPS/VA, mini-LED, OLED et marquage, Hz, temps de réponse, LTPO ; espaces colorimétriques, gamma, luminance et contraste WCAG (palettes accessibles), HDR, scintillement PWM, tactile capacitif et stylets, chaîne d'affichage, VSync, VRR, débits vidéo.",
+      tags: ["matériel", "écran", "OLED", "couleur", "accessibilité", "tactile"],
+      modules: [
+        { id: "pixels-dalles", title: "Pixels, LCD, OLED et fréquence de rafraîchissement", badge: "Module 1", desc: "ppp et distance « rétine », IPS contre VA, mini-LED et halos, OLED et burn-in, 60 à 240 Hz, flou de mouvement, LTPO.", file: "Cours/ecrans/md/0-pixels-lcd-oled-hz.md" },
+        { id: "couleur-tactile", title: "Couleur, HDR, tactile et chaîne d'affichage", badge: "Module 2", desc: "sRGB et P3, contraste WCAG calculé, palette Okabe-Ito, nits et HDR, PWM, grille capacitive, stylets EMR, framebuffer, tearing, VRR, DSC.", file: "Cours/ecrans/md/1-couleur-tactile-chaine.md" },
+      ],
+    },
+    {
+      code: "HWIO",
+      name: "Ports, connectique & radios",
+      emoji: "🔗",
+      color: "#0284c7",
+      desc: "Noms et débits USB, USB-C (Alt Mode, câbles e-marker), Thunderbolt 4/5, docks et eGPU, HDMI et DisplayPort, CNA et codecs Bluetooth ; bandes radio, QAM, OFDM, MIMO, débit PHY et limite de Shannon, Wi-Fi 6/6E/7, Bluetooth LE, NFC, UWB, Ethernet (PHY, MAC, MTU, câbles, 2,5 et 10 Gbit/s).",
+      tags: ["matériel", "USB-C", "Thunderbolt", "Wi-Fi", "Bluetooth", "Ethernet"],
+      modules: [
+        { id: "usb-video-audio", title: "USB, Thunderbolt, HDMI, DisplayPort et audio", badge: "Module 1", desc: "Traduire USB 3.2 Gen 2, USB-C n'est qu'une prise, câbles actifs, Thunderbolt 4 et 5, docks, HDMI 2.1 et DP 2.1, codecs Bluetooth, temps de copie.", file: "Cours/connectique/md/0-usb-thunderbolt-video-audio.md" },
+        { id: "radios-ethernet", title: "Radios (Wi-Fi, Bluetooth, NFC, UWB) et Ethernet", badge: "Module 2", desc: "Débit PHY calculé et limite de Shannon, pourquoi AX5400 ment, Wi-Fi 7 et MLO, BLE, NFC, UWB, trame Ethernet, câbles 6A, réseau de laboratoire.", file: "Cours/connectique/md/1-radios-ethernet.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
