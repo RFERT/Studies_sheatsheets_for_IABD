@@ -705,6 +705,30 @@ window.COURS = {
         { id: "caches-simd", title: "Caches, multicœur, SIMD, fabrication et failles", badge: "Module 2", desc: "Latences L1 à SSD, lignes vs colonnes NumPy, simulateur de cache, MESI et faux partage, SMT, P/E, AVX, EUV et chiplets, TDP et turbo, Spectre.", file: "Cours/processeur/md/1-caches-multicoeur-simd-fabrication.md" },
       ],
     },
+    {
+      code: "HWRAM",
+      name: "La mémoire vive (RAM)",
+      emoji: "🧮",
+      color: "#0d9488",
+      desc: "SRAM contre DRAM, rafraîchissement et cold boot, banques, rangées et Rowhammer, DIMM/SO-DIMM/CAMM2, DDR4, DDR5, LPDDR5X, GDDR, HBM et l'IA ; timings convertis en ns, bande passante et canaux, XMP/EXPO, mémoire unifiée, ECC et code de Hamming, swap et OOM, ROM, flash NOR et firmware.",
+      tags: ["matériel", "RAM", "DDR5", "HBM", "ECC", "mémoire"],
+      modules: [
+        { id: "cellules-generations", title: "Cellules, organisation et générations", badge: "Module 1", desc: "1T1C contre 6T, rafraîchissement, ACTIVATE/READ/PRECHARGE, Rowhammer, formats de barrettes, DDR5 et HBM, mémoire nécessaire à un LLM.", file: "Cours/memoire-vive/md/0-cellules-organisation-generations.md" },
+        { id: "timings-ecc", title: "Timings, bande passante, ECC et mémoire virtuelle", badge: "Module 2", desc: "CL en nanosecondes, débit = MT/s × 8 × canaux, contrôleur intégré, mémoire unifiée, Hamming (7,4) corrigé bit par bit, swap, flash NOR.", file: "Cours/memoire-vive/md/1-timings-bande-passante-ecc.md" },
+      ],
+    },
+    {
+      code: "HWMOBO",
+      name: "Carte mère, chipset & bus",
+      emoji: "🔌",
+      color: "#ca8a04",
+      desc: "Anatomie d'une carte mère et PCB multicouche, sockets LGA/PGA/BGA, VRM multiphases (I = P/U, pertes RI²), formats ATX à Mini-ITX, cartes de portables et de téléphones ; chipset et lien CPU-chipset, PCI Express (générations, codage, débits calculés, bifurcation), M.2, contrôleurs USB/SATA/réseau/audio, puce de firmware, pile CMOS et horloge.",
+      tags: ["matériel", "carte mère", "VRM", "PCIe", "chipset", "M.2"],
+      modules: [
+        { id: "anatomie-vrm", title: "Anatomie, alimentation du processeur et formats", badge: "Module 1", desc: "Composants et connecteurs, couches du PCB, LGA/PGA/BGA, 200 A sous 1,3 V, convertisseur abaisseur multiphase, ATX/micro-ATX/Mini-ITX, package-on-package.", file: "Cours/carte-mere/md/0-anatomie-vrm-formats.md" },
+        { id: "chipset-pcie", title: "Chipset, PCI Express et contrôleurs intégrés", badge: "Module 2", desc: "Topologie CPU/chipset, tableau des générations PCIe, x16 contre x8, partage et bifurcation, M.2 NVMe/SATA, USB, réseau, codec audio, pile CR2032 et certificats.", file: "Cours/carte-mere/md/1-chipset-pcie-controleurs.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",

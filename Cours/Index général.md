@@ -50,6 +50,8 @@
 - 📡 [[Cours/veille/Index Veille|Veille technologique]] — Axes et routine de veille, sources, fiabilité, lecture d'articles en trois passes, RSS et API arXiv, notes, partage.
 - 🧩 [[Cours/architecture-ordinateurs/Index Architecture des ordinateurs|Architecture des ordinateurs]] — Transistors et portes, additionneur, registres, complément à deux, IEEE 754, UTF-8, von Neumann, ISA, assembleur.
 - 🧠 [[Cours/processeur/Index Processeur|Le processeur (CPU) de l'intérieur]] — Cycle d'instruction, IPC, pipeline, prédiction de branchement, caches, multicœur, SIMD, fabrication, Spectre/Meltdown.
+- 🧮 [[Cours/memoire-vive/Index Mémoire vive|La mémoire vive (RAM)]] — DRAM/SRAM, organisation, générations DDR/LPDDR/GDDR/HBM, timings, débit, canaux, mémoire unifiée, ECC, swap.
+- 🔌 [[Cours/carte-mere/Index Carte mère|Carte mère, chipset & bus]] — Anatomie, sockets, VRM, formats, chipset, PCI Express et débits, M.2, contrôleurs intégrés, firmware et pile CMOS.
 
 ## Modèles
 
