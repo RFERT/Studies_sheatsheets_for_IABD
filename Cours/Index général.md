@@ -34,6 +34,17 @@
 - 🔎 [[Cours/regex/Index Regex|Expressions régulières]] — Classes, quantificateurs, ancres, groupes, module re, lookarounds, ReDoS, grep/sed, pandas et SQL.
 - 🏛️ [[Cours/architecture-logicielle/Index Architecture logicielle|Architecture logicielle]] — Monolithe vs microservices, hexagonale, communication asynchrone, scalabilité, cache, architectures data/IA, ADR.
 - 🧑‍💻 [[Cours/web/Index Web|Développement web (HTML/CSS/JS)]] — HTML sémantique, accessibilité, CSS (flexbox, grid, responsive), JavaScript, DOM, fetch, CORS, GitHub Pages.
+- 🐞 [[Cours/debogage/Index Débogage|Débogage & logs]] — Méthode, stack traces, pdb et VS Code, pièges data, logging structuré, git bisect, logs en production.
+- 🚀 [[Cours/performance/Index Performance|Performance & profilage]] — Amdahl, benchmarks, cProfile et py-spy, mémoire pandas, vectorisation, structures, cache, GIL, threads, processus, asyncio.
+- ⚙️ [[Cours/systemes-exploitation/Index Systèmes d'exploitation|Systèmes d'exploitation]] — Appels système, processus et threads, ordonnancement, mémoire virtuelle, remplacement de pages, mutex, interblocages.
+- 🧊 [[Cours/virtualisation/Index Virtualisation|Virtualisation]] — Hyperviseurs, VM vs conteneurs, surallocation, réseau et disques virtuels, snapshots, clones, sauvegardes, Vagrant.
+- 🪟 [[Cours/powershell/Index PowerShell|Windows & PowerShell]] — Cmdlets, pipeline d'objets, CSV/JSON, encodages, fonctions avancées, erreurs, modules, Pester, tâches planifiées, WSL2.
+- 🧼 [[Cours/clean-code/Index Clean code|Clean code, refactoring & SOLID]] — Nommage, fonctions, code smells, refactoring sous tests, SOLID, DRY/KISS/YAGNI, erreurs propres, ruff, mypy, pre-commit.
+- 🧱 [[Cours/design-patterns/Index Design patterns|Design patterns]] — Factory, Builder, Singleton, Adapter, Decorator, Facade, Strategy, Observer, Command, injection de dépendances, anti-patterns.
+- 👀 [[Cours/revue-de-code/Index Revue de code|Revue de code & collaboration]] — Objectifs, PR, relecture, commentaires, Conventional Commits, SemVer, branches, pre-commit, rulesets, CODEOWNERS.
+- 📝 [[Cours/documentation/Index Documentation|Documentation technique]] — Diátaxis, README, docstrings et doctest, MkDocs/Sphinx, Mermaid, C4, ADR, OpenAPI, CHANGELOG.
+- ⌨️ [[Cours/environnement-dev/Index Environnement de dev|Environnement de dev & productivité]] — VS Code, débogueur, Dev Containers, terminal, venv/uv/conda, verrouillage, variables d'environnement, secrets, dotfiles.
+- 📐 [[Cours/uml/Index UML|Modélisation & conception (UML)]] — Cas d'utilisation, classes, séquence, activité, du MCD au schéma SQL, héritage en base, normalisation, PlantUML.
 
 ## Modèles
 
