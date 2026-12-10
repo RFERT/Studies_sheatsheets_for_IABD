@@ -480,6 +480,42 @@ window.COURS = {
         { id: "slo-alertes", title: "SLI, SLO, alertes, incidents et surveillance des modèles", badge: "Module 2", desc: "Budget d'erreur, burn rate 14,4, post-mortem sans blâme, dérive des données et des prédictions (PSI, KS).", file: "Cours/observabilite/md/1-slo-alertes-incidents.md" },
       ],
     },
+    {
+      code: "REGEX",
+      name: "Expressions régulières",
+      emoji: "🔎",
+      color: "#0ea5e9",
+      desc: "Classes, quantificateurs gloutons/paresseux, ancres, groupes nommés, module re (search, fullmatch, finditer, sub) ; lookarounds, drapeaux, ReDoS, grep/sed (BRE, ERE, PCRE), pandas .str et SQL.",
+      tags: ["regex", "Python", "re", "grep", "sed", "pandas", "texte"],
+      modules: [
+        { id: "bases", title: "Classes, quantificateurs, ancres et groupes", badge: "Module 1", desc: "Chaînes brutes, glouton vs paresseux, groupes nommés, choisir entre search, match, fullmatch, findall, sub et split.", file: "Cours/regex/md/0-bases.md" },
+        { id: "avance-outils", title: "Lookarounds, performance, pandas et ligne de commande", badge: "Module 2", desc: "Assertions avant/arrière, drapeaux et Unicode, backtracking catastrophique (ReDoS), grep/sed, .str.extract, PostgreSQL.", file: "Cours/regex/md/1-avance-outils.md" },
+      ],
+    },
+    {
+      code: "ARCHI",
+      name: "Architecture logicielle",
+      emoji: "🏛️",
+      color: "#8b5cf6",
+      desc: "Couplage et cohésion, monolithe modulaire vs microservices, couches et hexagonale (ports et adaptateurs), loi de Conway ; synchrone vs asynchrone, idempotence, outbox, saga, résilience, cache, loi de Little, CAP, architectures de service de modèles ML, ADR.",
+      tags: ["architecture", "microservices", "hexagonale", "scalabilité", "cache", "MLOps"],
+      modules: [
+        { id: "monolithe-hexagonale", title: "Monolithe, microservices, couches et hexagonale", badge: "Module 1", desc: "Qualités non fonctionnelles, monolithe distribué, loi de Conway, inversion des dépendances avec typing.Protocol.", file: "Cours/architecture-logicielle/md/0-monolithe-couches-hexagonale.md" },
+        { id: "communication-scalabilite", title: "Communication, scalabilité et architectures data/IA", badge: "Module 2", desc: "Événements, idempotence, outbox, retries avec jitter, répartition de charge, cache-aside, loi de Little, inférence batch/en ligne, lambda/kappa, ADR.", file: "Cours/architecture-logicielle/md/1-communication-scalabilite.md" },
+      ],
+    },
+    {
+      code: "WEB",
+      name: "Développement web (HTML/CSS/JS)",
+      emoji: "🧑‍💻",
+      color: "#f97316",
+      desc: "HTML sémantique et accessibilité (RGAA, WCAG), cascade et spécificité, modèle de boîte, flexbox, grid, responsive mobile first ; JavaScript moderne comparé à Python, DOM sans XSS, événements et délégation, boucle d'événements, fetch, CORS, GitHub Pages.",
+      tags: ["web", "HTML", "CSS", "JavaScript", "accessibilité", "fetch", "GitHub Pages"],
+      modules: [
+        { id: "html-css", title: "HTML sémantique, accessibilité et CSS responsive", badge: "Module 1", desc: "Balises sémantiques, a11y, cascade et spécificité, box-sizing, flexbox vs grid, media queries et unités relatives.", file: "Cours/web/md/0-html-css.md" },
+        { id: "javascript-dom-fetch", title: "JavaScript, DOM, fetch et publication", badge: "Module 2", desc: "JS pour pythonistes, textContent vs innerHTML, délégation d'événements, microtâches, fetch et response.ok, CORS, GitHub Pages.", file: "Cours/web/md/1-javascript-dom-fetch.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
