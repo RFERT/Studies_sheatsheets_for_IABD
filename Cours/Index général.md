@@ -32,6 +32,9 @@
 - 🤖 [[Cours/mlops/Index MLOps|MLOps]] — Cycle de vie des modèles, suivi d'expériences, versionnement, déploiement et monitoring.
 - ⚖️ [[Cours/rgpd/Index RGPD|RGPD]] — RGPD, éthique et IA responsable : données personnelles, biais, explicabilité, AI Act.
 - 🧪 [[Cours/tests/Index Tests|Tests]] — Tests logiciels : pytest, fixtures, mocks, couverture et TDD.
+- 🔎 [[Cours/regex/Index Regex|Expressions régulières]] — Classes, quantificateurs, ancres, groupes, module re, lookarounds, ReDoS, grep/sed, pandas et SQL.
+- 🏛️ [[Cours/architecture-logicielle/Index Architecture logicielle|Architecture logicielle]] — Monolithe vs microservices, hexagonale, communication asynchrone, scalabilité, cache, architectures data/IA, ADR.
+- 🧑‍💻 [[Cours/web/Index Web|Développement web (HTML/CSS/JS)]] — HTML sémantique, accessibilité, CSS (flexbox, grid, responsive), JavaScript, DOM, fetch, CORS, GitHub Pages.
 
 ## Modèles
 
