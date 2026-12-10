@@ -372,6 +372,42 @@ window.COURS = {
         { id: "probabiliste", title: "Algorithmes probabilistes, flux et recherche de motifs", badge: "Module 4", desc: "Quickselect, reservoir sampling, Count-Min, HyperLogLog, MinHash, hachage cohérent, KMP et Rabin-Karp.", file: "Cours/algo-avancee/md/3-probabiliste-flux-texte.md" },
       ],
     },
+    {
+      code: "CICD",
+      name: "CI/CD",
+      emoji: "🔁",
+      color: "#f97316",
+      desc: "Intégration, livraison et déploiement continus : GitHub Actions (matrices, cache, artefacts, protection de branche), GitLab CI, stratégies de déploiement, secrets, OIDC et sécurité de la chaîne d'approvisionnement.",
+      tags: ["CI/CD", "GitHub Actions", "GitLab CI", "déploiement", "DevOps"],
+      modules: [
+        { id: "ci-github-actions", title: "Intégration continue et GitHub Actions", badge: "Module 1", desc: "CI vs livraison vs déploiement continus, workflows, jobs, matrices, cache, artefacts, Dependabot, protection de branche.", file: "Cours/cicd/md/0-integration-continue-github-actions.md" },
+        { id: "gitlab-deploiement", title: "GitLab CI, déploiement automatisé et sécurité du pipeline", badge: "Module 2", desc: "Stages et rules, image construite une fois, blue-green/canary/shadow, rollback, secrets et OIDC, supply chain.", file: "Cours/cicd/md/1-gitlab-deploiement-securite.md" },
+      ],
+    },
+    {
+      code: "K8S",
+      name: "Kubernetes",
+      emoji: "☸️",
+      color: "#326ce5",
+      desc: "Orchestrer des conteneurs : architecture et réconciliation, pods, Deployments, Services, ConfigMaps et Secrets, volumes, Ingress/Gateway API, sondes, requests/limits, HPA, Helm, Jobs et GPU.",
+      tags: ["Kubernetes", "conteneurs", "orchestration", "Helm", "autoscaling"],
+      modules: [
+        { id: "architecture", title: "Architecture, pods, déploiements et services", badge: "Module 1", desc: "Control plane, boucle de réconciliation, Deployment et rolling update, Services et labels, débogage kubectl.", file: "Cours/kubernetes/md/0-architecture-pods-deployments.md" },
+        { id: "configuration-scaling", title: "Configuration, stockage, ressources, autoscaling et Helm", badge: "Module 2", desc: "ConfigMap/Secret, PVC/StatefulSet, Ingress et Gateway API, sondes, QoS, HPA, RBAC, Helm, CronJob et GPU.", file: "Cours/kubernetes/md/1-configuration-reseau-scaling.md" },
+      ],
+    },
+    {
+      code: "CLOUD",
+      name: "Cloud computing (AWS, GCP, Azure)",
+      emoji: "☁️",
+      color: "#38bdf8",
+      desc: "IaaS/PaaS/FaaS et responsabilité partagée, régions et zones, VM/conteneurs/serverless, stockage objet et bases managées, VPC, IAM au moindre privilège, chiffrement, coûts, FinOps et souveraineté.",
+      tags: ["cloud", "AWS", "GCP", "Azure", "IAM", "FinOps"],
+      modules: [
+        { id: "modeles-stockage", title: "Modèles de service, calcul, stockage et bases managées", badge: "Module 1", desc: "Définition NIST, responsabilité partagée, régions/AZ, VM vs conteneurs vs fonctions, objet/bloc/fichier, équivalences AWS/GCP/Azure.", file: "Cours/cloud/md/0-modeles-calcul-stockage.md" },
+        { id: "reseau-iam-couts", title: "Réseau, identités (IAM), sécurité et maîtrise des coûts", badge: "Module 2", desc: "VPC et sous-réseaux, politiques IAM, rôles vs clés, KMS et audit, egress, spot/réservé, FinOps, SecNumCloud.", file: "Cours/cloud/md/1-reseau-iam-couts.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",

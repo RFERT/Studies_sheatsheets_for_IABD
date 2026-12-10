@@ -19,6 +19,9 @@
 - 🧮 [[Cours/algo/Index Algorithmique|Algorithmique]] — Complexité, structures de données, tris, arbres, graphes et programmation dynamique.
 - 🧩 [[Cours/combinatoire-complexite/Index Combinatoire & complexité|Combinatoire & complexité]] — Récurrences, séries génératrices, Burnside, analyse d'algorithmes, P vs NP, indécidabilité.
 - 🧠 [[Cours/algo-avancee/Index Algorithmique avancée|Algorithmique avancée]] — Graphes avancés, flots, DP avancée, structures avancées, algorithmes probabilistes et de flux.
+- 🔁 [[Cours/cicd/Index CI-CD|CI/CD]] — GitHub Actions, GitLab CI, stratégies de déploiement, secrets et sécurité du pipeline.
+- ☸️ [[Cours/kubernetes/Index Kubernetes|Kubernetes]] — Pods, Deployments, Services, configuration, sondes, autoscaling, Helm.
+- ☁️ [[Cours/cloud/Index Cloud|Cloud computing]] — Modèles de service, calcul, stockage, VPC, IAM, coûts et souveraineté.
 - 🔌 [[Cours/api/Index API|API]] — APIs REST et FastAPI : HTTP, conception de routes, servir un modèle de ML.
 - 🤖 [[Cours/mlops/Index MLOps|MLOps]] — Cycle de vie des modèles, suivi d'expériences, versionnement, déploiement et monitoring.
 - ⚖️ [[Cours/rgpd/Index RGPD|RGPD]] — RGPD, éthique et IA responsable : données personnelles, biais, explicabilité, AI Act.
