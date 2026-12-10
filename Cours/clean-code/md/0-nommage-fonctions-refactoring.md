@@ -150,7 +150,7 @@ Un **code smell** (« mauvaise odeur », Kent Beck et Martin Fowler) n'est pas u
 | **Nombre magique** | `if score > 0.73:` | *Remplacer par une constante nommée* (`SEUIL_FRAUDE = 0.73`) |
 | **Longue liste de paramètres** | `f(a, b, c, d, e, f, g)` | *Introduire un objet paramètre* (`dataclass`) |
 | **Obsession des primitifs** | un montant en `float`, un e-mail en `str`, sans validation | petits types dédiés |
-| **Chaînes de `if/elif` sur un type** | `if type == "csv": … elif type == "json": …` répété | dictionnaire de fonctions, polymorphisme (voir [[Cours/design-patterns/Index Design patterns|Design patterns]]) |
+| **Chaînes de `if/elif` sur un type** | `if type == "csv": … elif type == "json": …` répété | dictionnaire de fonctions, polymorphisme (voir le cours Design patterns) |
 | **Envie de fonctionnalité** | une fonction manipule surtout les données d'un autre objet | *Déplacer la méthode* vers cet objet |
 | **Code mort** | fonctions jamais appelées, blocs commentés « au cas où » | **supprimer** (Git s'en souvient) |
 | **Variable globale modifiable** | état partagé modifié de partout | passer en paramètre, encapsuler |

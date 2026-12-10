@@ -101,7 +101,7 @@ Une première fois, on écrit le code. La deuxième fois, on tolère la duplicat
 | Règle | Pourquoi |
 | --- | --- |
 | lever des exceptions **spécifiques** (`ValueError`, ou une exception métier), jamais `Exception` | l'appelant peut traiter précisément le cas attendu |
-| capturer **le plus précisément possible**, le plus près possible de l'endroit où l'on sait **quoi faire** | sinon on masque des bugs (voir [[Cours/debogage/Index Débogage|Débogage]]) |
+| capturer **le plus précisément possible**, le plus près possible de l'endroit où l'on sait **quoi faire** | sinon on masque des bugs (voir le cours Débogage) |
 | **échouer tôt** (*fail fast*) : valider les entrées à la frontière | une erreur proche de sa cause est facile à diagnostiquer |
 | ne pas renvoyer `None` ou `-1` pour signaler une erreur | l'appelant oublie de tester, et l'erreur explose plus loin |
 | chaîner avec `raise … from e` | conserver la cause d'origine |
@@ -158,7 +158,7 @@ Les débats de style en revue de code sont une perte de temps : on les délègue
 | **Formatter** : `ruff format` (compatible Black), Black | met en forme le code de façon **déterministe** | supprime toute discussion de style |
 | **Linter** : `ruff check` | détecte erreurs probables et mauvaises pratiques (imports inutilisés, variables non définies, `except:` nu, comparaisons à `None`…) | ruff remplace flake8, isort, pyupgrade et des dizaines de plugins, en étant très rapide (écrit en Rust) |
 | **Vérificateur de types** : mypy, pyright | vérifie la cohérence des annotations | attrape les `None` oubliés, les mauvais types d'arguments |
-| **Rust** : `cargo fmt` (rustfmt), `cargo clippy` | formatage officiel ; clippy propose des centaines de règles idiomatiques | voir [[Cours/rust/Index Rust|Rust]] |
+| **Rust** : `cargo fmt` (rustfmt), `cargo clippy` | formatage officiel ; clippy propose des centaines de règles idiomatiques | voir le cours Rust |
 
 ```toml
 # pyproject.toml

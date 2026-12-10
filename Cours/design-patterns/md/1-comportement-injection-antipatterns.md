@@ -234,7 +234,7 @@ Un **anti-pattern** est une solution **récurrente** qui semble bonne mais produ
 | **Patternite** | une fabrique abstraite de stratégies de singletons pour lire un CSV | KISS et YAGNI : le pattern doit résoudre un problème réel |
 | **Chaînes magiques** | `if statut == "actf"` (faute de frappe silencieuse) | constantes ou `enum.Enum` |
 | **Lava flow** | code mort que personne n'ose supprimer (« on ne sait jamais ») | tests, puis suppression : Git garde l'historique |
-| **Optimisation prématurée** | code illisible pour un gain non mesuré | mesurer d'abord (voir [[Cours/performance/Index Performance|Performance]]) |
+| **Optimisation prématurée** | code illisible pour un gain non mesuré | mesurer d'abord (voir le cours Performance) |
 | **Dépendances circulaires** | `a` importe `b` qui importe `a` | extraire la partie commune, inverser une dépendance |
 | **Cargo cult** | reproduire une pratique sans en comprendre la raison (`random_state=42` partout, `sleep(5)` « parce que ça marche ») | comprendre le pourquoi, ou supprimer |
 
