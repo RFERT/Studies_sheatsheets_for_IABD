@@ -444,6 +444,18 @@ window.COURS = {
         { id: "fiabilite-tests", title: "Planification, idempotence, dépendances, tests et supervision", badge: "Module 2", desc: "Date logique (changement Airflow 3), catchup/backfill, idempotence, retries, capteurs, assets, tests, qualité.", file: "Cours/airflow/md/1-planification-fiabilite-tests.md" },
       ],
     },
+    {
+      code: "CRYPTO",
+      name: "Cryptographie appliquée",
+      emoji: "🔐",
+      color: "#a855f7",
+      desc: "Hachage et paradoxe des anniversaires, HMAC, AES-GCM (et pourquoi pas ECB), nonces, aléa et dérivation de clés ; RSA et Diffie-Hellman à la main, X25519/Ed25519, certificats X.509, TLS 1.3, post-quantique (ML-KEM) — code exécuté.",
+      tags: ["cryptographie", "hachage", "AES", "RSA", "TLS", "post-quantique"],
+      modules: [
+        { id: "hachage-symetrique", title: "Hachage, intégrité et chiffrement symétrique", badge: "Module 1", desc: "Propriétés du hachage, collisions mesurées, HMAC et pseudonymisation, ECB démontré, AES-GCM, nonces, HKDF, KMS.", file: "Cours/cryptographie/md/0-hachage-symetrique.md" },
+        { id: "asymetrique-tls", title: "Asymétrique, signatures, certificats et TLS", badge: "Module 2", desc: "RSA et DH avec petits nombres, X25519 + HKDF + AES-GCM, Ed25519, certificat X.509, TLS 1.3, Shor et ML-KEM.", file: "Cours/cryptographie/md/1-asymetrique-tls-pki.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",

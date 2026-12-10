@@ -25,6 +25,7 @@
 - 🛡️ [[Cours/securite-applicative/Index Sécurité applicative|Sécurité applicative]] — OWASP Top 10:2025, injections, XSS, contrôle d'accès, mots de passe, secrets, dépendances.
 - 🌐 [[Cours/reseaux/Index Réseaux|Réseaux]] — OSI/TCP-IP, adressage et sous-réseaux, TCP/UDP, DNS, NAT, HTTPS, diagnostic.
 - 🌬️ [[Cours/airflow/Index Airflow|Airflow]] — Pipelines ETL/ELT, DAGs, Airflow 3, idempotence, capteurs, assets, tests.
+- 🔐 [[Cours/cryptographie/Index Cryptographie|Cryptographie appliquée]] — Hachage, HMAC, AES-GCM, RSA, Diffie-Hellman, certificats, TLS 1.3, post-quantique.
 - 🔌 [[Cours/api/Index API|API]] — APIs REST et FastAPI : HTTP, conception de routes, servir un modèle de ML.
 - 🤖 [[Cours/mlops/Index MLOps|MLOps]] — Cycle de vie des modèles, suivi d'expériences, versionnement, déploiement et monitoring.
 - ⚖️ [[Cours/rgpd/Index RGPD|RGPD]] — RGPD, éthique et IA responsable : données personnelles, biais, explicabilité, AI Act.
