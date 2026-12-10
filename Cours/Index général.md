@@ -35,6 +35,11 @@
 - 🔎 [[Cours/regex/Index Regex|Expressions régulières]] — Classes, quantificateurs, ancres, groupes, module re, lookarounds, ReDoS, grep/sed, pandas et SQL.
 - 🏛️ [[Cours/architecture-logicielle/Index Architecture logicielle|Architecture logicielle]] — Monolithe vs microservices, hexagonale, communication asynchrone, scalabilité, cache, architectures data/IA, ADR.
 - 🧑‍💻 [[Cours/web/Index Web|Développement web (HTML/CSS/JS)]] — HTML sémantique, accessibilité, CSS (flexbox, grid, responsive), JavaScript, DOM, fetch, CORS, GitHub Pages.
+- 🐞 [[Cours/debogage/Index Débogage|Débogage & logs]] — Méthode, stack traces, pdb et VS Code, pièges data, logging structuré, git bisect, logs en production.
+- 🚀 [[Cours/performance/Index Performance|Performance & profilage]] — Amdahl, benchmarks, cProfile et py-spy, mémoire pandas, vectorisation, structures, cache, GIL, threads, processus, asyncio.
+- ⚙️ [[Cours/systemes-exploitation/Index Systèmes d'exploitation|Systèmes d'exploitation]] — Appels système, processus et threads, ordonnancement, mémoire virtuelle, remplacement de pages, mutex, interblocages.
+- 🧊 [[Cours/virtualisation/Index Virtualisation|Virtualisation]] — Hyperviseurs, VM vs conteneurs, surallocation, réseau et disques virtuels, snapshots, clones, sauvegardes, Vagrant.
+- 🪟 [[Cours/powershell/Index PowerShell|Windows & PowerShell]] — Cmdlets, pipeline d'objets, CSV/JSON, encodages, fonctions avancées, erreurs, modules, Pester, tâches planifiées, WSL2.
 
 ## Modèles
 

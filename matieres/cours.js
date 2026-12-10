@@ -516,6 +516,66 @@ window.COURS = {
         { id: "javascript-dom-fetch", title: "JavaScript, DOM, fetch et publication", badge: "Module 2", desc: "JS pour pythonistes, textContent vs innerHTML, délégation d'événements, microtâches, fetch et response.ok, CORS, GitHub Pages.", file: "Cours/web/md/1-javascript-dom-fetch.md" },
       ],
     },
+    {
+      code: "DEBUG",
+      name: "Débogage & logs",
+      emoji: "🐞",
+      color: "#ef4444",
+      desc: "Méthode scientifique de débogage, exemple minimal, lecture de tracebacks (exceptions chaînées), pdb, post-mortem, débogueur VS Code, pièges pandas ; module logging (handlers, rotation, dictConfig, JSON), git bisect, enquête en production (journalctl, kubectl, jq).",
+      tags: ["débogage", "logging", "pdb", "git bisect", "Python", "production"],
+      modules: [
+        { id: "methode-debogueur", title: "Méthode, stack traces et débogueur", badge: "Module 1", desc: "Reproduire, isoler, hypothèse ; lire une traceback de bas en haut ; pdb, breakpoint(), %debug, points d'arrêt conditionnels ; errors='coerce'.", file: "Cours/debogage/md/0-methode-stack-traces-debogueur.md" },
+        { id: "logging-bisect", title: "Logging, git bisect et logs en production", badge: "Module 2", desc: "Niveaux, handlers, rotation, logs JSON et request_id, logger.exception, git bisect run, journalctl, kubectl logs --previous, jq.", file: "Cours/debogage/md/1-logging-bisect-production.md" },
+      ],
+    },
+    {
+      code: "PERF",
+      name: "Performance & profilage",
+      emoji: "🚀",
+      color: "#f59e0b",
+      desc: "Mesurer avant d'optimiser : loi d'Amdahl, timeit, cProfile/pstats, py-spy, flame graphs, tracemalloc, mémoire des DataFrames ; vectorisation NumPy et broadcasting, structures adaptées, lru_cache et joblib, GIL, threads vs processus vs asyncio, Python free-threaded.",
+      tags: ["performance", "profilage", "NumPy", "vectorisation", "parallélisme", "mémoire"],
+      modules: [
+        { id: "mesurer-profiler", title: "Mesurer et profiler (CPU et mémoire)", badge: "Module 1", desc: "Loi d'Amdahl, timeit répété, tottime vs cumtime, flame graphs, tracemalloc, category/downcast/float32, liste noire en O(n·m).", file: "Cours/performance/md/0-mesurer-profiler.md" },
+        { id: "vectorisation-parallelisme", title: "Vectorisation, cache et parallélisme", badge: "Module 2", desc: "Boucle Python vs NumPy, broadcasting, deque/heapq/bisect, lru_cache et ses pièges, GIL, ThreadPoolExecutor, asyncio, groupby au lieu d'une boucle.", file: "Cours/performance/md/1-vectorisation-cache-parallelisme.md" },
+      ],
+    },
+    {
+      code: "OS",
+      name: "Systèmes d'exploitation",
+      emoji: "⚙️",
+      color: "#64748b",
+      desc: "Noyau, modes utilisateur/noyau, appels système et interruptions, processus et threads, fork/exec/zombies, signaux et PID 1, ordonnancement (FCFS, SJF, round robin, CFS, EEVDF) ; mémoire virtuelle, pagination, TLB, swap, OOM, remplacement de pages et anomalie de Belady, conditions de course, mutex, sémaphores, interblocages.",
+      tags: ["système d'exploitation", "processus", "threads", "mémoire virtuelle", "concurrence", "Linux"],
+      modules: [
+        { id: "processus-ordonnancement", title: "Processus, threads, ordonnancement et appels système", badge: "Module 1", desc: "Mode noyau, syscalls, interruptions, PCB, fork/exec/wait, SIGTERM et PID 1, simulations FCFS/SJF/round robin, nice, cgroups.", file: "Cours/systemes-exploitation/md/0-processus-ordonnancement.md" },
+        { id: "memoire-concurrence", title: "Mémoire virtuelle et concurrence", badge: "Module 2", desc: "Traduction d'adresse, TLB, défauts de page, OOMKilled (137), FIFO/LRU/OPT et Belady, course reproduite et corrigée, Queue, Coffman, philosophes.", file: "Cours/systemes-exploitation/md/1-memoire-concurrence.md" },
+      ],
+    },
+    {
+      code: "VIRT",
+      name: "Virtualisation",
+      emoji: "🧊",
+      color: "#06b6d4",
+      desc: "Hyperviseurs de type 1 et 2, VT-x/AMD-V, paravirtualisation et virtio, VM vs conteneurs vs microVM, surallocation ; VirtualBox, Hyper-V et Proxmox en ligne de commande, modes réseau, formats de disque, copie à l'écriture, snapshots, clones, modèles, sauvegardes 3-2-1, Vagrant.",
+      tags: ["virtualisation", "hyperviseur", "VM", "Proxmox", "Hyper-V", "conteneurs"],
+      modules: [
+        { id: "hyperviseurs-conteneurs", title: "Hyperviseurs, VM et conteneurs", badge: "Module 1", desc: "Type 1 vs type 2, traduction binaire, paravirtualisation, VT-x et EPT, namespaces et cgroups, Firecracker, surallocation CPU/RAM/disque.", file: "Cours/virtualisation/md/0-hyperviseurs-vm-conteneurs.md" },
+        { id: "gerer-vm", title: "Créer et gérer des VM : réseau, stockage, snapshots, sauvegardes", badge: "Module 2", desc: "VBoxManage, New-VM, qm ; NAT, pont, host-only ; qcow2 et VHDX ; copie à l'écriture simulée ; clones liés, cloud-init ; 3-2-1 ; Vagrant.", file: "Cours/virtualisation/md/1-gerer-vm-reseau-stockage.md" },
+      ],
+    },
+    {
+      code: "PWSH",
+      name: "Windows & PowerShell",
+      emoji: "🪟",
+      color: "#2563eb",
+      desc: "Windows PowerShell 5.1 vs PowerShell 7, cmdlets Verbe-Nom, Get-Help/Get-Member, pipeline d'objets, CSV et JSON, chemins et pièges d'encodage ; fonctions avancées, validation, -WhatIf, erreurs terminantes, $LASTEXITCODE, modules et Pester, tâches planifiées, services, WSL2.",
+      tags: ["PowerShell", "Windows", "automatisation", "scripts", "WSL"],
+      modules: [
+        { id: "cmdlets-pipeline", title: "Cmdlets, pipeline d'objets, fichiers et encodages", badge: "Module 1", desc: "5.1 vs 7, Get-Command/Help/Member, Where/Select/Group/Measure, Import-Csv en texte, ConvertTo-Json -Depth, UTF-16/ANSI/BOM, comparaison avec Bash.", file: "Cours/powershell/md/0-cmdlets-pipeline-fichiers.md" },
+        { id: "scripts-taches-wsl", title: "Scripts, fonctions, erreurs, tâches planifiées, services et WSL", badge: "Module 2", desc: "Stratégie d'exécution, CmdletBinding et ShouldProcess, -ErrorAction Stop, $LASTEXITCODE, modules, Pester, Register-ScheduledTask, Get-WinEvent, WSL2.", file: "Cours/powershell/md/1-scripts-taches-wsl.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
