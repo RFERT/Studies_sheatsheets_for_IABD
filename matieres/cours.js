@@ -813,6 +813,30 @@ window.COURS = {
         { id: "capteurs-cameras", title: "Capteurs, caméras, biométrie, audio et robustesse", badge: "Module 2", desc: "Podomètre sur signal bruité, binning et périscope, empilement et RSB en √N, Face ID et compromis de seuil, LRA et beamforming, IP68, étiquette européenne 2025.", file: "Cours/smartphone/md/1-capteurs-cameras-biometrie.md" },
       ],
     },
+    {
+      code: "HWLAPTOP",
+      name: "Le PC portable de l'intérieur",
+      emoji: "💻",
+      color: "#64748b",
+      desc: "Enveloppe thermique et performance soutenue, plates-formes Intel Core Ultra, AMD Ryzen AI, Apple M et Snapdragon X (émulation, pilotes ARM64, NPU), graphique hybride Optimus et MUX, mémoire soudée/SO-DIMM/LPCAMM2, SSD M.2 ; budget de puissance et autonomie, rapport de batterie, Windows Hello, charge USB-C et docks, durée de vie et fin de support.",
+      tags: ["matériel", "PC portable", "ARM", "autonomie", "graphique hybride", "réparabilité"],
+      modules: [
+        { id: "plateformes-graphique", title: "Contraintes, plates-formes, graphique hybride et extensibilité", badge: "Module 1", desc: "15 contre 45 W pour une même puce, Rosetta 2 et Prism, NPU Copilot+, Optimus contre MUX, TGP, mémoire soudée, M.2 2230 à 2280, choix d'un portable d'alternance.", file: "Cours/pc-portable/md/0-contraintes-plateformes-graphique.md" },
+        { id: "usage-durabilite", title: "Énergie au quotidien, périphériques, ports et durée de vie", badge: "Module 2", desc: "Budget de puissance par scénario, powercfg /batteryreport, Windows Hello IR, chargeur USB-C trop faible, charge limitée à 80 %, fin de Windows 10, diagnostic d'autonomie.", file: "Cours/pc-portable/md/1-usage-energie-durabilite.md" },
+      ],
+    },
+    {
+      code: "MOBILEOS",
+      name: "Android & iOS : les fonctionnalités internes",
+      emoji: "🤖",
+      color: "#22c55e",
+      desc: "Architectures Android (Linux, HAL, ART) et iOS (XNU), bac à sable (UID, SELinux, signatures), permissions et audit d'un manifeste, cycle de vie, low memory killer, Doze et tâches de fond ; notifications push FCM/APNs, chiffrement et verrouillage, sauvegardes, Treble et Mainline, ADB, root et jailbreak, IA embarquée et quantification.",
+      tags: ["mobile", "Android", "iOS", "permissions", "ADB", "IA embarquée"],
+      modules: [
+        { id: "architecture-permissions", title: "Architecture, bac à sable, permissions, mémoire et énergie", badge: "Module 1", desc: "Couches Android et iOS, un UID par application, permissions à l'exécution et granulaires, audit d'AndroidManifest en Python, jetsam, Doze, WorkManager.", file: "Cours/mobile-os/md/0-architecture-bac-a-sable-permissions.md" },
+        { id: "services-ia", title: "Notifications, sécurité, mises à jour, ADB et IA embarquée", badge: "Module 2", desc: "FCM et APNs, chiffrement par fichier, avant le premier déverrouillage, Treble et Mainline, commandes ADB, root, IA locale contre cloud, quantification INT8 mesurée.", file: "Cours/mobile-os/md/1-services-securite-ia-embarquee.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",

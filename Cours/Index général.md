@@ -59,6 +59,8 @@
 - 🔗 [[Cours/connectique/Index Connectique|Ports, connectique & radios]] — USB et USB-C, Thunderbolt, HDMI/DisplayPort, audio, Wi-Fi 6/7 et Shannon, Bluetooth, NFC, UWB, Ethernet.
 - 🛡️ [[Cours/firmware/Index Firmware|Firmware, démarrage & sécurité matérielle]] — Démarrage, UEFI, GPT, Secure Boot, TPM et démarrage mesuré, chiffrement de disque, enclaves, démarrage vérifié, mises à jour.
 - 📱 [[Cours/smartphone/Index Smartphone|Le smartphone de l'intérieur]] — Anatomie, SoC, 4G/5G, SIM/eSIM, GNSS, capteurs MEMS, photographie computationnelle, biométrie, IP68, réparabilité.
+- 💻 [[Cours/pc-portable/Index PC portable|Le PC portable de l'intérieur]] — Contraintes thermiques, plates-formes x86 et ARM, graphique hybride, extensibilité, autonomie, périphériques, durée de vie.
+- 🤖 [[Cours/mobile-os/Index Android & iOS|Android & iOS : les fonctionnalités internes]] — Architectures, bac à sable, permissions, mémoire et Doze, push, chiffrement, mises à jour, ADB, IA sur l'appareil.
 
 ## Modèles
 
