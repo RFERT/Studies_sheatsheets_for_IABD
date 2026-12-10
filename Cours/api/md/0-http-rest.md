@@ -197,3 +197,10 @@ Rendre l'opération **idempotente** grâce à une **clé d'idempotence** : le cl
 - Paginer, filtrer par paramètres, erreurs au format constant, versionner (`/v1`).
 - Côté client : timeouts, réessais sur l'idempotent, clé d'idempotence pour les POST sensibles.
 :::
+
+---
+
+## 🔗 Voir aussi
+
+- **Matière** : [[Cours/api/Index API|Index API]] · [[Cours/Index général|Index général]]
+- **Suivant** : [[Cours/api/md/1-fastapi-ml|FastAPI — de la route au modèle de ML en production]]

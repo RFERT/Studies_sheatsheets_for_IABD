@@ -184,3 +184,10 @@ Un fichier contient (tranche d'âge, ville, profession, salaire). Le triplet (tr
 - Pseudonymisé = **toujours** personnel ; anonymisé = irréversible ; hacher n'anonymise pas ; k-anonymat, bruit, agrégation.
 - AIPD pour les risques élevés, notification des violations en 72 h, sanctions jusqu'à 4 % du CA mondial.
 :::
+
+---
+
+## 🔗 Voir aussi
+
+- **Matière** : [[Cours/rgpd/Index RGPD|Index RGPD]] · [[Cours/Index général|Index général]]
+- **Suivant** : [[Cours/rgpd/md/1-ia-responsable-ai-act|IA responsable — biais, équité, explicabilité et AI Act]]

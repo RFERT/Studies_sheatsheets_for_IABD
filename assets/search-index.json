@@ -2317,6 +2317,15 @@
 "emoji": "💼",
 "color": "#ff6b81",
 "type": "cours",
+"t": "Programmation fonctionnelle (Rust)",
+"u": "competences.html#c-rustfp",
+"k": "Penser fonctionnel : fonctions pures, closures, itérateurs paresseux, types algébriques, Option/Result, récursion, monoïdes et parallélisme sans peur. Penser fonctionnel : pureté, immutabilité, tout est expression Fonctions de première classe et closures (Fn, FnMut, FnOnce) Itérateurs paresseux, fold, scan, collect Types algébriques, Option, Result et combinateurs Récursion et structures immuables Traits, monoïdes, newtype et typestate PF et data : rayon, Polars, Spark, projet d'analyse de logs"
+},
+{
+"s": "Compétences pro",
+"emoji": "💼",
+"color": "#ff6b81",
+"type": "cours",
 "t": "Débogage & logs",
 "u": "competences.html#c-debug",
 "k": "Trouver un bug méthodiquement : stack traces, débogueur, points d'arrêt, journalisation. Lire une stack trace et reproduire un bug Débogueur : points d'arrêt, pas à pas, inspection Logging : niveaux, formats, rotation Débogage par dichotomie (git bisect) Lire et filtrer des logs en production"

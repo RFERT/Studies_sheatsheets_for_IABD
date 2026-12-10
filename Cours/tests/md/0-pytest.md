@@ -259,3 +259,11 @@ def taux_conversion(visites: int, achats: int) -> float:
 - **Fixtures** (`conftest.py`, `tmp_path`, `monkeypatch`) injectées par nom ; **parametrize** pour les cas multiples.
 - Code data : schémas, invariants, tailles après jointure, absence de fuite, propriétés plutôt que valeurs exactes.
 :::
+
+---
+
+## 🔗 Voir aussi
+
+- **Matière** : [[Cours/tests/Index Tests|Index Tests]] · [[Cours/Index général|Index général]]
+- **Suivant** : [[Cours/tests/md/1-mocks-couverture-tdd|Mocks, couverture et TDD]]
+- **Tester une API** : [[Cours/api/md/1-fastapi-ml|FastAPI — de la route au modèle de ML en production]]

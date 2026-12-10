@@ -217,3 +217,10 @@ La version naïve recalcule chaque somme en \(O(k)\), soit \(O(nk)\). Fenêtres 
 - Dichotomie \(O(\log n)\) sur des données triées ou une fonction monotone ; `bisect`.
 - Techniques : hachage, deux pointeurs, fenêtre glissante, préfixes cumulés ; échanger mémoire contre temps.
 :::
+
+---
+
+## 🔗 Voir aussi
+
+- **Matière** : [[Cours/algo/Index Algorithmique|Index Algorithmique]] · [[Cours/Index général|Index général]]
+- **Suivant** : [[Cours/algo/md/1-arbres-graphes-dp|Arbres, tas, graphes, récursivité et programmation dynamique]]

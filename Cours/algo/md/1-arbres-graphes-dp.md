@@ -260,3 +260,11 @@ print(list(TopologicalSorter(deps).static_order()))   # lève CycleError en cas 
 - Graphes : liste d'adjacence ; BFS (file, non pondéré), DFS (pile, cycles, tri topologique), Dijkstra (tas, poids ≥ 0).
 - PD : sous-structure optimale + sous-problèmes répétés → mémoïsation (`lru_cache`) ou tabulation ; le glouton n'est pas toujours optimal.
 :::
+
+---
+
+## 🔗 Voir aussi
+
+- **Matière** : [[Cours/algo/Index Algorithmique|Index Algorithmique]] · [[Cours/Index général|Index général]]
+- **Précédent** : [[Cours/algo/md/0-complexite-structures-tris|Complexité, structures de données, tris et recherche]]
+- **Récursion fonctionnelle** : [[Cours/prog-fonctionnelle/md/4-recursion-immutabilite|Module 4 — Récursion et structures de données immuables]]

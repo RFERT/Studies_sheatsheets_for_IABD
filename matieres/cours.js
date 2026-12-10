@@ -234,6 +234,25 @@ window.COURS = {
         { id: "examen-final", title: "Examen final — Tout le langage", badge: "★ Examen final", desc: "23 questions couvrant l’ensemble du parcours, dont 8 d’approfondissement. À la fin : évaluation détaillée et feuille de route.", file: "Cours/rust/md/20-examen-final.md" }
       ]
     },
+    {
+      code: "RUSTFP",
+      name: "Programmation fonctionnelle (Rust)",
+      emoji: "λ",
+      color: "#8e5cd9",
+      desc: "Penser fonctionnel avec Rust : closures et traits Fn, itérateurs paresseux, types algébriques, Option/Result, récursion, monoïdes, parallélisme avec rayon et lien avec Polars et Spark. 4 schémas interactifs, code vérifié.",
+      tags: ["Closures", "Itérateurs", "Option/Result", "rayon"],
+      aide: "Cours/prog-fonctionnelle/md/aide.md",
+      modules: [
+        { id: "penser-fonctionnel", title: "Penser fonctionnel (et pourquoi Rust s'y prête)", badge: "Module 0", desc: "Pureté, effets de bord, immutabilité, tout est expression, Rust face à Haskell et OCaml.", file: "Cours/prog-fonctionnelle/md/0-penser-fonctionnel.md" },
+        { id: "fonctions-closures", title: "Fonctions de première classe et closures", badge: "Module 1", desc: "Ordre supérieur, capture, Fn / FnMut / FnOnce, impl Fn vs Box<dyn Fn>, composition, curryfication.", file: "Cours/prog-fonctionnelle/md/1-fonctions-closures.md" },
+        { id: "iterateurs", title: "Itérateurs : la paresse au service des pipelines", badge: "Module 2", desc: "Le trait Iterator, paresse pas à pas, catalogue, fold / reduce / scan, collect, itérateurs maison.", file: "Cours/prog-fonctionnelle/md/2-iterateurs.md" },
+        { id: "types-algebriques", title: "Types algébriques, Option, Result et combinateurs", badge: "Module 3", desc: "Types somme et produit, états illégaux impossibles, pattern matching, programmation à deux rails, erreurs typées.", file: "Cours/prog-fonctionnelle/md/3-types-algebriques.md" },
+        { id: "recursion-immutabilite", title: "Récursion et structures de données immuables", badge: "Module 4", desc: "Récursion et pile, Box et types récursifs, arbre d'expressions, repli d'arbre, partage avec Rc, Cow.", file: "Cours/prog-fonctionnelle/md/4-recursion-immutabilite.md" },
+        { id: "traits-abstractions", title: "Traits et abstractions fonctionnelles", badge: "Module 5", desc: "Type classes, monoïdes et agrégations parallèles, traits d'extension, FromIterator, newtype et typestate.", file: "Cours/prog-fonctionnelle/md/5-traits-abstractions.md" },
+        { id: "fp-data", title: "La programmation fonctionnelle au service de la data", badge: "Module 6", desc: "rayon sans courses aux données, pipeline ETL, Polars et Spark comme moteurs fonctionnels, projet logs.", file: "Cours/prog-fonctionnelle/md/6-fp-data.md" },
+        { id: "examen", title: "Examen final", badge: "★ Examen final", desc: "16 questions et 3 exercices de synthèse, avec diagnostic des notions à revoir.", file: "Cours/prog-fonctionnelle/md/7-examen.md" }
+      ]
+    },
     // ---------- Catalogue « Compétences info » (codes identiques à matieres/competences.js) ----------
     {
       code: "DOCKER",

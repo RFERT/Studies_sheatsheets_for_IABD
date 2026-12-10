@@ -65,7 +65,8 @@ Un cours peut être écrit en **Markdown pur** et rendu automatiquement, sans co
   Modèle : `Cours/_modeles/_MODELE-aide-memoire.md` ; exemple réel : `Cours/git/md/aide.md`.
 - **Visualisations** : bloc `::: viz <widget> <légende>` (+ options `clé: valeur`) → `<figure class="viz">` monté par
   `assets/viz.js` (chargé à la demande par course.js / cheatsheet.js ; CSS `viz.css` injecté par viz.js).
-  Widgets : `relation`, `matrice`, `gradient`, `regression`, `normale` ; galerie `labo.html`. Ajouter un widget =
+  Widgets : `relation`, `matrice`, `gradient`, `regression`, `normale`… (liste complète : `CATALOG` dans `viz.js`,
+  dont `iterateur`, `closure`, `fold`, `railway` pour la programmation fonctionnelle) ; galerie `labo.html`. Ajouter un widget =
   une fonction dans `viz.js` (`WIDGETS` + `CATALOG`) **et** son nom dans `VIZ_WIDGETS` de `ci/check_courses.py`.
 - **Quiz adaptatif** (`quiz.html` + `assets/quiz.js`) : construit la banque au chargement en aspirant les `.quiz`
   de tous les modules Markdown, antisèches, pages codées (entrées `module` de `SEARCH_INDEX`) et `extra` ; génère des

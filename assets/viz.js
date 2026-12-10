@@ -1973,13 +1973,327 @@
     return { draw: draw };
   }
 
+  /* =========================================================
+     23. Itérateurs Rust : paresse (pull) vs exécution impatiente
+     ========================================================= */
+  var ITP = {
+    carres: { label: "(1..=8).map(carré).filter(pair).take(2)", src: [1, 2, 3, 4, 5, 6, 7, 8], srcCode: "(1..=8)",
+      stages: [
+        { k: "map", code: ".map(|x| x * x)", f: function (x) { return x * x; } },
+        { k: "filter", code: ".filter(|x| x % 2 == 0)", f: function (x) { return x % 2 === 0; } },
+        { k: "take", code: ".take(2)", n: 2 }
+      ], end: ".collect::<Vec<_>>()" },
+    mots: { label: "mots.filter(len > 3).map(majuscules).take(2)", src: ["rust", "est", "un", "langage", "pur", "et", "rapide"],
+      srcCode: "mots.into_iter()",
+      stages: [
+        { k: "filter", code: ".filter(|m| m.len() > 3)", f: function (m) { return m.length > 3; } },
+        { k: "map", code: ".map(|m| m.to_uppercase())", f: function (m) { return m.toUpperCase(); } },
+        { k: "take", code: ".take(2)", n: 2 }
+      ], end: ".collect::<Vec<_>>()" },
+    find: { label: "[3, 8, 5, 12, 7] : map(+1) puis find(> 6)", src: [3, 8, 5, 12, 7], srcCode: "[3, 8, 5, 12, 7].into_iter()",
+      stages: [
+        { k: "map", code: ".map(|x| x + 1)", f: function (x) { return x + 1; } },
+        { k: "find", code: ".find(|&x| x > 6)", f: function (x) { return x > 6; } }
+      ], end: "→ Option<i32>" }
+  };
+  function showV(v) { return typeof v === "string" ? '"' + v + '"' : String(v); }
+  function itSim(p, lazy) {
+    var ev = [], calls = 0, pulls = 0, S = p.stages.length, R = S + 1, found = null;
+    function push(r, c, v, st, note) { ev.push({ r: r, c: c, v: v, st: st, note: note, calls: calls, pulls: pulls }); }
+    if (lazy) {
+      var taken = p.stages.map(function () { return 0; }), done = false;
+      for (var i = 0; i < p.src.length && !done; i++) {
+        for (var t = 0; t < S; t++) {
+          if (p.stages[t].k === "take" && taken[t] >= p.stages[t].n) {
+            push(t + 1, i, "None", "stop", "<code>" + p.stages[t].code + "</code> a déjà fourni " + p.stages[t].n +
+              " éléments : il renvoie <code>None</code> sans même tirer la source. Les éléments suivants ne sont <b>jamais calculés</b>.");
+            done = true; break;
+          }
+        }
+        if (done) break;
+        var x = p.src[i]; pulls++;
+        push(0, i, x, "val", "<code>collect</code> appelle <code>next()</code>, qui remonte la chaîne et tire <b>" + showV(x) + "</b> de la source.");
+        var alive = true;
+        for (var s = 0; s < S && alive; s++) {
+          var g = p.stages[s];
+          if (g.k === "map") { calls++; x = g.f(x); push(s + 1, i, x, "val", "<code>" + g.code + "</code> transforme l'élément → <b>" + showV(x) + "</b>."); }
+          else if (g.k === "filter") {
+            calls++;
+            if (g.f(x)) push(s + 1, i, x, "val", "<code>" + g.code + "</code> : prédicat vrai, <b>" + showV(x) + "</b> continue.");
+            else { push(s + 1, i, "✗", "drop", "<code>" + g.code + "</code> : prédicat faux, " + showV(x) + " est écarté. <code>filter</code> retire aussitôt l'élément suivant de la source."); alive = false; }
+          } else if (g.k === "take") { taken[s]++; push(s + 1, i, x, "val", "<code>" + g.code + "</code> laisse passer l'élément " + taken[s] + "/" + g.n + "."); }
+          else if (g.k === "find") {
+            calls++;
+            if (g.f(x)) { found = x; push(s + 1, i, x, "hit", "<code>" + g.code + "</code> : trouvé ! <code>find</code> s'arrête immédiatement (court-circuit)."); done = true; alive = false; }
+            else { push(s + 1, i, "✗", "drop", "<code>" + g.code + "</code> : prédicat faux pour " + showV(x) + ", on tire l'élément suivant."); alive = false; }
+          }
+        }
+        if (alive) push(R, i, x, "out", "<b>" + showV(x) + "</b> arrive dans le <code>Vec</code> final.");
+      }
+    } else {
+      var cur = p.src.map(function (x, i) { pulls++; push(0, i, x, "val", "Version impatiente : toute la source est d'abord matérialisée (" + showV(x) + ")."); return { x: x, i: i }; });
+      for (var s2 = 0; s2 < S; s2++) {
+        var g2 = p.stages[s2], next = [];
+        if (g2.k === "find") {
+          for (var j = 0; j < cur.length; j++) {
+            calls++;
+            if (g2.f(cur[j].x)) { found = cur[j].x; push(s2 + 1, cur[j].i, cur[j].x, "hit", "<code>find</code> sur le <code>Vec</code> intermédiaire : trouvé."); break; }
+            push(s2 + 1, cur[j].i, "✗", "drop", "<code>find</code> : prédicat faux pour " + showV(cur[j].x) + ".");
+          }
+          cur = [];
+          break;
+        }
+        cur.forEach(function (e, j) {
+          if (g2.k === "map") { calls++; next.push({ x: g2.f(e.x), i: e.i }); push(s2 + 1, e.i, g2.f(e.x), "val", "<code>" + g2.code + "</code> appliqué à <b>tout</b> le Vec : " + showV(e.x) + " → " + showV(g2.f(e.x)) + "."); }
+          else if (g2.k === "filter") {
+            calls++;
+            if (g2.f(e.x)) { next.push(e); push(s2 + 1, e.i, e.x, "val", "<code>" + g2.code + "</code> sur tout le Vec : " + showV(e.x) + " gardé."); }
+            else push(s2 + 1, e.i, "✗", "drop", "<code>" + g2.code + "</code> sur tout le Vec : " + showV(e.x) + " écarté.");
+          } else if (g2.k === "take") {
+            if (j < g2.n) { next.push(e); push(s2 + 1, e.i, e.x, "val", "<code>take</code> garde les " + g2.n + " premiers."); }
+            else push(s2 + 1, e.i, "jeté", "stop", "Calculé pour rien : <code>take</code> jette " + showV(e.x) + ".");
+          }
+        });
+        cur = next;
+      }
+      cur.forEach(function (e) { push(R, e.i, e.x, "out", showV(e.x) + " dans le résultat."); });
+    }
+    if (p.stages[S - 1].k === "find") push(R, Math.max(0, ev.length ? ev[ev.length - 1].c : 0), found === null ? "None" : "Some(" + found + ")", "out",
+      "Résultat : <code>" + (found === null ? "None" : "Some(" + found + ")") + "</code>.");
+    return ev;
+  }
+  function Iterateur(body, o) {
+    var key = ITP[o.exemple] ? o.exemple : "carres", lazy = o.mode !== "impatient", idx = 0, ev = [];
+    var P = layout(body);
+    var sP = select(Object.keys(ITP).map(function (k) { return [k, ITP[k].label]; }), key);
+    var sM = select([["lazy", "Paresseux (itérateur Rust)"], ["eager", "Impatient (Vec intermédiaire à chaque étape)"]], lazy ? "lazy" : "eager");
+    var bPrev = btn("◀"), bNext = btn("Pas suivant ▶"), bAll = btn("Tout dérouler ⏭"), bReset = btn("↺");
+    var bb = el("div", "viz-btns"); [bPrev, bNext, bAll, bReset].forEach(function (b) { bb.appendChild(b); });
+    P.ctls.appendChild(ctl("Pipeline", sP)); P.ctls.appendChild(ctl("Exécution", sM)); P.ctls.appendChild(bb);
+    var code = el("pre", "viz-code"), grid = el("div", "viz-it-wrap");
+    body.appendChild(code); body.appendChild(P.ctls); body.appendChild(grid); body.appendChild(P.out);
+    P.out.setAttribute("aria-live", "polite");
+    function rebuild() { ev = itSim(ITP[key], lazy); idx = 0; draw(); }
+    function draw() {
+      var p = ITP[key], S = p.stages.length, cells = {}, cur = idx > 0 ? ev[idx - 1] : null;
+      for (var k = 0; k < idx; k++) cells[ev[k].r + ":" + ev[k].c] = ev[k];
+      code.innerHTML = "<span>" + p.srcCode + "</span>\n" + p.stages.map(function (g, s) {
+        return '<span class="' + (cur && cur.r === s + 1 ? "cur" : "") + '">    ' + g.code.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>";
+      }).join("\n") + "\n<span>    " + p.end.replace(/</g, "&lt;") + "</span>";
+      var rows = [["source", p.srcCode]].concat(p.stages.map(function (g) { return [g.k, g.code]; })).concat([["résultat", p.end]]);
+      var h = '<table class="viz-tbl viz-it"><tr><th>étape</th>' + p.src.map(function (_, i) { return "<th>#" + (i + 1) + "</th>"; }).join("") + "</tr>";
+      rows.forEach(function (r, ri) {
+        h += '<tr><th><code>' + r[0] + "</code></th>";
+        for (var c = 0; c < p.src.length; c++) {
+          var e = cells[ri + ":" + c];
+          h += e ? '<td class="it-' + e.st + (e === cur ? " it-cur" : "") + '">' + (typeof e.v === "string" && e.st !== "drop" && e.st !== "stop" && e.v.indexOf("Some") < 0 && e.v !== "None" ? '"' + e.v + '"' : e.v) + "</td>" : '<td class="it-none">·</td>';
+        }
+        h += "</tr>";
+      });
+      grid.innerHTML = h + "</table>";
+      var last = ev[ev.length - 1];
+      var stat = "Étape " + idx + "/" + ev.length + " · appels de closures : <b>" + (cur ? cur.calls : 0) + "</b> · éléments tirés de la source : <b>" + (cur ? cur.pulls : 0) + "</b>";
+      var msg = cur ? cur.note : "Clique « Pas suivant » : en mode paresseux, chaque élément traverse <b>toute</b> la chaîne avant que le suivant ne soit tiré (lecture verticale du tableau).";
+      if (idx === ev.length) {
+        var other = itSim(p, !lazy), lo = other[other.length - 1];
+        msg += "<br>Bilan : <b>" + last.calls + "</b> appels de closures et <b>" + last.pulls + "</b> éléments tirés, contre <b>" + lo.calls + "</b> et <b>" + lo.pulls +
+          "</b> en mode " + (lazy ? "impatient" : "paresseux") + (lazy ? "." : ", qui en plus n'alloue aucun <code>Vec</code> intermédiaire.");
+      }
+      P.out.innerHTML = '<p class="viz-msg">' + stat + "</p><p class=\"viz-msg\">" + msg + "</p>";
+      bPrev.disabled = idx === 0; bNext.disabled = bAll.disabled = idx === ev.length;
+    }
+    sP.addEventListener("change", function () { key = sP.value; rebuild(); });
+    sM.addEventListener("change", function () { lazy = sM.value === "lazy"; rebuild(); });
+    bNext.addEventListener("click", function () { if (idx < ev.length) idx++; draw(); });
+    bPrev.addEventListener("click", function () { if (idx > 0) idx--; draw(); });
+    bAll.addEventListener("click", function () { idx = ev.length; draw(); });
+    bReset.addEventListener("click", function () { idx = 0; draw(); });
+    rebuild();
+    return { draw: function () {} };
+  }
+
+  /* =========================================================
+     24. Closures Rust : capture et traits Fn / FnMut / FnOnce
+     ========================================================= */
+  var CLO = {
+    lit: { label: "lit une variable", code: "let seuil = 10;\nlet grand = |x: i32| x > seuil;\nprintln!(\"{}\", grand(12));   // true\nprintln!(\"{}\", grand(3));    // false\nprintln!(\"{seuil}\");          // OK",
+      cap: "<code>&amp;seuil</code> (emprunt partagé)", tr: "Fn", twice: "oui", after: "oui (simple lecture)", spawn: "non : <b>E0373</b>, la closure emprunte une variable locale (ajouter <code>move</code>)", fnptr: "non (elle capture)",
+      msg: "La closure ne fait que <b>lire</b> <code>seuil</code> : Rust la capture par référence partagée. Elle implémente donc <code>Fn</code>, et automatiquement <code>FnMut</code> et <code>FnOnce</code>." },
+    compteur: { label: "modifie une variable", code: "let mut n = 0;\nlet mut inc = || n += 1;   // `mut` obligatoire\ninc();\ninc();\nprintln!(\"{n}\");            // 2",
+      cap: "<code>&amp;mut n</code> (emprunt exclusif)", tr: "FnMut", twice: "oui (la closure doit être déclarée <code>mut</code>)", after: "oui, mais seulement quand la closure n'est plus utilisée (sinon <b>E0502</b>)", spawn: "non (emprunt d'une variable locale)", fnptr: "non",
+      msg: "Le corps <b>modifie</b> <code>n</code> : capture par <code>&amp;mut</code>. Appeler la closure modifie son état, d'où <code>FnMut</code> (et <code>FnOnce</code>), mais pas <code>Fn</code>." },
+    consomme: { label: "consomme une valeur capturée", code: "let nom = String::from(\"Ada\");\nlet f = || {\n    let s = nom;          // déplace la String hors de l'environnement\n    s.len()\n};\nprintln!(\"{}\", f());     // 3\n// f();                   // ✗ E0382 : f a déjà été consommée",
+      cap: "<code>nom</code> par valeur (move)", tr: "FnOnce", twice: "<b>non</b> : E0382 au 2e appel", after: "non, <code>nom</code> a été déplacée dans la closure", spawn: "oui : elle <b>possède</b> déjà <code>nom</code> (capturée par valeur), elle n'emprunte rien", fnptr: "non",
+      msg: "Le corps <b>déplace</b> la valeur capturée : après un appel, elle n'existe plus. La closure n'est appelable qu'<b>une fois</b> : <code>FnOnce</code> uniquement." },
+    movecopy: { label: "move + type Copy", code: "let k = 3;\nlet fois_k = move |x: i32| x * k;  // copie de k\nprintln!(\"{}\", fois_k(5));        // 15\nprintln!(\"{k}\");                   // OK : i32 est Copy",
+      cap: "copie de <code>k</code> (<code>move</code>, type <code>Copy</code>)", tr: "Fn", twice: "oui", after: "oui (c'est une copie)", spawn: "oui", fnptr: "non",
+      msg: "<code>move</code> force la capture <b>par valeur</b>. Pour un type <code>Copy</code>, c'est une copie : la variable d'origine reste utilisable. Le corps ne fait que lire, donc <code>Fn</code>." },
+    movevec: { label: "move + String / Vec", code: "let v = vec![1, 2, 3];\nlet taille = move || v.len();   // v est déplacé DANS la closure\nprintln!(\"{}\", taille());       // 3\nprintln!(\"{}\", taille());       // 3 : appelable plusieurs fois\n// println!(\"{:?}\", v);        // ✗ E0382 : v a été déplacé",
+      cap: "<code>v</code> par valeur (move)", tr: "Fn", twice: "oui", after: "<b>non</b> : E0382, <code>v</code> appartient à la closure", spawn: "oui : c'est le cas d'usage typique de <code>thread::spawn(move || …)</code>", fnptr: "non",
+      msg: "Piège classique : <code>move</code> ne rend pas la closure <code>FnOnce</code>. Le trait dépend de ce que fait le <b>corps</b> (ici une lecture : <code>Fn</code>), pas de la façon dont on capture." },
+    aucune: { label: "ne capture rien", code: "let plus_un = |x: i32| x + 1;\nlet g: fn(i32) -> i32 = plus_un;   // coercion en pointeur de fonction\nprintln!(\"{}\", g(41));              // 42",
+      cap: "rien", tr: "Fn", twice: "oui", after: "—", spawn: "oui", fnptr: "<b>oui</b> : <code>fn(i32) -> i32</code>",
+      msg: "Une closure qui ne capture rien se comporte comme une fonction ordinaire : elle peut être convertie en pointeur de fonction <code>fn</code>." }
+  };
+  function Closure(body, o) {
+    var key = CLO[o.exemple] ? o.exemple : "lit";
+    var P = layout(body), sC = select(Object.keys(CLO).map(function (k) { return [k, CLO[k].label]; }), key);
+    P.ctls.appendChild(ctl("La closure…", sC));
+    var code = el("pre", "viz-code"), sets = el("div", "viz-fn-sets"), tbl = el("div");
+    body.appendChild(P.ctls); body.appendChild(code); body.appendChild(sets); body.appendChild(tbl); body.appendChild(P.out);
+    P.out.setAttribute("aria-live", "polite");
+    function draw() {
+      var c = CLO[key], rank = { Fn: 3, FnMut: 2, FnOnce: 1 }[c.tr];
+      code.innerHTML = c.code.replace(/&/g, "&amp;").replace(/</g, "&lt;").split("\n").map(function (l) {
+        return '<span class="' + (/✗/.test(l) ? "err" : "") + '">' + l + "</span>";
+      }).join("\n");
+      sets.innerHTML = '<div class="fs fs1' + (rank >= 1 ? " on" : "") + '"><b>FnOnce</b> <small>appelable au moins une fois</small>' +
+        '<div class="fs fs2' + (rank >= 2 ? " on" : "") + '"><b>FnMut</b> <small>appelable plusieurs fois, peut modifier son état</small>' +
+        '<div class="fs fs3' + (rank >= 3 ? " on" : "") + '"><b>Fn</b> <small>appelable plusieurs fois, sans rien modifier</small></div></div></div>';
+      tbl.innerHTML = '<table class="viz-tbl"><tr><th>Capture</th><td>' + c.cap + "</td></tr><tr><th>Trait le plus précis</th><td><b>" + c.tr +
+        "</b></td></tr><tr><th>Appelable deux fois ?</th><td>" + c.twice + "</td></tr><tr><th>Variable utilisable après ?</th><td>" + c.after +
+        "</td></tr><tr><th><code>thread::spawn(closure)</code> ?</th><td>" + c.spawn + "</td></tr><tr><th>Convertible en <code>fn</code> ?</th><td>" + c.fnptr + "</td></tr></table>";
+      P.out.innerHTML = '<p class="viz-msg">' + c.msg + " Tout <code>Fn</code> est aussi <code>FnMut</code>, et tout <code>FnMut</code> est aussi <code>FnOnce</code> : une fonction qui accepte <code>impl FnOnce</code> accepte donc les trois.</p>";
+    }
+    sC.addEventListener("change", function () { key = sC.value; draw(); });
+    draw();
+    return { draw: function () {} };
+  }
+
+  /* =========================================================
+     25. fold, reduce et scan : l'accumulateur pas à pas
+     ========================================================= */
+  var FOLDS = {
+    somme: { label: "somme avec fold", data: [3, 1, 4, 1, 5], code: "v.iter().fold(0, |acc, &x| acc + x)", init: 0,
+      step: function (a, x) { return a + x; }, show: String, expr: function (d) { return d.reduce(function (s, x) { return "(" + s + " + " + x + ")"; }, "0"); },
+      fin: function (a) { return String(a); } },
+    max: { label: "maximum avec reduce", data: [3, 1, 4, 1, 5], code: "v.iter().copied().reduce(i32::max)", init: null,
+      step: function (a, x) { return Math.max(a, x); }, show: String, expr: function (d) { return d.length ? d.slice(1).reduce(function (s, x) { return "max(" + s + ", " + x + ")"; }, String(d[0])) : "(rien)"; },
+      fin: function (a) { return a === null ? "None" : "Some(" + a + ")"; } },
+    chaine: { label: "concaténer avec fold", data: ["data", "ia", "rust"], code: "mots.iter().fold(String::new(), |mut acc, m| {\n    if !acc.is_empty() { acc.push('-'); }\n    acc.push_str(m);\n    acc\n})", init: "",
+      step: function (a, x) { return a ? a + "-" + x : x; }, show: function (a) { return '"' + a + '"'; }, expr: function () { return "push_str successifs dans la même String (pas de copie)"; },
+      fin: function (a) { return '"' + a + '"'; } },
+    compte: { label: "compter les mots (HashMap)", data: ["le", "chat", "le", "chien", "le"], code: "mots.iter().fold(HashMap::new(), |mut acc, m| {\n    *acc.entry(*m).or_insert(0) += 1;\n    acc\n})", init: {},
+      step: function (a, x) { var b = {}; Object.keys(a).forEach(function (k) { b[k] = a[k]; }); b[x] = (b[x] || 0) + 1; return b; },
+      show: function (a) { var k = Object.keys(a).sort(); return k.length ? "{" + k.map(function (x) { return '"' + x + '": ' + a[x]; }).join(", ") + "}" : "{}"; },
+      expr: function () { return "un seul HashMap, modifié puis rendu à chaque tour"; }, fin: null },
+    scan: { label: "somme cumulée avec scan", data: [3, 1, 4, 1, 5], code: "v.iter().scan(0, |acc, &x| { *acc += x; Some(*acc) })\n    .collect::<Vec<_>>()", init: 0, scan: true,
+      step: function (a, x) { return a + x; }, show: String, expr: function () { return "scan émet l'état après chaque élément (fold n'émet que le dernier)"; }, fin: null }
+  };
+  function Fold(body, o) {
+    var key = FOLDS[o.exemple] ? o.exemple : "somme", idx = 0, empty = false;
+    var P = layout(body), sF = select(Object.keys(FOLDS).map(function (k) { return [k, FOLDS[k].label]; }), key);
+    var cE = check(false), bNext = btn("Élément suivant ▶"), bAll = btn("Tout ⏭"), bReset = btn("↺");
+    var bb = el("div", "viz-btns"); [bNext, bAll, bReset].forEach(function (b) { bb.appendChild(b); });
+    P.ctls.appendChild(ctl("Opération", sF)); P.ctls.appendChild(ctl("Entrée vide", cE)); P.ctls.appendChild(bb);
+    var code = el("pre", "viz-code"), tbl = el("div");
+    body.appendChild(P.ctls); body.appendChild(code); body.appendChild(tbl); body.appendChild(P.out);
+    P.out.setAttribute("aria-live", "polite");
+    function draw() {
+      var F = FOLDS[key], d = empty ? [] : F.data, acc = F.init, rows = "", outs = [];
+      code.innerHTML = F.code.replace(/&/g, "&amp;").replace(/</g, "&lt;").split("\n").map(function (l) { return "<span>" + l + "</span>"; }).join("\n");
+      for (var i = 0; i < d.length; i++) {
+        var before = acc, after;
+        if (F.init === null && before === null) after = d[i]; else after = F.step(before, d[i]);
+        var shown = i < idx;
+        rows += '<tr class="' + (i === idx - 1 ? "in" : shown ? "" : "out") + '"><td>' + (i + 1) + "</td><td>" + (typeof d[i] === "string" ? '"' + d[i] + '"' : d[i]) +
+          "</td><td>" + (shown ? (before === null ? "<i>(1er élément = acc)</i>" : F.show(before)) : "") + "</td><td>" + (shown ? "<b>" + F.show(after) + "</b>" : "") + "</td></tr>";
+        if (shown) { acc = after; if (F.scan) outs.push(after); }
+      }
+      tbl.innerHTML = '<table class="viz-tbl"><tr><th>#</th><th>x</th><th>acc avant</th><th>acc après</th></tr>' + (rows || '<tr><td colspan="4"><i>itérateur vide : la closure n\'est jamais appelée</i></td></tr>') + "</table>";
+      var done = idx >= d.length, res;
+      if (F.scan) res = "[" + outs.join(", ") + "]" + (done ? "" : " …");
+      else if (F.fin) res = done ? F.fin(acc) : "…";
+      else res = done ? F.show(acc) : "…";
+      var msg = "Résultat : <code>" + res + "</code>";
+      if (done) {
+        if (key === "max") msg += empty ? " — <code>reduce</code> n'a pas de valeur initiale : sur un itérateur vide, il renvoie <code>None</code>. C'est pour cela que son type est <code>Option</code>." :
+          " — <code>reduce</code> prend le 1er élément comme accumulateur de départ : " + F.expr(d) + ".";
+        else if (key === "somme") msg += empty ? " — <code>fold</code> renvoie simplement la valeur initiale <code>0</code> : pas besoin d'<code>Option</code>." : " — repli à gauche : <code>" + F.expr(d) + "</code>.";
+        else msg += " — " + F.expr(d) + ".";
+        if (key === "compte" && !empty) msg += " L'ordre d'affichage d'un vrai <code>HashMap</code> n'est pas garanti (trié ici pour la lisibilité).";
+      }
+      P.out.innerHTML = '<p class="viz-msg">' + msg + "</p>";
+      bNext.disabled = bAll.disabled = done;
+    }
+    sF.addEventListener("change", function () { key = sF.value; idx = 0; draw(); });
+    cE.addEventListener("change", function () { empty = cE.checked; idx = 0; draw(); });
+    bNext.addEventListener("click", function () { idx++; draw(); });
+    bAll.addEventListener("click", function () { idx = 99; draw(); });
+    bReset.addEventListener("click", function () { idx = 0; draw(); });
+    draw();
+    return { draw: function () {} };
+  }
+
+  /* =========================================================
+     26. Option / Result : la programmation « à deux rails »
+     ========================================================= */
+  function parseU32(s) {
+    if (s === "") return { err: "cannot parse integer from empty string" };
+    var t = s.charAt(0) === "+" ? s.slice(1) : s;
+    if (t === "" || !/^[0-9]+$/.test(t)) return { err: "invalid digit found in string" };
+    var n = parseInt(t, 10);
+    if (n > 4294967295) return { err: "number too large to fit in target type" };
+    return { ok: n };
+  }
+  function Railway(body, o) {
+    var mode = o.mode === "option" ? "option" : "result";
+    var P = layout(body), inp = el("input", "viz-rail-in"); inp.type = "text"; inp.value = o.entree != null ? String(o.entree) : " 42 ";
+    inp.setAttribute("aria-label", "Texte saisi");
+    var sM = select([["result", "Result : garder le message d'erreur"], ["option", "Option : .ok() oublie l'erreur"]], mode);
+    var pres = el("div", "viz-btns");
+    [" 42 ", "abc", "", "200", "-5", "+7"].forEach(function (v) {
+      var b = btn(v === "" ? "(vide)" : '"' + v + '"'); b.addEventListener("click", function () { inp.value = v; draw(); }); pres.appendChild(b);
+    });
+    P.ctls.appendChild(ctl("Entrée s", inp)); P.ctls.appendChild(ctl("Chaîne", sM)); P.ctls.appendChild(pres);
+    var rail = el("div", "viz-rail");
+    body.appendChild(P.ctls); body.appendChild(rail); body.appendChild(P.out);
+    P.out.setAttribute("aria-live", "polite");
+    function draw() {
+      var s = inp.value, steps = [], ok = true, v = s.trim(), err = null;
+      steps.push([".trim()", true, '"' + v + '"', "enlève les espaces : on reste sur le rail du succès"]);
+      var r = parseU32(v);
+      if (mode === "result") {
+        if (r.err) { ok = false; err = "ParseIntError(" + r.err + ")"; steps.push([".parse::<u32>()", false, "Err(" + r.err + ")", "la conversion échoue : on bascule sur le rail des erreurs"]); }
+        else { v = r.ok; steps.push([".parse::<u32>()", true, "Ok(" + v + ")", "conversion réussie"]); }
+        if (!ok) { err = '"pas un nombre : ' + r.err + '"'; steps.push([".map_err(|e| format!(\"pas un nombre : {e}\"))", false, "Err(" + err + ")", "<code>map_err</code> ne touche <b>que</b> le rail des erreurs : il reformule le message"]); }
+        else steps.push([".map_err(…)", true, "Ok(" + v + ")", "sur le rail du succès, <code>map_err</code> ne fait rien"]);
+        if (ok && v > 150) { ok = false; err = '"' + v + ' : âge irréaliste"'; steps.push([".and_then(valider)", false, "Err(" + err + ")", "<code>and_then</code> appelle une fonction qui peut <b>elle-même échouer</b> : ici elle renvoie Err"]); }
+        else steps.push([".and_then(valider)", ok, ok ? "Ok(" + v + ")" : "Err(" + err + ")", ok ? "validation réussie (≤ 150)" : "court-circuité : <code>and_then</code> n'est pas appelé sur une Err"]);
+        if (ok) { v = v * 2; steps.push([".map(|n| n * 2)", true, "Ok(" + v + ")", "<code>map</code> transforme la valeur du succès"]); }
+        else steps.push([".map(|n| n * 2)", false, "Err(" + err + ")", "court-circuité : la closure n'est jamais appelée"]);
+      } else {
+        if (r.err) { ok = false; steps.push([".parse::<u32>()", false, "Err(…)", "échec de la conversion"]); steps.push([".ok()", false, "None", "<code>.ok()</code> convertit Err en None : <b>le message d'erreur est perdu</b>"]); }
+        else { v = r.ok; steps.push([".parse::<u32>()", true, "Ok(" + v + ")", "conversion réussie"]); steps.push([".ok()", true, "Some(" + v + ")", "Ok devient Some"]); }
+        if (ok && v > 150) { ok = false; steps.push([".filter(|&n| n <= 150)", false, "None", "le prédicat est faux : Some devient None"]); }
+        else steps.push([".filter(|&n| n <= 150)", ok, ok ? "Some(" + v + ")" : "None", ok ? "prédicat vrai, la valeur est gardée" : "court-circuité sur None"]);
+        if (ok) { v = v * 2; steps.push([".map(|n| n * 2)", true, "Some(" + v + ")", "transformation"]); }
+        else steps.push([".map(|n| n * 2)", false, "None", "court-circuité"]);
+        steps.push([".unwrap_or(0)", true, String(ok ? v : 0), ok ? "on extrait la valeur" : "valeur par défaut : on revient sur un <code>u32</code> simple"]);
+      }
+      rail.innerHTML = '<div class="viz-rail-head"><span class="ok">✔ rail du succès (Ok / Some)</span><span class="ko">✘ rail des erreurs (Err / None)</span></div>' +
+        steps.map(function (st) {
+          return '<div class="viz-rail-row ' + (st[1] ? "ok" : "ko") + '"><code class="op">' + st[0].replace(/</g, "&lt;") + '</code><span class="val">' + st[2].replace(/</g, "&lt;") + "</span><small>" + st[3] + "</small></div>";
+        }).join("");
+      var fin = steps[steps.length - 1];
+      P.out.innerHTML = '<p class="viz-msg">Valeur finale : <code>' + fin[2].replace(/</g, "&lt;") + "</code>. " +
+        (mode === "result" ? "Une fois sur le rail des erreurs, on n'en sort plus : <code>map</code> et <code>and_then</code> sont sautés. C'est exactement ce que fait l'opérateur <code>?</code> en sortant de la fonction." :
+          "<code>Option</code> est plus simple mais ne dit pas <b>pourquoi</b> ça a échoué : préfère <code>Result</code> dès que l'erreur doit être expliquée.") + "</p>";
+    }
+    inp.addEventListener("input", draw);
+    sM.addEventListener("change", function () { mode = sM.value; draw(); });
+    draw();
+    return { draw: function () {} };
+  }
+
   /* ---------- Registre & montage ---------- */
   var WIDGETS = {
     gradient: Gradient, matrice: Matrix, matrix: Matrix, relation: Relation,
     regression: Regression, normale: Normal, gauss: Normal,
     kmeans: KMeans, seuil: Seuil, roc: Seuil, pascal: Pascal, bayes: Bayes, graphe: Graphe, entropie: Entropie,
     activation: Activation, convolution: Convolution, bloom: Bloom, ownership: Ownership, jointure: Jointure,
-    mapreduce: MapReduce, hachage: Hachage, attention: Attention, git: GitGraph
+    mapreduce: MapReduce, hachage: Hachage, attention: Attention, git: GitGraph,
+    iterateur: Iterateur, closure: Closure, fold: Fold, railway: Railway
   };
   var CATALOG = [
     { id: "relation", emoji: "🔗", title: "Relations binaires",
@@ -2041,7 +2355,19 @@
       course: { label: "Deep Learning · Transformers", href: "cours.html?c=DL&m=transformers" } },
     { id: "git", emoji: "🌿", title: "Graphe de commits Git",
       desc: "Merge, fast-forward, rebase, squash, reset ou revert : vois comment chaque commande déplace les branches et HEAD et transforme l'historique.",
-      course: { label: "Git · Rebase & historique", href: "cours.html?c=GIT&m=rebase" } }
+      course: { label: "Git · Rebase & historique", href: "cours.html?c=GIT&m=rebase" } },
+    { id: "iterateur", emoji: "🔁", title: "Itérateurs Rust : paresse pas à pas",
+      desc: "Déroule une chaîne map / filter / take / find élément par élément : en mode paresseux, chaque valeur traverse toute la chaîne et take ou find s'arrêtent tôt. Compare avec une exécution impatiente (Vec intermédiaires) : appels de closures et éléments tirés.",
+      course: { label: "Programmation fonctionnelle · Itérateurs", href: "cours.html?c=RUSTFP&m=iterateurs" } },
+    { id: "closure", emoji: "🎒", title: "Closures : Fn, FnMut ou FnOnce ?",
+      desc: "Six closures typiques : ce qu'elles capturent (référence, référence mutable, valeur), le trait le plus précis, si on peut les appeler deux fois, les envoyer à un thread ou les convertir en pointeur de fonction.",
+      course: { label: "Programmation fonctionnelle · Closures", href: "cours.html?c=RUSTFP&m=fonctions-closures" } },
+    { id: "fold", emoji: "🧺", title: "fold, reduce et scan",
+      desc: "Suis l'accumulateur élément par élément : somme, maximum, concaténation, comptage dans un HashMap, somme cumulée. Coche « entrée vide » pour voir pourquoi reduce renvoie une Option et fold non.",
+      course: { label: "Programmation fonctionnelle · Itérateurs", href: "cours.html?c=RUSTFP&m=iterateurs" } },
+    { id: "railway", emoji: "🛤️", title: "Option & Result : programmation à deux rails",
+      desc: "Tape une saisie et suis la chaîne trim → parse → map_err → and_then → map : dès la première erreur, la suite est court-circuitée. Compare avec la version Option qui perd le message d'erreur.",
+      course: { label: "Programmation fonctionnelle · Types algébriques", href: "cours.html?c=RUSTFP&m=types-algebriques" } }
   ];
 
   var live = [];

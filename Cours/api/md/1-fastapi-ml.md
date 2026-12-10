@@ -284,3 +284,11 @@ def predict(surface: float, ville: str):
 - Modèle : chargé **une fois** (`lifespan`), **Pipeline complet**, versions épinglées, version renvoyée, prédiction par lot.
 - Tests avec `TestClient` ; déploiement conteneurisé avec plusieurs workers.
 :::
+
+---
+
+## 🔗 Voir aussi
+
+- **Matière** : [[Cours/api/Index API|Index API]] · [[Cours/Index général|Index général]]
+- **Précédent** : [[Cours/api/md/0-http-rest|HTTP et conception d'une API REST]]
+- **Mise en production** : [[Cours/mlops/md/1-deploiement-monitoring|Déployer et surveiller un modèle]] · [[Cours/tests/md/0-pytest|Tester avec pytest]]

@@ -201,3 +201,10 @@ Une **expérience** `churn` ; un **run** par combinaison d'hyperparamètres, ave
 - **DVC** : empreintes dans Git, données dans un stockage distant ; `dvc.yaml` + `dvc repro`.
 - Reproductibilité = code + données + environnement + graines.
 :::
+
+---
+
+## 🔗 Voir aussi
+
+- **Matière** : [[Cours/mlops/Index MLOps|Index MLOps]] · [[Cours/Index général|Index général]]
+- **Suivant** : [[Cours/mlops/md/1-deploiement-monitoring|Déployer et surveiller un modèle]]

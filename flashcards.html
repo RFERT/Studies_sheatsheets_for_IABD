@@ -118,9 +118,22 @@
       ["rust","Rust","Un <code>match</code> doit être… ?","Exhaustif (ajouter <code>_</code> pour le reste des cas)"],
       ["rust","Rust","À quoi sert un lifetime <code>'a</code> ?","Garantir qu'une référence ne survit pas à la donnée pointée (vérifié à la compilation)"],
       ["rust","Rust","Macro vs fonction ?","Une macro finit par <code>!</code> : <code>println!</code>, <code>vec!</code>, <code>format!</code>"],
-      ["rust","Rust","<code>cargo check</code> vs <code>build</code> ?","<code>check</code> analyse sans produire de binaire (boucle de feedback rapide)"]
+      ["rust","Rust","<code>cargo check</code> vs <code>build</code> ?","<code>check</code> analyse sans produire de binaire (boucle de feedback rapide)"],
+      // Programmation fonctionnelle (Rust) — à garder EN FIN de tableau : l'état des cartes est indexé par position
+      ["fp","Prog. fonctionnelle","Fonction <b>pure</b> ?","Résultat qui ne dépend que des arguments, <b>aucun</b> effet de bord (affichage, fichier, état global, hasard)"],
+      ["fp","Prog. fonctionnelle","Closure qui <b>modifie</b> une variable capturée : quel trait ?","<code>FnMut</code> (capture <code>&amp;mut</code>, déclarer <code>let mut f</code>)"],
+      ["fp","Prog. fonctionnelle","Closure qui <b>consomme</b> une valeur capturée : quel trait ?","<code>FnOnce</code> : appelable une seule fois"],
+      ["fp","Prog. fonctionnelle","<code>move</code> rend-il une closure <code>FnOnce</code> ?","Non : <code>move</code> décide <b>comment</b> on capture ; le <b>corps</b> décide du trait"],
+      ["fp","Prog. fonctionnelle","Renvoyer une closure qui capture <code>n</code> ?","<code>-&gt; impl Fn(i32) -&gt; i32 { move |x| x + n }</code> (sans <code>move</code> : E0373)"],
+      ["fp","Prog. fonctionnelle","Que fait <code>v.iter().map(f)</code> sans consommateur ?","Rien : les itérateurs sont <b>paresseux</b> (warning <i>must be used</i>)"],
+      ["fp","Prog. fonctionnelle","<code>fold</code> vs <code>reduce</code> sur un itérateur vide ?","<code>fold</code> renvoie sa valeur initiale ; <code>reduce</code> renvoie <code>None</code>"],
+      ["fp","Prog. fonctionnelle","Collecter des <code>Result</code> en « tout ou rien » ?","<code>collect::&lt;Result&lt;Vec&lt;_&gt;, _&gt;&gt;()</code> : <code>Ok(vec)</code> ou la 1re <code>Err</code>"],
+      ["fp","Prog. fonctionnelle","<code>map</code> ou <code>and_then</code> sur une <code>Option</code> ?","<code>and_then</code> si la closure renvoie <b>déjà</b> une <code>Option</code> (sinon <code>Option&lt;Option&lt;T&gt;&gt;</code>)"],
+      ["fp","Prog. fonctionnelle","Cardinalité de <code>Option&lt;(bool, bool)&gt;</code> ?","1 + 2 × 2 = <b>5</b> (somme de produit)"],
+      ["fp","Prog. fonctionnelle","Monoïde ?","Opération <b>associative</b> + élément <b>neutre</b> → agréger par morceaux en parallèle puis fusionner"],
+      ["fp","Prog. fonctionnelle","Pourquoi <code>par_iter().for_each(|x| total += x)</code> ne compile pas ?","rayon exige <code>Fn + Send + Sync</code> : une course aux données est refusée (E0596). Utiliser <code>sum</code> / <code>reduce</code>"]
     ];
-    var DECKS = { math:{name:"∑ Maths",color:"#6c8cff"}, python:{name:"🐍 Python",color:"#3b82f6"}, rust:{name:"🦀 Rust",color:"#f74c00"} };
+    var DECKS = { math:{name:"∑ Maths",color:"#6c8cff"}, python:{name:"🐍 Python",color:"#3b82f6"}, rust:{name:"🦀 Rust",color:"#f74c00"}, fp:{name:"λ Prog. fonctionnelle",color:"#8e5cd9"} };
 
     var KEY="esgi-flashcards";
     function load(){ try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};} }

@@ -189,3 +189,11 @@ Classe selon l'AI Act : (a) un assistant conversationnel de service client ; (b)
 - AI Act : interdit / **haut risque** (emploi, éducation, crédit…) / transparence / minimal ; haut risque autonome au **2 décembre 2027**, intégré au **2 août 2028**.
 - AI Act et RGPD se cumulent.
 :::
+
+---
+
+## 🔗 Voir aussi
+
+- **Matière** : [[Cours/rgpd/Index RGPD|Index RGPD]] · [[Cours/Index général|Index général]]
+- **Précédent** : [[Cours/rgpd/md/0-rgpd-donnees-personnelles|RGPD — données personnelles, bases légales, droits et anonymisation]]
+- **Évaluer les modèles** : [[Cours/machine-learning/md/4-evaluation|Évaluer et choisir un modèle]]

@@ -15,6 +15,12 @@
 - 🔧 [[Cours/langage-c/Index Langage C|Langage C]] — Bases du C : outils, premiers programmes, entrées / sorties.
 - 🦀 [[Cours/rust/Index Rust|Rust]] — Ownership, borrowing, types, traits, lifetimes, concurrence et écosystème Cargo.
 - 🧮 [[Cours/sql/Index SQL|SQL]] — Bases de données relationnelles et requêtes SQL.
+- λ [[Cours/prog-fonctionnelle/Index Programmation fonctionnelle|Programmation fonctionnelle]] — Programmation fonctionnelle en Rust : closures, itérateurs, types algébriques, récursion, monoïdes, parallélisme et data.
+- 🧮 [[Cours/algo/Index Algorithmique|Algorithmique]] — Complexité, structures de données, tris, arbres, graphes et programmation dynamique.
+- 🔌 [[Cours/api/Index API|API]] — APIs REST et FastAPI : HTTP, conception de routes, servir un modèle de ML.
+- 🤖 [[Cours/mlops/Index MLOps|MLOps]] — Cycle de vie des modèles, suivi d'expériences, versionnement, déploiement et monitoring.
+- ⚖️ [[Cours/rgpd/Index RGPD|RGPD]] — RGPD, éthique et IA responsable : données personnelles, biais, explicabilité, AI Act.
+- 🧪 [[Cours/tests/Index Tests|Tests]] — Tests logiciels : pytest, fixtures, mocks, couverture et TDD.
 
 ## Modèles
 

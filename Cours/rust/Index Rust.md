@@ -32,3 +32,7 @@ Retour : [[Cours/Index général|Index général des cours]]
 
 - [[Cours/rust/md/revision-express-rust|🦀 Rust — Antisèche révision partiel]]
 - [[Cours/rust/md/aide|Antisèche Rust]]
+
+## Pour aller plus loin
+
+- λ [[Cours/prog-fonctionnelle/Index Programmation fonctionnelle|Programmation fonctionnelle en Rust]] (closures, itérateurs, types algébriques, parallélisme)

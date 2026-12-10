@@ -167,3 +167,11 @@ Tu remplaces un modèle de scoring de crédit (décision quotidienne sur 2 000 d
 - Surveiller service, entrées, sorties, performance, métier, équité ; journaliser la version du modèle.
 - Réentraîner périodiquement ou sur alerte, avec validation et déploiement progressif ; attention aux boucles de rétroaction.
 :::
+
+---
+
+## 🔗 Voir aussi
+
+- **Matière** : [[Cours/mlops/Index MLOps|Index MLOps]] · [[Cours/Index général|Index général]]
+- **Précédent** : [[Cours/mlops/md/0-cycle-suivi-versions|Cycle de vie, suivi d'expériences et versionnement]]
+- **Servir et tester** : [[Cours/api/md/1-fastapi-ml|FastAPI — de la route au modèle de ML en production]] · [[Cours/docker/md/1-compose-production|Volumes, réseaux et Docker Compose]]

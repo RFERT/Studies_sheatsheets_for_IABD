@@ -296,3 +296,10 @@ def decouper_en_lots(elements, taille):
 - TDD : **rouge → vert (minimal) → refactor** ; idéal pour le code de production.
 - Tests exécutés en **CI** à chaque modification.
 :::
+
+---
+
+## 🔗 Voir aussi
+
+- **Matière** : [[Cours/tests/Index Tests|Index Tests]] · [[Cours/Index général|Index général]]
+- **Précédent** : [[Cours/tests/md/0-pytest|Tester avec pytest]]

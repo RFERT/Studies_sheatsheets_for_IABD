@@ -423,6 +423,12 @@ fn somme_carres_impairs(v: &[i32]) -> i32 {
 `filter` garde les impairs, `map` les élève au carré, `sum` consomme et additionne. Aussi rapide qu’une boucle manuelle (abstraction à coût nul), mais plus lisible.
 :::
 
+::: tip Pour aller beaucoup plus loin
+Ce module est la porte d'entrée de la matière [Programmation fonctionnelle en Rust](cours.html?c=RUSTFP) :
+traits `Fn` / `FnMut` / `FnOnce` en détail, paresse des itérateurs pas à pas, `fold` / `scan`, combinateurs
+d'`Option` / `Result`, monoïdes et parallélisme avec `rayon`, avec 4 schémas interactifs.
+:::
+
 ---
 
 ## 🔗 Voir aussi
@@ -432,3 +438,4 @@ fn somme_carres_impairs(v: &[i32]) -> i32 {
 - **Suivant** : [[Cours/rust/md/16-m14-smart-pointers-box-rc-refcell|Module 14 — Smart pointers : Box, Rc, RefCell]]
 - **Antisèche** : [[Cours/rust/md/aide|Antisèche Rust]]
 - **Abstractions Rust & Python** : [[Cours/rust/md/13-m11-generiques-traits-et-trait-bounds|Module 11 — Génériques, traits & trait bounds ★]] · [[Cours/python/md/module-0-python-avance|Module 0 — Python avancé & idiomatique]]
+- **Programmation fonctionnelle** : [[Cours/prog-fonctionnelle/md/1-fonctions-closures|Module 1 — Fonctions de première classe et closures]] · [[Cours/prog-fonctionnelle/md/2-iterateurs|Module 2 — Itérateurs : la paresse au service des pipelines]]
