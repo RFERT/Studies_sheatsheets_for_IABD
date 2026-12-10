@@ -48,6 +48,8 @@
 - 🕵️ [[Cours/cybersecurite/Index Cybersécurité|Cybersécurité systèmes & réseaux]] — Menace et STRIDE, pare-feu, VPN, segmentation, zero trust, durcissement Linux, cadre légal du pentest, CVSS, CTF.
 - 🗂️ [[Cours/agile/Index Agile|Gestion de projet Agile]] — Manifeste, cycle en V, Scrum (Guide 2020), Kanban et WIP, user stories INVEST, estimation, prévision Monte-Carlo.
 - 📡 [[Cours/veille/Index Veille|Veille technologique]] — Axes et routine de veille, sources, fiabilité, lecture d'articles en trois passes, RSS et API arXiv, notes, partage.
+- 🧩 [[Cours/architecture-ordinateurs/Index Architecture des ordinateurs|Architecture des ordinateurs]] — Transistors et portes, additionneur, registres, complément à deux, IEEE 754, UTF-8, von Neumann, ISA, assembleur.
+- 🧠 [[Cours/processeur/Index Processeur|Le processeur (CPU) de l'intérieur]] — Cycle d'instruction, IPC, pipeline, prédiction de branchement, caches, multicœur, SIMD, fabrication, Spectre/Meltdown.
 
 ## Modèles
 

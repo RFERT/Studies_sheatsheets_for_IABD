@@ -681,6 +681,30 @@ window.COURS = {
         { id: "articles-outils", title: "Lire un article scientifique, outils et partage", badge: "Module 2", desc: "Prépublication vs relecture, méthode des trois passes, grille critique, filtrage d'un flux Atom d'arXiv en Python, Zotero, Zettelkasten, revue de veille.", file: "Cours/veille/md/1-articles-outils-partage.md" },
       ],
     },
+    {
+      code: "HWARCHI",
+      name: "Architecture des ordinateurs",
+      emoji: "🧩",
+      color: "#0891b2",
+      desc: "Du MOSFET et de la logique CMOS aux portes (NAND universelle), additionneur construit porte par porte, bascules, registres et horloge ; complément à deux et débordement, IEEE 754 (float64, float32, bfloat16), UTF-8 ; von Neumann et Harvard, bus, CISC vs RISC, assembleur x86-64 et RISC-V, pile et conventions d'appel.",
+      tags: ["matériel", "binaire", "portes logiques", "IEEE 754", "assembleur", "RISC-V"],
+      modules: [
+        { id: "transistors-nombres", title: "Du transistor aux nombres", badge: "Module 1", desc: "CMOS, portes et De Morgan, additionneur et soustracteur en NAND, bascules et horloge, complément à deux, débordement NumPy, décodage IEEE 754, UTF-8 et mojibake.", file: "Cours/architecture-ordinateurs/md/0-transistors-portes-nombres.md" },
+        { id: "von-neumann-assembleur", title: "Von Neumann, jeux d'instructions et assembleur", badge: "Module 2", desc: "Programme enregistré et processeur jouet, goulot de von Neumann, bus, CISC vs RISC, x86-64 et RISC-V, pile, call/ret, ABI, Compiler Explorer.", file: "Cours/architecture-ordinateurs/md/1-von-neumann-isa-assembleur.md" },
+      ],
+    },
+    {
+      code: "HWCPU",
+      name: "Le processeur (CPU) de l'intérieur",
+      emoji: "🧠",
+      color: "#7c3aed",
+      desc: "Cycle chercher-décoder-exécuter, UAL et FPU, temps = instructions / (IPC × fréquence), mur de la puissance, pipeline et aléas, superscalaire et exécution dans le désordre, prédiction de branchement simulée ; hiérarchie de caches mesurée, cohérence et faux partage, SMT et cœurs hybrides, SIMD, fabrication et chiplets, throttling, Spectre et Meltdown.",
+      tags: ["matériel", "CPU", "pipeline", "cache", "SIMD", "Spectre"],
+      modules: [
+        { id: "cycle-pipeline", title: "Cycle d'instruction, fréquence, IPC et pipeline", badge: "Module 1", desc: "Unités du cœur, pourquoi les GHz ne suffisent pas, pipeline et aléas, exécution dans le désordre, compteur 2 bits et tableaux triés.", file: "Cours/processeur/md/0-cycle-ipc-pipeline.md" },
+        { id: "caches-simd", title: "Caches, multicœur, SIMD, fabrication et failles", badge: "Module 2", desc: "Latences L1 à SSD, lignes vs colonnes NumPy, simulateur de cache, MESI et faux partage, SMT, P/E, AVX, EUV et chiplets, TDP et turbo, Spectre.", file: "Cours/processeur/md/1-caches-multicoeur-simd-fabrication.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
