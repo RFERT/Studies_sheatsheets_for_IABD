@@ -109,13 +109,13 @@ Un **ensemble** est une collection d'objets appelés **éléments**. On note \(x
 
 ### Opérations
 
-| Opération | Notation | Définition |
-| --- | --- | --- |
-| Union | \(A \cup B\) | \(\{x : x\in A \;\vee\; x\in B\}\) |
-| Intersection | \(A \cap B\) | \(\{x : x\in A \;\wedge\; x\in B\}\) |
-| Différence | \(A \setminus B\) | \(\{x : x\in A \;\wedge\; x\notin B\}\) |
-| Complémentaire | \(\overline{A}\) ou \(A^c\) | \(\{x \in E : x \notin A\}\) |
-| Produit cartésien | \(A \times B\) | \(\{(a,b) : a\in A,\; b\in B\}\) |
+| Opération         | Notation                     | Définition                              |
+| ----------------- | ---------------------------- | --------------------------------------- |
+| Union             | \(A \cup B\)                 | \(\{x : x\in A \;\vee\; x\in B\}\)      |
+| Intersection      | \(A \cap B\)                 | \(\{x : x\in A \;\wedge\; x\in B\}\)    |
+| Différence        | \(A \setminus B\)            | \(\{x : x\in A \;\wedge\; x\notin B\}\) |
+| Complémentaire    | \(\overline{A}\) ou \(A^c\)   | \(\{x \in E : x \notin A\}\)            |
+| Produit cartésien | \(A \times B\)               | \(\{(a,b) : a\in A,\; b\in B\}\)        |
 
 ::: theorem Lois de De Morgan (ensembles)
 \[ \overline{A \cup B} = \overline{A} \cap \overline{B} \qquad\qquad \overline{A \cap B} = \overline{A} \cup \overline{B} \] On retrouve exactement les lois de De Morgan logiques — normal, un ensemble n'est qu'un prédicat déguisé !
