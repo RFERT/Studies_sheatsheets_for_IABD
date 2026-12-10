@@ -42,6 +42,10 @@
 - 🪟 [[Cours/powershell/Index PowerShell|Windows & PowerShell]] — Cmdlets, pipeline d'objets, CSV/JSON, encodages, fonctions avancées, erreurs, modules, Pester, tâches planifiées, WSL2.
 - 🧼 [[Cours/clean-code/Index Clean code|Clean code, refactoring & SOLID]] — Nommage, fonctions, code smells, refactoring sous tests, SOLID, DRY/KISS/YAGNI, erreurs propres, ruff, mypy, pre-commit.
 - 🧱 [[Cours/design-patterns/Index Design patterns|Design patterns]] — Factory, Builder, Singleton, Adapter, Decorator, Facade, Strategy, Observer, Command, injection de dépendances, anti-patterns.
+- 👀 [[Cours/revue-de-code/Index Revue de code|Revue de code & collaboration]] — Objectifs, PR, relecture, commentaires, Conventional Commits, SemVer, branches, pre-commit, rulesets, CODEOWNERS.
+- 📝 [[Cours/documentation/Index Documentation|Documentation technique]] — Diátaxis, README, docstrings et doctest, MkDocs/Sphinx, Mermaid, C4, ADR, OpenAPI, CHANGELOG.
+- ⌨️ [[Cours/environnement-dev/Index Environnement de dev|Environnement de dev & productivité]] — VS Code, débogueur, Dev Containers, terminal, venv/uv/conda, verrouillage, variables d'environnement, secrets, dotfiles.
+- 📐 [[Cours/uml/Index UML|Modélisation & conception (UML)]] — Cas d'utilisation, classes, séquence, activité, du MCD au schéma SQL, héritage en base, normalisation, PlantUML.
 
 ## Modèles
 
