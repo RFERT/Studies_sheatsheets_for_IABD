@@ -45,6 +45,9 @@
 - 📝 [[Cours/documentation/Index Documentation|Documentation technique]] — Diátaxis, README, docstrings et doctest, MkDocs/Sphinx, Mermaid, C4, ADR, OpenAPI, CHANGELOG.
 - ⌨️ [[Cours/environnement-dev/Index Environnement de dev|Environnement de dev & productivité]] — VS Code, débogueur, Dev Containers, terminal, venv/uv/conda, verrouillage, variables d'environnement, secrets, dotfiles.
 - 📐 [[Cours/uml/Index UML|Modélisation & conception (UML)]] — Cas d'utilisation, classes, séquence, activité, du MCD au schéma SQL, héritage en base, normalisation, PlantUML.
+- 🕵️ [[Cours/cybersecurite/Index Cybersécurité|Cybersécurité systèmes & réseaux]] — Menace et STRIDE, pare-feu, VPN, segmentation, zero trust, durcissement Linux, cadre légal du pentest, CVSS, CTF.
+- 🗂️ [[Cours/agile/Index Agile|Gestion de projet Agile]] — Manifeste, cycle en V, Scrum (Guide 2020), Kanban et WIP, user stories INVEST, estimation, prévision Monte-Carlo.
+- 📡 [[Cours/veille/Index Veille|Veille technologique]] — Axes et routine de veille, sources, fiabilité, lecture d'articles en trois passes, RSS et API arXiv, notes, partage.
 
 ## Modèles
 

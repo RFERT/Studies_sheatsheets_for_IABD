@@ -645,6 +645,42 @@ window.COURS = {
         { id: "sequence-donnees", title: "Séquence, activité et du modèle au schéma de données", badge: "Module 2", desc: "Messages synchrones et asynchrones, fragments, fork/join, Merise vs UML, règles de passage, trois stratégies d'héritage, contraintes SQLite, 3NF.", file: "Cours/uml/md/1-sequence-activite-donnees.md" },
       ],
     },
+    {
+      code: "CYBER",
+      name: "Cybersécurité systèmes & réseaux",
+      emoji: "🕵️",
+      color: "#dc2626",
+      desc: "Triade CIA, surface d'attaque, modèle de menace STRIDE, MITRE ATT&CK, pare-feu à états (ufw, nftables), VPN WireGuard et bastions, segmentation et zero trust ; durcissement Linux (SSH, fail2ban, Lynis), cadre légal (art. 323-1), phases d'un test d'intrusion, CVSS, CTF et plateformes d'entraînement.",
+      tags: ["cybersécurité", "pare-feu", "STRIDE", "durcissement", "pentest", "CTF"],
+      modules: [
+        { id: "menace-parefeu", title: "Surface d'attaque, modèle de menace, pare-feu, VPN et segmentation", badge: "Module 1", desc: "CIA, moindre privilège, défense en profondeur, STRIDE appliqué à une API, ordre des règles, ufw/nftables, Docker et le pare-feu, WireGuard, DMZ, zero trust.", file: "Cours/cybersecurite/md/0-menace-parefeu-segmentation.md" },
+        { id: "durcissement-pentest", title: "Durcissement Linux, test d'intrusion et CTF", badge: "Module 2", desc: "sshd_config, fail2ban et détection de force brute, Lynis, article 323-1, convention de test, phases et rapport, CVSS 4.0, Root-Me, PortSwigger, laboratoire isolé.", file: "Cours/cybersecurite/md/1-durcissement-pentest-ctf.md" },
+      ],
+    },
+    {
+      code: "AGILE",
+      name: "Gestion de projet Agile",
+      emoji: "🗂️",
+      color: "#22c55e",
+      desc: "Cycle en V et effet tunnel, Manifeste agile (valeurs et principes), Scrum selon le Guide 2020 (responsabilités, événements, artefacts, engagements, Definition of Done), agile en data science ; Kanban et limites de WIP, loi de Little, user stories INVEST et Gherkin, découpage vertical, planning poker, prévision Monte-Carlo, Jira et GitHub Projects.",
+      tags: ["agile", "Scrum", "Kanban", "user stories", "estimation", "gestion de projet"],
+      modules: [
+        { id: "manifeste-scrum", title: "Manifeste, cycle en V et Scrum", badge: "Module 1", desc: "Effet tunnel, 4 valeurs et principes clés, Product Owner/Scrum Master/Developers, 5 événements, 3 artefacts, Definition of Done, spikes en data.", file: "Cours/agile/md/0-manifeste-scrum.md" },
+        { id: "kanban-estimation", title: "Kanban, user stories, estimation et outils", badge: "Module 2", desc: "Limites de WIP, cycle time = WIP / débit, INVEST, Given/When/Then, découpage vertical, planning poker, vélocité, simulation de Monte-Carlo, GitHub Projects.", file: "Cours/agile/md/1-kanban-stories-estimation.md" },
+      ],
+    },
+    {
+      code: "VEILLE",
+      name: "Veille technologique",
+      emoji: "📡",
+      color: "#8b5cf6",
+      desc: "Objectifs et axes de veille, routine limitée, sources primaires et secondaires en data/IA, fiabilité (SIFT), benchmarks et courbe du hype ; circuit des publications, lecture d'un article en trois passes, grille critique (ablations, contamination), RSS/Atom et API arXiv, Zotero, notes reliées, revue de veille, assistants IA.",
+      tags: ["veille", "arXiv", "articles scientifiques", "RSS", "esprit critique", "apprentissage"],
+      modules: [
+        { id: "sources-fiabilite", title: "Pourquoi, comment et avec quelles sources", badge: "Module 1", desc: "Veille contre consommation, axes et niveaux, routine, sources primaires et secondaires, SIFT, benchmarks et comparaisons d'éditeurs, courbe du hype.", file: "Cours/veille/md/0-pourquoi-sources-fiabilite.md" },
+        { id: "articles-outils", title: "Lire un article scientifique, outils et partage", badge: "Module 2", desc: "Prépublication vs relecture, méthode des trois passes, grille critique, filtrage d'un flux Atom d'arXiv en Python, Zotero, Zettelkasten, revue de veille.", file: "Cours/veille/md/1-articles-outils-partage.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
