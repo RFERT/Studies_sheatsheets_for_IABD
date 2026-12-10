@@ -57,6 +57,8 @@
 - 🔋 [[Cours/energie/Index Énergie|Énergie : alimentation, batterie & refroidissement]] — Alimentation et 80 PLUS, batteries lithium-ion, BMS, USB PD, DVFS, veille, TDP et throttling, refroidissement.
 - 📺 [[Cours/ecrans/Index Écrans|Écrans & tactile]] — Pixels et densité, LCD/mini-LED/OLED, Hz et LTPO, couleur et contraste WCAG, HDR, PWM, tactile, chaîne d'affichage.
 - 🔗 [[Cours/connectique/Index Connectique|Ports, connectique & radios]] — USB et USB-C, Thunderbolt, HDMI/DisplayPort, audio, Wi-Fi 6/7 et Shannon, Bluetooth, NFC, UWB, Ethernet.
+- 🛡️ [[Cours/firmware/Index Firmware|Firmware, démarrage & sécurité matérielle]] — Démarrage, UEFI, GPT, Secure Boot, TPM et démarrage mesuré, chiffrement de disque, enclaves, démarrage vérifié, mises à jour.
+- 📱 [[Cours/smartphone/Index Smartphone|Le smartphone de l'intérieur]] — Anatomie, SoC, 4G/5G, SIM/eSIM, GNSS, capteurs MEMS, photographie computationnelle, biométrie, IP68, réparabilité.
 
 ## Modèles
 

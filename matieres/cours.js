@@ -789,6 +789,30 @@ window.COURS = {
         { id: "radios-ethernet", title: "Radios (Wi-Fi, Bluetooth, NFC, UWB) et Ethernet", badge: "Module 2", desc: "Débit PHY calculé et limite de Shannon, pourquoi AX5400 ment, Wi-Fi 7 et MLO, BLE, NFC, UWB, trame Ethernet, câbles 6A, réseau de laboratoire.", file: "Cours/connectique/md/1-radios-ethernet.md" },
       ],
     },
+    {
+      code: "HWFIRM",
+      name: "Firmware, démarrage & sécurité matérielle",
+      emoji: "🛡️",
+      color: "#9333ea",
+      desc: "Séquence de démarrage et codes POST, BIOS contre UEFI (phases SEC à BDS), MBR contre GPT, ESP et entrées de démarrage, Secure Boot (PK, KEK, db, dbx, shim, MOK, révocations) ; TPM 2.0 et PCR, démarrage mesuré simulé, BitLocker/FileVault/LUKS et clés de récupération, enclaves sécurisées, Android Verified Boot, mises à jour de firmware et de microcode.",
+      tags: ["matériel", "UEFI", "Secure Boot", "TPM", "chiffrement", "sécurité"],
+      modules: [
+        { id: "demarrage-secure-boot", title: "Démarrage, UEFI, GPT et Secure Boot", badge: "Module 1", desc: "Du bouton à l'écran de connexion, entraînement mémoire, UEFI contre BIOS, limite de 2 Tio du MBR, ESP, clés PK/KEK/db/dbx, shim, BlackLotus, double démarrage.", file: "Cours/firmware/md/0-demarrage-uefi-secure-boot.md" },
+        { id: "tpm-enclaves", title: "TPM, chiffrement, enclaves, téléphones et mises à jour", badge: "Module 2", desc: "Extension de PCR simulée, scellement, BitLocker TPM + PIN, clé de récupération, Secure Enclave, TrustZone, dm-verity, déverrouillage du bootloader, fwupd.", file: "Cours/firmware/md/1-tpm-enclaves-mises-a-jour.md" },
+      ],
+    },
+    {
+      code: "HWPHONE",
+      name: "Le smartphone de l'intérieur",
+      emoji: "📱",
+      color: "#f97316",
+      desc: "Anatomie et carte mère empilée, SoC (CPU hybride, GPU, NPU, ISP, DSP, modem), téléphonie (cellules, bandes, 4G/5G, VoLTE, SIM/eSIM), GNSS et trilatération, A-GPS ; capteurs MEMS et podomètre, caméras et photographie computationnelle (empilement, HDR, nuit), biométrie et taux d'erreur, haptique et micros, IP68, réparabilité.",
+      tags: ["matériel", "smartphone", "SoC", "5G", "GNSS", "capteurs"],
+      modules: [
+        { id: "anatomie-localisation", title: "Anatomie, SoC, téléphonie et localisation", badge: "Module 1", desc: "Vue éclatée, blocs d'un SoC et fabricants, bandes basses et hautes, 2G à 5G SA, eSIM et IMEI, trilatération par moindres carrés, A-GPS, double fréquence.", file: "Cours/smartphone/md/0-anatomie-soc-telephonie-localisation.md" },
+        { id: "capteurs-cameras", title: "Capteurs, caméras, biométrie, audio et robustesse", badge: "Module 2", desc: "Podomètre sur signal bruité, binning et périscope, empilement et RSB en √N, Face ID et compromis de seuil, LRA et beamforming, IP68, étiquette européenne 2025.", file: "Cours/smartphone/md/1-capteurs-cameras-biometrie.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
