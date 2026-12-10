@@ -52,6 +52,9 @@
 - 🧠 [[Cours/processeur/Index Processeur|Le processeur (CPU) de l'intérieur]] — Cycle d'instruction, IPC, pipeline, prédiction de branchement, caches, multicœur, SIMD, fabrication, Spectre/Meltdown.
 - 🧮 [[Cours/memoire-vive/Index Mémoire vive|La mémoire vive (RAM)]] — DRAM/SRAM, organisation, générations DDR/LPDDR/GDDR/HBM, timings, débit, canaux, mémoire unifiée, ECC, swap.
 - 🔌 [[Cours/carte-mere/Index Carte mère|Carte mère, chipset & bus]] — Anatomie, sockets, VRM, formats, chipset, PCI Express et débits, M.2, contrôleurs intégrés, firmware et pile CMOS.
+- 💾 [[Cours/stockage/Index Stockage|Stockage : HDD, SSD, UFS]] — Disque dur, flash NAND, contrôleur de SSD, interfaces, IOPS/débit/latence, SMART, TBW, RAID, systèmes de fichiers.
+- 🎮 [[Cours/gpu/Index GPU|GPU & accélérateurs pour l'IA]] — CPU vs GPU, pipeline graphique, SM et warps, mémoire partagée, VRAM et LLM, roofline, précisions, NPU/TPU, CUDA, nvidia-smi.
+- 🔋 [[Cours/energie/Index Énergie|Énergie : alimentation, batterie & refroidissement]] — Alimentation et 80 PLUS, batteries lithium-ion, BMS, USB PD, DVFS, veille, TDP et throttling, refroidissement.
 
 ## Modèles
 

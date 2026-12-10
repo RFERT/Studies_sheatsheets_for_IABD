@@ -729,6 +729,42 @@ window.COURS = {
         { id: "chipset-pcie", title: "Chipset, PCI Express et contrôleurs intégrés", badge: "Module 2", desc: "Topologie CPU/chipset, tableau des générations PCIe, x16 contre x8, partage et bifurcation, M.2 NVMe/SATA, USB, réseau, codec audio, pile CR2032 et certificats.", file: "Cours/carte-mere/md/1-chipset-pcie-controleurs.md" },
       ],
     },
+    {
+      code: "HWSTOCK",
+      name: "Stockage : HDD, SSD, UFS",
+      emoji: "💾",
+      color: "#475569",
+      desc: "Disque dur (temps d'accès calculé, CMR/SMR), flash NAND (SLC à QLC, 3D NAND, usure), contrôleur de SSD (FTL, wear leveling, ramasse-miettes, TRIM, cache SLC, amplification d'écriture) ; SATA, NVMe, eMMC, UFS ; IOPS, débit, latence et loi de Little, fio ; SMART et TBW ; RAID et parité XOR ; systèmes de fichiers ; 3-2-1.",
+      tags: ["matériel", "SSD", "disque dur", "NVMe", "RAID", "systèmes de fichiers"],
+      modules: [
+        { id: "hdd-flash", title: "Disque dur, mémoire flash et contrôleur de SSD", badge: "Module 1", desc: "Plateaux et demi-rotation, ~100 IOPS, cellules SLC à QLC, pages et blocs, FTL, TRIM, cache SLC, amplification d'écriture simulée, choix d'un support.", file: "Cours/stockage/md/0-hdd-flash-controleur.md" },
+        { id: "interfaces-raid", title: "Interfaces, performances, santé, RAID et systèmes de fichiers", badge: "Module 2", desc: "SATA vs NVMe vs UFS, IOPS = profondeur de file / latence, fio, smartctl, durée de vie TBW, RAID 0 à 10, reconstruction XOR, ZFS et copie à l'écriture.", file: "Cours/stockage/md/1-interfaces-performances-raid.md" },
+      ],
+    },
+    {
+      code: "HWGPU",
+      name: "GPU & accélérateurs pour l'IA",
+      emoji: "🎮",
+      color: "#16a34a",
+      desc: "Latence contre débit, pipeline graphique et shaders, SM, warps et SIMT, divergence, mémoire partagée et accès coalescés ; VRAM nécessaire pour l'inférence et l'entraînement, modèle roofline, Tensor Cores, FP16/BF16/FP8/INT8 et précision mixte, iGPU, NPU, TPU, CUDA et alternatives, PyTorch sur GPU, nvidia-smi.",
+      tags: ["matériel", "GPU", "CUDA", "IA", "VRAM", "Tensor Cores"],
+      modules: [
+        { id: "pipeline-architecture", title: "Du pipeline graphique à l'architecture parallèle", badge: "Module 1", desc: "Brigade de commis contre chefs, vertex et fragment shaders, GPGPU, SM et warps de 32, occupation, divergence, hiérarchie mémoire, FlashAttention.", file: "Cours/gpu/md/0-pipeline-architecture.md" },
+        { id: "vram-precision", title: "VRAM, Tensor Cores, précisions, NPU et CUDA", badge: "Module 2", desc: "Mémoire par modèle, roofline et génération limitée par la mémoire, FP16 qui déborde, BF16, NPU en TOPS, CUDA/ROCm/Metal, autocast, nvidia-smi.", file: "Cours/gpu/md/1-vram-precision-cuda.md" },
+      ],
+    },
+    {
+      code: "HWPOWER",
+      name: "Énergie : alimentation, batterie & refroidissement",
+      emoji: "🔋",
+      color: "#eab308",
+      desc: "Alimentation à découpage, rails, 80 PLUS et protections, dimensionnement, ATX 3.x ; batteries lithium-ion (chimies, Wh contre mAh, cycles, vieillissement), BMS, charge CC/CV, USB Power Delivery et PPS, Qi2 ; puissance en V²f, états P et C, DVFS, veille S0ix/S3/S4, TDP, PL1/PL2, résistance thermique, refroidissement, PUE.",
+      tags: ["matériel", "énergie", "batterie", "USB PD", "refroidissement", "throttling"],
+      modules: [
+        { id: "alimentation-batteries", title: "Alimentation de PC, batteries lithium-ion et charge", badge: "Module 1", desc: "AC vers DC, le rail 12 V, rendement et coût annuel, protections, Wh = mAh × V, limite de 100 Wh, vieillissement, BMS, USB PD 100/240 W, Qi2.", file: "Cours/energie/md/0-alimentation-batteries-charge.md" },
+        { id: "gestion-refroidissement", title: "Gestion d'énergie, chaleur et refroidissement", badge: "Module 2", desc: "Coût du turbo en V²f, états P et C, Modern Standby, PL1/PL2, T = T_air + P × ΣR, caloducs et chambres à vapeur, téléphones passifs, PUE.", file: "Cours/energie/md/1-gestion-energie-refroidissement.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
