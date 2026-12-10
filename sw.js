@@ -3,7 +3,7 @@
    Stratégie : cache-first avec mise en cache à la volée.
    Ne fonctionne qu'en https:// ou localhost (pas en file://).
    ========================================================= */
-const CACHE = "esgi-cours-v42";
+const CACHE = "esgi-cours-v43";
 const CORE = [
   "./",
   "./index.html",

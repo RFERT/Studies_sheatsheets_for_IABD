@@ -1,11 +1,11 @@
 ---
 title: Examen final — Programmation fonctionnelle en Rust
-subtitle: 22 questions et 3 exercices de synthèse sur l'ensemble du cours, avec un diagnostic pour savoir quoi réviser.
+subtitle: 26 questions et 3 exercices de synthèse sur l'ensemble du cours, avec un diagnostic pour savoir quoi réviser.
 domains: DATA, BIG DATA, IA
-tags: examen, révision, closures, itérateurs, Option, Result, types algébriques, récursion, monoïde, rayon, Polars, nom, proptest, async, Python
+tags: examen, révision, closures, itérateurs, Option, Result, types algébriques, récursion, monoïde, rayon, Polars, nom, proptest, async, Python, foncteur, monade, lambda-calcul, Curry-Howard
 niveau: Avancé
-duree: 75 min
-objectifs: Vérifier la maîtrise de l'ensemble du cours : pureté, closures et traits `Fn`, paresse des itérateurs, `fold` / `reduce` / `scan` / `collect`, `Option` / `Result` et `?`, types algébriques et pattern matching, récursion, monoïdes et parallélisme, parseurs, tests par propriétés, asynchrone et PF en Python. Objectif : **au moins 16/22** avant de passer à la suite.
+duree: 90 min
+objectifs: Vérifier la maîtrise de l'ensemble du cours : pureté, closures et traits `Fn`, paresse des itérateurs, `fold` / `reduce` / `scan` / `collect`, `Option` / `Result` et `?`, types algébriques et pattern matching, récursion, monoïdes et parallélisme, parseurs, tests par propriétés, asynchrone, PF en Python, foncteurs et monades, λ-calcul et Curry-Howard. Objectif : **au moins 19/26** avant de passer à la suite.
 ---
 
 ## Mode d'emploi
@@ -213,6 +213,42 @@ En Python, que renvoie `[k for k, _ in groupby([1, 1, 2, 1])]` ?
 > `itertools.groupby` regroupe seulement les éléments **consécutifs** : `1, 1`, puis `2`, puis `1`. Pour un vrai regroupement, trier d'abord ou utiliser `Counter` (module 10).
 :::
 
+::: quiz Question 23
+Laquelle de ces égalités est une **loi** que toute `map` de foncteur doit respecter ?
+- [ ] `x.map(f).map(g) == x.map(g).map(f)`
+- [x] `x.map(f).map(g) == x.map(|a| g(f(a)))`
+- [ ] `x.map(f) == f(x)`
+- [ ] `x.map(f).len() == 1`
+> C'est la loi de **composition** (avec l'**identité** `x.map(|a| a) == x`). L'ordre des fonctions compte : `map(f).map(g)` applique `f` d'abord. Ces lois autorisent la fusion de deux `map` en un seul (module 12).
+:::
+
+::: quiz Question 24
+Pourquoi peut-on cumuler toutes les erreurs d'un formulaire avec un style **applicatif**, mais pas avec une chaîne de `?` ?
+- [ ] Parce que `?` ne marche qu'avec `Option`
+- [x] Parce que `?` (comme `and_then`) enchaîne des étapes **dépendantes** et s'arrête à la première erreur, alors que des validations indépendantes peuvent toutes s'exécuter
+- [ ] Parce que l'applicatif utilise des threads
+- [ ] On peut, `?` cumule déjà les erreurs
+> Une monade permet à l'étape suivante de dépendre du résultat précédent ; si celui-ci manque, impossible de continuer. Quand les validations sont indépendantes, on les exécute toutes et on rassemble les erreurs (module 12).
+:::
+
+::: quiz Question 25
+En ordre **normal**, à quoi se réduit \((\lambda x.\, y)\ \Omega\), où \(\Omega = (\lambda x.\, x\, x)(\lambda x.\, x\, x)\) ?
+- [x] À \(y\), en un pas
+- [ ] Il diverge, comme \(\Omega\)
+- [ ] À \(\Omega\)
+- [ ] À \(\lambda x.\, y\)
+> L'ordre normal applique la fonction avant d'évaluer l'argument : comme \(x\) n'apparaît pas dans le corps, \(\Omega\) est jeté sans être évalué. L'ordre applicatif (celui de Rust) évaluerait \(\Omega\) d'abord et ne terminerait jamais. C'est pourquoi on écrit `unwrap_or_else(|| …)` (module 13).
+:::
+
+::: quiz Question 26
+Selon la correspondance de Curry-Howard, que représente le type `(A, B)` en logique ?
+- [ ] \(A \lor B\)
+- [x] \(A \land B\) : pour construire une paire, il faut une preuve de \(A\) **et** une preuve de \(B\)
+- [ ] \(A \Rightarrow B\)
+- [ ] La proposition fausse
+> Les paires sont des conjonctions, les fonctions des implications, les `enum` à deux variantes des disjonctions et un `enum` vide la proposition fausse (module 13).
+:::
+
 ## Partie 2 — Exercices de synthèse
 
 ::: exo Exercice A — Du style impératif au style fonctionnel
@@ -351,6 +387,8 @@ indispensable : la closure renvoyée doit posséder le `Vec` de fonctions.
 | 19 | tests par propriétés, générateurs | [Module 8 — proptest](cours.html?c=RUSTFP&m=tests-proprietes) |
 | 20, 21 | futures paresseuses, concurrence | [Module 9 — Asynchrone](cours.html?c=RUSTFP&m=async-fonctionnel) |
 | 22 | itertools, générateurs Python | [Module 10 — PF en Python](cours.html?c=RUSTFP&m=pf-python) |
+| 23, 24 | foncteurs, applicatifs, monades | [Module 12 — Foncteurs et monades](cours.html?c=RUSTFP&m=foncteurs-monades) |
+| 25, 26 | λ-calcul, évaluation, Curry-Howard | [Module 13 — Fondements](cours.html?c=RUSTFP&m=lambda-calcul) |
 
 ::: tip Et ensuite ?
 - Pratiquer : les puzzles d'[Advent of Code](https://adventofcode.com/) se résolvent très bien avec des chaînes
@@ -364,5 +402,5 @@ indispensable : la closure renvoyée doit posséder le `Vec` de fonctions.
 ## 🔗 Voir aussi
 
 - **Matière** : [[Cours/prog-fonctionnelle/Index Programmation fonctionnelle|Index Programmation fonctionnelle]] · [[Cours/Index général|Index général]]
-- **Précédent** : [[Cours/prog-fonctionnelle/md/11-defis|Module 11 — Défis : katas et problèmes façon Advent of Code]]
+- **Précédent** : [[Cours/prog-fonctionnelle/md/13-lambda-calcul|Module 13 — Aux fondements : λ-calcul, stratégies d'évaluation, typage et Curry-Howard]]
 - **Antisèche** : [[Cours/prog-fonctionnelle/md/aide|Antisèche Programmation fonctionnelle]]

@@ -59,7 +59,8 @@ Ouvre [`matieres/cours.js`](../matieres/cours.js) et ajoute une entrée dans `su
 La page du cours est servie par `cours.html?c=GIT` (index) et `cours.html?c=GIT&m=bases` (module).
 
 > 💼 Si le sujet figure dans le catalogue **« Compétences pro »** (`competences.html`), reprends
-> exactement son `code` depuis [`matieres/competences.js`](../matieres/competences.js) : la carte du
+> exactement son `code` depuis [`matieres/competences.js`](../matieres/competences.js) (le cours sera alors rangé dans
+> la section « 💼 Compétences pro » de l'accueil et du menu ; sans ligne dans ce fichier, c'est une grande matière) : la carte du
 > catalogue devient « Disponible » et pointe vers ton cours, sans autre modification.
 
 ## Syntaxe disponible

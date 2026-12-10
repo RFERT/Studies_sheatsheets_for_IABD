@@ -2,10 +2,10 @@
 title: Complexité, structures de données, tris et recherche
 subtitle: Choisir la bonne structure et le bon algorithme en raisonnant en notation O — la base de tout entretien technique.
 domains: DATA, BIG DATA
-tags: complexité, notation O, tableau dynamique, liste chaînée, pile, file, deque, table de hachage, tri fusion, tri rapide, recherche dichotomique, deux pointeurs
-niveau: Intermédiaire
-duree: 75 min
-objectifs: Estimer la complexité en temps et en mémoire d'un code ; connaître le coût des opérations des structures Python ; choisir entre liste, deque, set, dict et heap ; implémenter et analyser tri fusion, tri rapide et recherche dichotomique ; reconnaître les techniques classiques (hachage, deux pointeurs, fenêtre glissante).
+tags: complexité, notation O, tableau dynamique, liste chaînée, pile, file, deque, table de hachage, tri fusion, tri rapide, recherche dichotomique, deux pointeurs, invariant de boucle, variant, preuve de correction, test différentiel, tri par comptage, tri par base, radix, coût amorti, préfixes cumulés
+niveau: Fondamentaux (3e année)
+duree: 110 min
+objectifs: Estimer la complexité en temps et en mémoire d'un code ; connaître le coût des opérations des structures Python ; choisir entre liste, deque, set, dict et heap ; implémenter et analyser tri fusion, tri rapide et recherche dichotomique ; **prouver** une boucle avec un invariant et un variant ; trier en temps linéaire (comptage, base) ; expliquer le coût **amorti** ; reconnaître les techniques classiques (hachage, deux pointeurs, fenêtre glissante, préfixes cumulés, dichotomie sur la réponse).
 ---
 
 ::: goal Ce que tu sauras faire à la fin
@@ -174,6 +174,142 @@ def deux_sommes(v, k):
     return None
 ```
 
+## 6. Prouver qu'un algorithme est correct
+
+Tester montre la présence de bugs, pas leur absence. Pour une boucle, on raisonne avec un **invariant** : une propriété vraie avant chaque tour. La preuve a trois temps, comme une récurrence :
+
+1. **Initialisation** : l'invariant est vrai avant le premier tour.
+2. **Conservation** : s'il est vrai avant un tour, il l'est encore après.
+3. **Terminaison** : quand la boucle s'arrête, l'invariant (avec la condition d'arrêt) donne le résultat voulu.
+
+Il faut aussi prouver que la boucle **s'arrête**, grâce à un **variant** : une quantité entière positive qui diminue strictement à chaque tour.
+
+| Algorithme | Invariant | Variant |
+| --- | --- | --- |
+| tri par insertion | `v[:i]` est trié et contient les \(i\) premiers éléments d'origine | \(n - i\) |
+| dichotomie (intervalle fermé) | si `cible` est dans `v`, elle est dans `v[g..d]` | \(d - g + 1\) (taille de l'intervalle) |
+| `somme_max_fenetre` | `s` vaut la somme de la fenêtre courante, `best` le maximum des fenêtres déjà vues | \(n - i\) |
+
+Dans la dichotomie, `g = m + 1` conserve l'invariant parce que `v[m] < cible` et que `v` est trié : la cible ne peut pas être dans `v[g..m]`. Avec `g = m`, le variant ne diminue plus quand \(d = g + 1\) : c'est exactement la boucle infinie signalée plus haut.
+
+En pratique, on complète la preuve par un **test différentiel** : comparer l'algorithme à une version naïve, évidente, sur des milliers d'entrées aléatoires (y compris vides et avec doublons).
+
+```python
+import random
+
+def tri_insertion(v):
+    v = list(v)
+    for i in range(1, len(v)):
+        x, j = v[i], i - 1              # invariant : v[:i] est trié
+        while j >= 0 and v[j] > x:      # on décale les plus grands vers la droite
+            v[j + 1] = v[j]
+            j -= 1
+        v[j + 1] = x                    # v[:i+1] est trié : invariant conservé
+    return v
+
+rnd = random.Random(0)
+for _ in range(1000):
+    v = [rnd.randint(-5, 5) for _ in range(rnd.randint(0, 12))]
+    assert tri_insertion(v) == sorted(v)
+    s, c = sorted(v), rnd.randint(-6, 6)
+    i = recherche(s, c)
+    assert (i == -1 and c not in s) or s[i] == c
+print("1000 tests aléatoires OK")   # 1000 tests aléatoires OK
+```
+
+::: quiz Quiz 1.2 — L'invariant de la dichotomie
+Avec l'intervalle fermé `[g, d]` et l'invariant « si la cible est dans `v`, elle est dans `v[g..d]` », pourquoi la boucle s'écrit-elle `while g <= d` ?
+- [ ] Par convention, cela ne change rien
+- [x] Parce que l'intervalle `[g, d]` n'est vide que lorsque `g > d` : tant que `g <= d`, il reste au moins un candidat à examiner
+- [ ] Pour éviter un dépassement d'entier
+- [ ] Parce que `m` peut valoir `d + 1`
+> L'invariant dit où chercher ; la condition de boucle doit donc tester que cet intervalle n'est pas vide. Avec `g < d`, on s'arrêterait quand il reste un seul élément (`g == d`) sans l'avoir comparé. À la sortie, l'intervalle est vide et l'invariant garantit que la cible n'est pas dans `v` : renvoyer -1 est correct.
+:::
+
+## 7. Trier sans comparer : comptage et base
+
+La borne \(n \log n\) ne vaut que pour les tris **par comparaisons**. Si les clés sont des entiers dans un petit intervalle \([0, k)\), on peut **compter** :
+
+```python
+def tri_comptage(v, k):
+    """Entiers de [0, k) : O(n + k), stable."""
+    compte = [0] * (k + 1)
+    for x in v:
+        compte[x + 1] += 1
+    for i in range(k):                  # préfixes cumulés : position de départ de chaque valeur
+        compte[i + 1] += compte[i]
+    sortie = [None] * len(v)
+    for x in v:                         # parcours dans l'ordre d'origine : tri STABLE
+        sortie[compte[x]] = x
+        compte[x] += 1
+    return sortie
+
+def tri_base(v, base=10):
+    """Tri par base (radix LSD) d'entiers positifs : O(d · (n + base)), d = nombre de chiffres."""
+    exp = 1
+    while v and max(v) // exp > 0:
+        seaux = [[] for _ in range(base)]
+        for x in v:
+            seaux[(x // exp) % base].append(x)   # tri stable sur le chiffre courant
+        v = [x for s in seaux for x in s]
+        exp *= base
+    return v
+
+print(tri_comptage([3, 1, 4, 1, 5, 9, 2, 6], 10))   # [1, 1, 2, 3, 4, 5, 6, 9]
+print(tri_base([170, 45, 75, 90, 802, 24, 2, 66]))  # [2, 24, 45, 66, 75, 90, 170, 802]
+```
+
+Le tri par base traite les chiffres du **moins** significatif au plus significatif. Il ne fonctionne que si chaque passe est **stable** : l'ordre obtenu sur les chiffres précédents doit survivre aux égalités du chiffre courant. Usages : trier des millions d'identifiants, d'adresses IP, de dates ; c'est aussi le principe des tris sur GPU.
+
+::: quiz Quiz 1.3 — Choisir un tri
+Tu dois trier 50 millions d'âges (entiers de 0 à 120). Quel tri a la meilleure complexité ?
+- [ ] Tri fusion, en \(O(n \log n)\)
+- [x] Tri par comptage, en \(O(n + k)\) avec \(k = 121\)
+- [ ] Tri rapide, en \(O(n \log n)\) en moyenne
+- [ ] Tri par insertion, car les âges sont souvent proches
+> Avec seulement 121 valeurs possibles, compter les occurrences suffit : une passe pour compter, une pour reconstruire. Le tri par comptage contourne la borne \(n \log n\) parce qu'il ne compare jamais deux éléments. Il devient inutilisable si \(k\) est énorme (des entiers sur 64 bits) : on passe alors au tri par base.
+:::
+
+## 8. Le coût amorti, en bref
+
+`list.append` est parfois en \(O(n)\) (quand il faut agrandir le tableau et tout recopier), mais en \(O(1)\) **amorti** : sur \(n\) ajouts, le coût **total** est \(O(n)\). Observons les agrandissements de CPython :
+
+```python
+import sys
+
+v, agrandissements = [], []
+for i in range(100):
+    avant = sys.getsizeof(v)
+    v.append(i)
+    if sys.getsizeof(v) != avant:
+        agrandissements.append(len(v))
+print(agrandissements)   # sous CPython 3.13 : [1, 5, 9, 17, 25, 33, 41, 53, 65, 77, 93]
+```
+
+La capacité croît **géométriquement** (d'environ 12,5 % ici, d'un facteur 2 dans d'autres langages). Les recopies successives coûtent \(c + c\,q^{-1} + c\,q^{-2} + \dots \le c \cdot \frac{q}{q-1}\) : une série géométrique, donc \(O(n)\) au total pour \(n\) ajouts. Une croissance **additive** (+10 cases à chaque fois) donnerait au contraire \(O(n^2)\). L'analyse amortie (méthodes de l'agrégat et du potentiel) est détaillée dans le cours **Combinatoire & complexité, module 2**.
+
+Pour t'entraîner, lis ce code avant de répondre au quiz :
+
+```python
+def f(n):
+    total = 0
+    for i in range(n):
+        j = 1
+        while j < n:
+            total += 1
+            j *= 2
+    return total
+```
+
+::: quiz Quiz 1.4 — Lire une complexité
+Quelle est la complexité de la fonction `f` ci-dessus ?
+- [ ] \(O(n)\)
+- [x] \(O(n \log n)\)
+- [ ] \(O(n^2)\)
+- [ ] \(O(\log n)\)
+> La boucle interne double `j` à chaque tour : elle fait \(\lceil \log_2 n \rceil\) tours. Elle est exécutée \(n\) fois : \(O(n \log n)\). Par exemple `f(1024)` vaut \(1\,024 \times 10 = 10\,240\).
+:::
+
 ::: exo Exercice 1 — Complexités
 Donne la complexité en temps de chaque fonction et propose une version plus rapide pour la dernière.
 ```python
@@ -199,6 +335,56 @@ def somme_max_fenetre(v, k):
 La version naïve recalcule chaque somme en \(O(k)\), soit \(O(nk)\). Fenêtres : 8, 7, **9**, 6 → 9.
 :::
 
+::: exo Exercice 3 — Dichotomie sur la réponse
+Des colis de poids `[3, 2, 2, 4, 1, 4]` doivent être livrés **dans cet ordre** en `D = 3` jours, avec un camion qui part chaque jour et ne doit pas dépasser sa capacité. Quelle est la **capacité minimale** du camion ? Écris un algorithme en \(O(n \log S)\), où \(S\) est la somme des poids.
+?? Voir la solution
+La fonction « on peut livrer en \(D\) jours avec la capacité \(c\) » est **monotone** : si elle est vraie pour \(c\), elle l'est pour toute capacité plus grande. On cherche donc par dichotomie la plus petite capacité qui convient, entre `max(poids)` (sinon le plus lourd ne part jamais) et `sum(poids)` (tout en un jour). Chaque test est un remplissage glouton en \(O(n)\).
+```python
+def jours_necessaires(poids, c):
+    jours, charge = 1, 0
+    for p in poids:
+        if charge + p > c:              # le camion est plein : on part le lendemain
+            jours, charge = jours + 1, 0
+        charge += p
+    return jours
+
+def capacite_min(poids, D):
+    g, d = max(poids), sum(poids)
+    while g < d:                        # invariant : la réponse est dans [g, d]
+        m = (g + d) // 2
+        if jours_necessaires(poids, m) <= D:
+            d = m                       # m convient : la réponse est ≤ m
+        else:
+            g = m + 1                   # m ne convient pas : la réponse est > m
+    return g
+
+print(capacite_min([3, 2, 2, 4, 1, 4], 3))   # 6
+```
+Avec 6 : [3, 2] [2, 4] [1, 4]. Avec 5, il faudrait 4 jours. Ce schéma, « chercher la plus petite valeur qui satisfait un test monotone », se retrouve partout : dimensionner un serveur, choisir un seuil de décision, trouver le premier commit fautif avec `git bisect`.
+:::
+
+::: exo Exercice 4 — Compter les sous-tableaux de somme k
+Combien de sous-tableaux **contigus** de `[1, 2, 3, -2, 2, 1]` ont pour somme 3 ? Donne un algorithme en \(O(n)\).
+?? Voir la solution
+La somme de `v[i:j]` vaut `P[j] - P[i]`, où `P` est le tableau des **préfixes cumulés**. On cherche donc, pour chaque `j`, combien de préfixes antérieurs valent `P[j] - k` : un dictionnaire de compteurs le donne en \(O(1)\).
+```python
+from collections import Counter
+
+def nb_sous_tableaux(v, k):
+    vus, prefixe, total = Counter({0: 1}), 0, 0   # le préfixe vide vaut 0
+    for x in v:
+        prefixe += x
+        total += vus[prefixe - k]                 # sous-tableaux qui se terminent ici
+        vus[prefixe] += 1
+    return total
+
+v = [1, 2, 3, -2, 2, 1]
+brute = sum(sum(v[i:j]) == 3 for i in range(len(v)) for j in range(i + 1, len(v) + 1))
+print(nb_sous_tableaux(v, 3), brute)   # 5 5
+```
+La fenêtre glissante ne marche pas ici, à cause des nombres **négatifs** : agrandir la fenêtre ne fait plus forcément croître la somme. Les préfixes + hachage fonctionnent dans tous les cas.
+:::
+
 ::: culture Culture & histoire
 - **1945** — John von Neumann décrit le **tri fusion** ; **1959–1961** — Tony Hoare invente le **tri rapide** (quicksort) à Moscou, pour trier des mots à traduire.
 - **1946** — John Mauchly évoque la recherche dichotomique ; une étude de Jon Bentley montre que la plupart des programmeurs professionnels n'en écrivent pas une version correcte du premier coup — et un bug de **dépassement d'entier** dans `(g + d) / 2` est resté des années dans la bibliothèque standard de Java (2006). En Python, les entiers n'ont pas ce problème.
@@ -214,7 +400,10 @@ La version naïve recalcule chaque somme en \(O(k)\), soit \(O(nk)\). Fenêtres 
 - Notation O : terme dominant, pire cas ; \(O(\log n)\) ≪ \(O(n)\) ≪ \(O(n \log n)\) ≪ \(O(n^2)\).
 - `x in set` en \(O(1)\) moyen, `x in list` en \(O(n)\) ; `deque` pour une file ; `list.pop(0)` est lent.
 - Tri optimal par comparaisons : \(O(n \log n)\) ; fusion stable \(O(n)\) mémoire ; quicksort \(O(n^2)\) au pire ; `sorted` = Timsort stable.
-- Dichotomie \(O(\log n)\) sur des données triées ou une fonction monotone ; `bisect`.
+- Dichotomie \(O(\log n)\) sur des données triées ou une fonction monotone ; `bisect` ; « dichotomie sur la réponse » pour trouver le plus petit paramètre qui convient.
+- Correction : **invariant** (initialisation, conservation, terminaison) + **variant** pour l'arrêt, complétés par un test différentiel contre la force brute.
+- Tris sans comparaison : comptage \(O(n + k)\), base \(O(d(n + b))\), qui exigent des passes **stables**.
+- `append` en \(O(1)\) **amorti** grâce à une croissance géométrique de la capacité.
 - Techniques : hachage, deux pointeurs, fenêtre glissante, préfixes cumulés ; échanger mémoire contre temps.
 :::
 
@@ -224,3 +413,4 @@ La version naïve recalcule chaque somme en \(O(k)\), soit \(O(nk)\). Fenêtres 
 
 - **Matière** : [[Cours/algo/Index Algorithmique|Index Algorithmique]] · [[Cours/Index général|Index général]]
 - **Suivant** : [[Cours/algo/md/1-arbres-graphes-dp|Arbres, tas, graphes, récursivité et programmation dynamique]]
+- **Antisèche** : [[Cours/algo/md/aide|Antisèche Algorithmique]]

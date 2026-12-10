@@ -22,4 +22,4 @@ Retour : [[Cours/Index général|Index général des cours]]
 
 ## Suite
 
-- [[Cours/algo-avancee/Index Algorithmique avancée|Algorithmique avancée]]
+- [[Cours/algo/Index Algorithmique|Algorithmique (graphes avancés, paradigmes, structures avancées)]]

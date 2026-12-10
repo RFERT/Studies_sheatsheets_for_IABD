@@ -152,7 +152,7 @@ print(neg)
 
 \(O(n^3)\) en temps, \(O(n^2)\) en mémoire : idéal pour des graphes **denses** de quelques centaines à quelques milliers de sommets (matrice de distances pour un clustering, centralité de proximité). Pour un graphe creux de millions de sommets, on lance plutôt Dijkstra depuis chaque source utile.
 
-::: quiz Quiz 1.1 — L'ordre des boucles
+::: quiz Quiz 3.1 — L'ordre des boucles
 Que se passe-t-il si l'on place la boucle sur \(k\) à l'**intérieur** (`for i: for j: for k:`) ?
 
 - [ ] Rien, l'addition est commutative
@@ -202,7 +202,7 @@ Le mur impose un détour : 49 pas au lieu de 29. A\* explore 460 cases ; avec \(
 
 En pratique (GPS, jeux vidéo, planification de robots), A\* explore une fraction des sommets que visiterait Dijkstra. La qualité de \(h\) fait tout : plus elle est proche de la vraie distance (sans la dépasser), moins on explore.
 
-::: quiz Quiz 1.2 — Heuristique trop optimiste… ou pas assez
+::: quiz Quiz 3.2 — Heuristique trop optimiste… ou pas assez
 Sur une grille où l'on se déplace en 4 directions (coût 1), on utilise pour A\* l'heuristique \(h = 2 \times\) distance de Manhattan. Que se passe-t-il ?
 
 - [ ] A\* reste optimal et explore moins
@@ -220,7 +220,7 @@ Relier tous les sommets d'un graphe **non orienté** connexe avec un coût total
 Pour toute partition des sommets en deux ensembles \((S, V \setminus S)\), l'arête la plus légère qui traverse la coupe appartient à un ACM. (Preuve par échange : si un ACM \(T\) ne la contient pas, l'ajouter crée un cycle qui traverse la coupe par une autre arête, plus lourde ; l'échanger donne un arbre au moins aussi léger.)
 :::
 
-**Kruskal** : trier les arêtes par poids croissant, ajouter chaque arête qui ne crée pas de cycle. Le test de cycle utilise une structure **union-find** (détaillée au module 3) : « \(u\) et \(v\) sont-ils déjà dans la même composante ? ». **Prim** : faire grandir un seul arbre depuis un sommet, en ajoutant toujours l'arête la plus légère qui en sort (tas). Les deux sont des applications directes de la propriété de coupe.
+**Kruskal** : trier les arêtes par poids croissant, ajouter chaque arête qui ne crée pas de cycle. Le test de cycle utilise une structure **union-find** (détaillée au module 5) : « \(u\) et \(v\) sont-ils déjà dans la même composante ? ». **Prim** : faire grandir un seul arbre depuis un sommet, en ajoutant toujours l'arête la plus légère qui en sort (tas). Les deux sont des applications directes de la propriété de coupe.
 
 ```python
 import heapq
@@ -437,8 +437,12 @@ Ressources : [NetworkX — documentation des algorithmes](https://networkx.org/d
 | Dépendances circulaires | Kosaraju / Tarjan | deux DFS (graphe transposé) |
 | Débit, affectation | Edmonds-Karp, couplage | chemins augmentants, flot = coupe |
 
+---
+
 ## 🔗 Voir aussi
 
-- **Matière** : [[Cours/algo-avancee/Index Algorithmique avancée|Index Algorithmique avancée]] · [[Cours/Index général|Index général]]
-- **Suivant** : [[Cours/algo-avancee/md/1-paradigmes|Glouton, programmation dynamique avancée et backtracking]]
+- **Matière** : [[Cours/algo/Index Algorithmique|Index Algorithmique]] · [[Cours/Index général|Index général]]
+- **Précédent** : [[Cours/algo/md/1-arbres-graphes-dp|Arbres, tas, graphes, récursivité et programmation dynamique]]
+- **Suivant** : [[Cours/algo/md/3-paradigmes|Paradigmes — glouton, programmation dynamique avancée, backtracking et séparation-évaluation]]
+- **Antisèche** : [[Cours/algo/md/aide|Antisèche Algorithmique]]
 - **Prérequis** : [[Cours/algo/md/1-arbres-graphes-dp|Algorithmique — graphes]] · [[Cours/mathematiques/md/module-6-graphes|Mathématiques — Module 6 Graphes]]

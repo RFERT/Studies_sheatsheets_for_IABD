@@ -239,7 +239,7 @@ Ajoute ou retire un serveur et compare le nombre de clés déplacées avec la m�
 
 Usages : Amazon Dynamo et Cassandra (partitionnement), Memcached côté client, équilibreurs de charge, CDN.
 
-::: quiz Quiz 4.1 — Las Vegas ou Monte Carlo ?
+::: quiz Quiz 6.1 — Las Vegas ou Monte Carlo ?
 HyperLogLog renvoie en temps fixe une estimation du nombre de distincts, avec une erreur relative typique de 1,6 %. Quel type d'algorithme est-ce ?
 
 - [ ] Las Vegas : le résultat est toujours exact
@@ -249,7 +249,7 @@ HyperLogLog renvoie en temps fixe une estimation du nombre de distincts, avec un
   > Le résultat est une **estimation** avec une erreur contrôlée en probabilité (sur le choix de la fonction de hachage), en temps et mémoire fixés : c'est du Monte Carlo. Quickselect est l'exemple Las Vegas : toujours exact, temps aléatoire.
 :::
 
-::: quiz Quiz 4.2 — Sens de l'erreur
+::: quiz Quiz 6.2 — Sens de l'erreur
 Un Count-Min estime à 1 250 le nombre de visites d'une page. Que peut-on affirmer avec certitude ?
 
 - [ ] Il y a eu exactement 1 250 visites
@@ -378,8 +378,12 @@ Ressources : [Redis — structures probabilistes (HyperLogLog, Count-Min, Bloom)
 | répartition stable | hachage cohérent | anneau | ≈ \(1/(N+1)\) clés déplacées |
 | recherche de motif | KMP, Rabin-Karp | \(O(m)\) | \(O(n + m)\) |
 
+---
+
 ## 🔗 Voir aussi
 
-- **Matière** : [[Cours/algo-avancee/Index Algorithmique avancée|Index Algorithmique avancée]] · [[Cours/Index général|Index général]]
-- **Précédent** : [[Cours/algo-avancee/md/2-structures-avancees|Structures de données avancées]]
+- **Matière** : [[Cours/algo/Index Algorithmique|Index Algorithmique]] · [[Cours/Index général|Index général]]
+- **Précédent** : [[Cours/algo/md/4-structures-avancees|Structures de données avancées — union-find, arbres de Fenwick et de segments, tries, caches, filtres de Bloom]]
+- **Suivant** : [[Cours/algo/md/6-graphes-data|Graphes pour la data — PageRank, centralités, communautés et triangles]]
+- **Antisèche** : [[Cours/algo/md/aide|Antisèche Algorithmique]]
 - **Liens** : [[Cours/big-data/md/4-streaming|Big Data — streaming]] · [[Cours/mathematiques/md/module-3-probabilites|Mathématiques — Probabilités]]

@@ -347,5 +347,5 @@ Ressources : [The P versus NP problem — Clay Mathematics Institute](https://ww
 
 - **Matière** : [[Cours/combinatoire-complexite/Index Combinatoire & complexité|Index Combinatoire & complexité]] · [[Cours/Index général|Index général]]
 - **Précédent** : [[Cours/combinatoire-complexite/md/1-analyse-algorithmes|Analyse d'algorithmes]]
-- **Suite logique** : [[Cours/algo-avancee/Index Algorithmique avancée|Algorithmique avancée]]
+- **Suite logique** : [[Cours/algo/Index Algorithmique|Algorithmique]]
 - **Liens** : [[Cours/mathematiques/md/module-7-discret-complexite|Mathématiques — Module 7]] · [[Cours/machine-learning/md/2-arbres-ensembles|ML — Arbres (CART glouton)]]

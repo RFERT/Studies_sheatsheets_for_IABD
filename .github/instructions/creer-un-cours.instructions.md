@@ -39,6 +39,9 @@ portail / la navbar / la recherche se remplissent automatiquement depuis le mani
 > (Docker, Linux, réseaux, hardware, tests…), **réutilise exactement son `code`** listé dans
 > [`matieres/competences.js`](../../matieres/competences.js) (ex. `DOCKER`, `HWGPU`). La carte du
 > catalogue passe alors toute seule de « À venir » à « Disponible ». Son `programme` donne le plan prévu.
+> Sur l'accueil et dans le menu, tout code présent dans `competences.js` est rangé dans la section
+> **« 💼 Compétences pro »** (cours courts) ; les autres matières de `cours.js` sont les **grandes matières**
+> (« 📚 Matières »). Pour promouvoir un cours en grande matière, il suffit de retirer sa ligne de `competences.js`.
 
 > ⚙️ **Priorité au cours codé (automatique).** Si une matière existe déjà en
 > **version codée sur-mesure** (page HTML déclarée dans `assets/portal.js`, même

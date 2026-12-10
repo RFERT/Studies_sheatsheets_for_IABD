@@ -541,43 +541,63 @@ function initTheme() {
 }
 
 /* ---------- Rendu des matières ---------- */
+/* Codes des cours courts du catalogue « Compétences pro » (matieres/competences.js) :
+   ils sont rangés dans leur propre section, à part des grandes matières. */
+function skillCodes() {
+  const set = new Set();
+  ((window.COMPETENCES && window.COMPETENCES.categories) || []).forEach((c) =>
+    (c.courses || []).forEach((k) => k.code && set.add(String(k.code).toUpperCase())));
+  return set;
+}
+function subjectCard(s) {
+  const clickable = s.status !== "soon" || s.href;
+  const mainTag = clickable && s.href ? "a" : "div";
+  const hrefAttr = clickable && s.href ? ` href="${s.href}"` : "";
+  const statusTxt = { ready: "● Disponible", soon: "○ Bientôt", wip: "◐ En cours" }[s.status] || "";
+  const extras = (s.extra || []).map((e) =>
+    `<a class="tag extra" href="${e.href}" style="border-color:${s.color}">${e.label}</a>`
+  ).join("");
+  const extrasRow = extras ? `<div class="subject-extras">${extras}</div>` : "";
+  const pr = readProgress(s);
+  const prBlock = pr && pr.done > 0
+    ? `<div class="card-progress">${progressBar(pr.pct, s.color)}<span class="cp-lbl">${pr.pct}% · ${pr.done}/${pr.total} ${pr.unit}</span></div>`
+    : "";
+  return `
+    <div class="subject${s.status === "soon" && !s.href ? " locked" : ""}" style="--sc:${s.color}">
+      ${s.featured ? '<div class="ribbon">PRÊT</div>' : ""}
+      <${mainTag} class="subject-main"${hrefAttr}>
+        <div class="banner">
+          <div class="emoji">${s.emoji}</div>
+          <div class="bt"><div class="code">${s.code}</div><div class="name">${s.name}</div></div>
+        </div>
+        <div class="body">
+          <p>${s.desc}</p>
+          <div class="tags">${s.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+          ${prBlock}
+          <div class="foot">
+            <span class="status ${s.status}">${statusTxt} · ${s.meta}</span>
+            ${clickable && s.href ? `<span class="go">Ouvrir →</span>` : ""}
+          </div>
+        </div>
+      </${mainTag}>
+      ${extrasRow}
+    </div>`;
+}
 function renderSubjects() {
   const grid = document.getElementById("subjects");
   if (!grid) return;
-  grid.innerHTML = SUBJECTS.map((s) => {
-    const clickable = s.status !== "soon" || s.href;
-    const mainTag = clickable && s.href ? "a" : "div";
-    const hrefAttr = clickable && s.href ? ` href="${s.href}"` : "";
-    const statusTxt = { ready: "● Disponible", soon: "○ Bientôt", wip: "◐ En cours" }[s.status] || "";
-    const extras = (s.extra || []).map((e) =>
-      `<a class="tag extra" href="${e.href}" style="border-color:${s.color}">${e.label}</a>`
-    ).join("");
-    const extrasRow = extras ? `<div class="subject-extras">${extras}</div>` : "";
-    const pr = readProgress(s);
-    const prBlock = pr && pr.done > 0
-      ? `<div class="card-progress">${progressBar(pr.pct, s.color)}<span class="cp-lbl">${pr.pct}% · ${pr.done}/${pr.total} ${pr.unit}</span></div>`
-      : "";
-    return `
-      <div class="subject${s.status === "soon" && !s.href ? " locked" : ""}" style="--sc:${s.color}">
-        ${s.featured ? '<div class="ribbon">PRÊT</div>' : ""}
-        <${mainTag} class="subject-main"${hrefAttr}>
-          <div class="banner">
-            <div class="emoji">${s.emoji}</div>
-            <div class="bt"><div class="code">${s.code}</div><div class="name">${s.name}</div></div>
-          </div>
-          <div class="body">
-            <p>${s.desc}</p>
-            <div class="tags">${s.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
-            ${prBlock}
-            <div class="foot">
-              <span class="status ${s.status}">${statusTxt} · ${s.meta}</span>
-              ${clickable && s.href ? `<span class="go">Ouvrir →</span>` : ""}
-            </div>
-          </div>
-        </${mainTag}>
-        ${extrasRow}
-      </div>`;
-  }).join("");
+  const proGrid = document.getElementById("subjects-pro");
+  const skills = proGrid ? skillCodes() : new Set();
+  const isPro = (s) => s.code === "PRO" || skills.has(String(s.code || "").toUpperCase());
+  const main = proGrid ? SUBJECTS.filter((s) => !isPro(s)) : SUBJECTS;
+  // La carte « Compétences pro » (le catalogue) ouvre sa propre section.
+  const pro = proGrid ? SUBJECTS.filter(isPro).sort((a, b) => (a.code === "PRO" ? -1 : b.code === "PRO" ? 1 : 0)) : [];
+  grid.innerHTML = main.map(subjectCard).join("");
+  if (proGrid) {
+    proGrid.innerHTML = pro.map(subjectCard).join("");
+    const sec = document.getElementById("pro-section");
+    if (sec) sec.hidden = !pro.length;
+  }
 
   // Stats dynamiques
   const ready = SUBJECTS.filter((s) => s.status === "ready").length;

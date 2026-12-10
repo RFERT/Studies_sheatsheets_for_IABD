@@ -462,6 +462,6 @@ fois « comme ça vient », une fois en style fonctionnel, et compare.
 
 - **Matière** : [[Cours/prog-fonctionnelle/Index Programmation fonctionnelle|Index Programmation fonctionnelle]] · [[Cours/Index général|Index général]]
 - **Précédent** : [[Cours/prog-fonctionnelle/md/10-pf-python|Module 10 — Compagnon : la programmation fonctionnelle en Python]]
-- **Suivant** : [[Cours/prog-fonctionnelle/md/12-examen|Examen final — Programmation fonctionnelle en Rust]]
+- **Suivant** : [[Cours/prog-fonctionnelle/md/12-foncteurs-monades|Module 12 — Foncteurs, applicatifs et monades : le motif commun]]
 - **Antisèche** : [[Cours/prog-fonctionnelle/md/aide|Antisèche Programmation fonctionnelle]]
 - **Algorithmique** : [[Cours/algo/md/0-complexite-structures-tris|Complexité, structures de données, tris et recherche]] · [[Cours/algo/md/1-arbres-graphes-dp|Arbres, tas, graphes, récursivité et programmation dynamique]]

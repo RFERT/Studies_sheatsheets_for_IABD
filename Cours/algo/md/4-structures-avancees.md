@@ -87,7 +87,7 @@ print(uf.nb_composantes == len(set(etiquette)), uf.nb_composantes)   # True 197
 
 **Usages data** : Kruskal ; composantes connexes d'un graphe qui **arrive en flux** (arêtes une à une, sans jamais tout stocker en graphe) ; **résolution d'entités** (« ces 3 fiches clients sont la même personne » : fusionner chaque paire jugée identique) ; détection de percolation ; clustering hiérarchique à lien simple.
 
-::: quiz Quiz 3.1 — Ce que union-find ne sait pas faire
+::: quiz Quiz 5.1 — Ce que union-find ne sait pas faire
 Quelle opération union-find **ne** supporte **pas** efficacement ?
 
 - [ ] Fusionner deux ensembles
@@ -335,7 +335,7 @@ Insère des éléments et regarde les bits se remplir. Teste ensuite un élémen
 
 Usages : éviter des lectures disque inutiles (Cassandra, HBase, RocksDB et les bases à LSM-tree interrogent un Bloom par fichier avant de le lire), filtrer les URL déjà explorées par un crawler, détecter les mots de passe compromis sans stocker la liste, jointures distribuées (Spark envoie un Bloom de la petite table pour filtrer la grande avant le shuffle).
 
-::: quiz Quiz 3.2 — Interpréter une réponse de Bloom
+::: quiz Quiz 5.2 — Interpréter une réponse de Bloom
 Le filtre de Bloom des fichiers d'une base répond « non » pour la clé `user42`. Que fait la base ?
 
 - [x] Elle ne lit pas ce fichier : la clé n'y est certainement pas
@@ -432,9 +432,12 @@ Ressources : [cp-algorithms — structures de données](https://cp-algorithms.co
 | Filtre de Bloom | ajoute, peut contenir | \(O(k)\), ~10 bits/élément pour 1 % | bases LSM, crawlers, jointures |
 | B-arbre | recherche, insertion | \(O(\log_B n)\) accès disque | index de bases de données |
 
+---
+
 ## 🔗 Voir aussi
 
-- **Matière** : [[Cours/algo-avancee/Index Algorithmique avancée|Index Algorithmique avancée]] · [[Cours/Index général|Index général]]
-- **Précédent** : [[Cours/algo-avancee/md/1-paradigmes|Paradigmes]]
-- **Suivant** : [[Cours/algo-avancee/md/3-probabiliste-flux-texte|Algorithmes probabilistes, flux et texte]]
+- **Matière** : [[Cours/algo/Index Algorithmique|Index Algorithmique]] · [[Cours/Index général|Index général]]
+- **Précédent** : [[Cours/algo/md/3-paradigmes|Paradigmes — glouton, programmation dynamique avancée, backtracking et séparation-évaluation]]
+- **Suivant** : [[Cours/algo/md/5-probabiliste-flux-texte|Algorithmes probabilistes, flux de données et recherche de motifs]]
+- **Antisèche** : [[Cours/algo/md/aide|Antisèche Algorithmique]]
 - **Liens** : [[Cours/big-data/md/3-stockage|Big Data — stockage]] · [[Cours/combinatoire-complexite/md/1-analyse-algorithmes|Analyse amortie]]

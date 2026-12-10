@@ -2,10 +2,10 @@
 title: Arbres, tas, graphes, récursivité et programmation dynamique
 subtitle: Les structures non linéaires et les grandes stratégies de résolution — de l'arbre binaire de recherche au plus court chemin et à la mémoïsation.
 domains: DATA, BIG DATA, IA
-tags: récursivité, arbre binaire de recherche, tas, heapq, file de priorité, graphe, BFS, DFS, Dijkstra, programmation dynamique, mémoïsation
-niveau: Intermédiaire
-duree: 90 min
-objectifs: Écrire une fonction récursive correcte (cas de base, réduction) ; utiliser un arbre binaire de recherche et un tas ; représenter et parcourir un graphe (BFS, DFS, Dijkstra) ; reconnaître un problème de programmation dynamique et le résoudre par mémoïsation ou tabulation.
+tags: récursivité, arbre binaire de recherche, AVL, rotation, arbre équilibré, parcours préfixe infixe suffixe, tas, heapq, file de priorité, graphe, BFS, DFS, Dijkstra, tri topologique, programmation dynamique, mémoïsation, tabulation, plus longue sous-suite croissante, chemins dans une grille
+niveau: Fondamentaux (3e année)
+duree: 120 min
+objectifs: Écrire une fonction récursive correcte (cas de base, réduction) ; utiliser un arbre binaire de recherche, comprendre son **rééquilibrage** par rotations (AVL) et un tas ; représenter et parcourir un graphe (BFS, DFS, Dijkstra) ; reconnaître un problème de programmation dynamique et le résoudre par mémoïsation ou tabulation.
 ---
 
 ::: goal Ce que tu sauras faire à la fin
@@ -60,6 +60,80 @@ def en_ordre(r):                       # parcours infixe : renvoie les clés TRI
 ::: warn Arbre déséquilibré
 Insérer des clés **déjà triées** (1, 2, 3, …) produit un arbre en forme de liste : \(h = n\) et les opérations deviennent \(O(n)\). Les arbres **équilibrés** (AVL, rouge-noir, B-arbres des bases de données) garantissent \(h = O(\log n)\). C'est un **B-arbre** qui se cache derrière un index SQL (cours SQL).
 :::
+
+### Rééquilibrer : les rotations de l'arbre AVL
+
+Un arbre **AVL** impose qu'en chaque nœud, les hauteurs des deux sous-arbres diffèrent d'au plus 1. Après une insertion, on remonte vers la racine, et là où l'écart atteint 2, on le corrige par une **rotation**. Une rotation réorganise trois nœuds en \(O(1)\) **sans casser l'ordre** des clés.
+
+```text
+      y                x
+     / \              / \
+    x   C    ==>     A   y        rotation droite autour de y :
+   / \                  / \       A < x < B < y < C reste vrai
+  A   B                B   C
+```
+
+```python
+def h(n):
+    return n.haut if n else 0
+
+def maj(n):
+    n.haut = 1 + max(h(n.g), h(n.d))
+    return n
+
+def rot_droite(y):
+    x = y.g
+    y.g, x.d = x.d, y
+    maj(y)
+    return maj(x)
+
+def rot_gauche(x):
+    y = x.d
+    x.d, y.g = y.g, x
+    maj(x)
+    return maj(y)
+
+def inserer_avl(r, cle):
+    if r is None:
+        n = Noeud(cle)
+        n.haut = 1
+        return n
+    if cle < r.cle:
+        r.g = inserer_avl(r.g, cle)
+    else:
+        r.d = inserer_avl(r.d, cle)
+    maj(r)
+    eq = h(r.g) - h(r.d)                       # facteur d'équilibre
+    if eq > 1:                                 # trop lourd à gauche
+        if cle >= r.g.cle:
+            r.g = rot_gauche(r.g)              # cas gauche-droite : double rotation
+        return rot_droite(r)
+    if eq < -1:                                # trop lourd à droite
+        if cle < r.d.cle:
+            r.d = rot_droite(r.d)              # cas droite-gauche
+        return rot_gauche(r)
+    return r
+
+def hauteur(r):
+    return 0 if r is None else 1 + max(hauteur(r.g), hauteur(r.d))
+
+naif = avl = None
+for k in range(500):                           # clés insérées DÉJÀ TRIÉES
+    naif = inserer(naif, k)
+    avl = inserer_avl(avl, k)
+print(hauteur(naif), hauteur(avl), en_ordre(avl) == list(range(500)))   # 500 9 True
+```
+
+Avec 500 clés triées, l'ABR naïf a une hauteur de 500 (une liste chaînée déguisée) ; l'AVL, 9, soit à peu près \(\log_2 500\). La hauteur d'un AVL est toujours inférieure à environ \(1{,}44 \log_2 n\). En Python, on n'écrit presque jamais un AVL soi-même : on utilise `bisect` sur une liste triée, un `dict` ou la bibliothèque `sortedcontainers`. Mais comprendre les rotations, c'est comprendre les **index** des bases de données et les `TreeMap` de Java ou les `BTreeMap` de Rust.
+
+### Les parcours d'un arbre
+
+| Parcours | Ordre | Usage typique |
+| --- | --- | --- |
+| **préfixe** | nœud, puis gauche, puis droite | copier un arbre, sérialiser, afficher une arborescence |
+| **infixe** | gauche, nœud, droite | lire un ABR dans l'ordre **trié** |
+| **suffixe** | gauche, droite, puis nœud | libérer la mémoire, **évaluer** une expression (les opérandes avant l'opérateur), calculer la taille d'un dossier |
+| **en largeur** | niveau par niveau (file) | plus proche feuille, affichage par niveaux |
 
 ### Le tas (file de priorité)
 
@@ -159,6 +233,15 @@ print(dijkstra(G, "A"))   # {'A': 0, 'B': 3, 'C': 2, 'D': 8}
 Ordonner des tâches qui dépendent les unes des autres (pipeline de données, `dvc repro`, compilation, DAG Airflow) : c'est un tri topologique d'un graphe orienté sans cycle. En Python : `graphlib.TopologicalSorter`.
 :::
 
+::: quiz Quiz 2.3 — BFS ou Dijkstra ?
+Un réseau de métro : chaque arête est un trajet entre deux stations, avec sa durée en minutes. Tu veux l'itinéraire le plus **rapide**. Un camarade propose un BFS, « parce que c'est plus simple et en \(O(V + E)\) ». Qu'en penses-tu ?
+- [ ] C'est correct, le BFS trouve toujours le plus court chemin
+- [x] C'est faux : le BFS minimise le **nombre** de trajets, pas la durée ; il faut Dijkstra (durées positives)
+- [ ] C'est correct si le graphe est connexe
+- [ ] Il faut Bellman-Ford, car Dijkstra ne gère pas les durées
+> Le BFS ne voit que des arêtes de poids 1. Un itinéraire en 2 trajets de 20 minutes est plus long qu'un itinéraire en 4 trajets de 3 minutes. Avec des poids positifs, Dijkstra est le bon outil. Bellman-Ford n'est nécessaire qu'avec des poids **négatifs** (module 3). Cas particulier utile : si les poids valent seulement 0 ou 1, un « BFS 0-1 » avec une `deque` suffit.
+:::
+
 ## 4. La programmation dynamique
 
 Quand un problème se décompose en **sous-problèmes qui se répètent**, la récursion naïve recalcule les mêmes choses un nombre exponentiel de fois. La **programmation dynamique** (PD) calcule chaque sous-problème **une seule fois**.
@@ -212,6 +295,54 @@ Pourquoi `fib_naif(40)` est-il si lent alors que `fib(40)` mémoïsé est instan
 > fib_naif(40) fait plus de 300 millions d'appels : fib(38) est calculé 2 fois, fib(37) 3 fois, fib(36) 5 fois… Avec le cache, il n'y a que 41 calculs distincts.
 :::
 
+### Exemple avancé : la plus longue sous-suite croissante
+
+Dans une série de mesures `[3, 10, 2, 1, 20, 4, 6, 7]`, quelle est la plus longue sous-suite **strictement croissante** (éléments pas forcément contigus) ? Réponse : 4, par exemple `2, 4, 6, 7`. C'est un classique, qui montre qu'une DP peut encore s'accélérer.
+
+**DP en \(O(n^2)\).** État : \(L[i]\) = longueur de la plus longue sous-suite croissante qui **se termine** en \(i\). Transition : \(L[i] = 1 + \max\{L[j] : j < i,\ v_j < v_i\}\) (ou 1 si aucun \(j\)).
+
+**En \(O(n \log n)\).** On maintient `fins[l]` = la plus **petite** valeur finale possible d'une sous-suite croissante de longueur \(l + 1\). Ce tableau reste trié, donc chaque nouvel élément trouve sa place par **dichotomie**.
+
+```python
+from bisect import bisect_left
+import random
+
+def lis_quadratique(v):
+    L = [1] * len(v)
+    for i in range(len(v)):
+        for j in range(i):
+            if v[j] < v[i]:
+                L[i] = max(L[i], L[j] + 1)
+    return max(L, default=0)
+
+def lis_rapide(v):
+    fins = []
+    for x in v:
+        i = bisect_left(fins, x)        # première fin >= x
+        if i == len(fins):
+            fins.append(x)              # x prolonge la plus longue sous-suite
+        else:
+            fins[i] = x                 # x donne une fin plus petite pour la longueur i + 1
+    return len(fins)
+
+print(lis_quadratique([3, 10, 2, 1, 20, 4, 6, 7]), lis_rapide([3, 10, 2, 1, 20, 4, 6, 7]))   # 4 4
+rnd = random.Random(5)
+assert all(lis_quadratique(v) == lis_rapide(v)
+           for v in ([rnd.randint(0, 20) for _ in range(rnd.randint(0, 15))] for _ in range(500)))
+print("500 tests OK")   # 500 tests OK
+```
+
+Attention, `fins` n'est **pas** une sous-suite valide (ses valeurs viennent de sous-suites différentes) : seule sa **longueur** est la réponse. Pour reconstruire une sous-suite, on mémorise en plus, pour chaque élément, son prédécesseur.
+
+::: quiz Quiz 2.4 — Choisir l'état d'une DP
+Pour la plus longue sous-suite croissante, pourquoi l'état « longueur de la meilleure sous-suite **dans** `v[:i]` » ne suffit-il pas ?
+- [ ] Il suffit, c'est juste moins rapide
+- [x] Pour savoir si `v[i]` peut prolonger une sous-suite, il faut connaître sa **dernière valeur** ; l'état « qui se termine en \(i\) » la fixe
+- [ ] Parce que la DP doit toujours être en deux dimensions
+- [ ] Parce qu'on ne peut pas utiliser `max`
+> Une bonne définition d'état contient **toute** l'information nécessaire pour la transition. « La meilleure dans `v[:i]` » oublie par quelle valeur elle se termine, donc on ne sait pas si `v[i]` peut s'y ajouter. C'est l'étape 1 de la méthode en cinq étapes du module 4.
+:::
+
 ::: exo Exercice 1 — Plus longue sous-séquence commune
 Écris `lcs(a, b)` qui renvoie la **longueur** de la plus longue sous-séquence commune de deux chaînes (lettres pas forcément contiguës, dans l'ordre). Exemple : `lcs("ABCBDAB", "BDCABA") = 4` (par exemple « BCBA »). Donne la récurrence puis le code par tabulation.
 ?? Voir la solution
@@ -241,6 +372,35 @@ print(list(TopologicalSorter(deps).static_order()))   # lève CycleError en cas 
 ```
 :::
 
+::: exo Exercice 3 — Chemins dans une grille
+Un robot part du coin haut-gauche d'une grille et doit atteindre le coin bas-droit en ne se déplaçant que vers la **droite** ou vers le **bas**. Certaines cases sont bloquées (`#`). Combien de chemins existe-t-il ?
+```text
+. . . .
+. # . .
+. . . #
+# . . .
+```
+?? Voir la solution
+\(N[i][j]\) = nombre de chemins jusqu'à la case \((i, j)\) : 0 si la case est bloquée, sinon \(N[i-1][j] + N[i][j-1]\) (on arrive par le haut ou par la gauche), avec \(N[0][0] = 1\). Ordre : ligne par ligne, de gauche à droite. Coût \(O(\text{lignes} \times \text{colonnes})\).
+```python
+def chemins(grille):
+    L, C = len(grille), len(grille[0])
+    N = [[0] * C for _ in range(L)]
+    for i in range(L):
+        for j in range(C):
+            if grille[i][j] == "#":
+                continue
+            if i == 0 and j == 0:
+                N[i][j] = 1
+            else:
+                N[i][j] = (N[i - 1][j] if i else 0) + (N[i][j - 1] if j else 0)
+    return N[-1][-1]
+
+print(chemins(["....", ".#..", "...#", "#..."]))   # 3
+```
+Sans obstacle, une grille 4 × 4 en aurait \(\binom{6}{3} = 20\) (choisir les 3 déplacements vers le bas parmi 6) : la DP généralise ce dénombrement quand la formule fermée n'existe plus.
+:::
+
 ::: culture Culture & histoire
 - **1956–1959** — Edsger Dijkstra conçoit son algorithme de plus court chemin « en vingt minutes, à la terrasse d'un café d'Amsterdam », sans papier ni crayon, et le publie en 1959.
 - **1953** — Richard Bellman introduit la **programmation dynamique** ; il expliquera avoir choisi le mot « dynamique » notamment parce qu'il sonnait bien auprès de ses financeurs, peu amateurs de recherche « mathématique ».
@@ -255,10 +415,12 @@ print(list(TopologicalSorter(deps).static_order()))   # lève CycleError en cas 
 
 ::: note À retenir
 - Récursivité : cas de base + réduction ; limite de profondeur ~1 000 en Python.
-- ABR : recherche en \(O(h)\), \(h = O(\log n)\) seulement si **équilibré** ; les index de bases de données sont des B-arbres.
+- ABR : recherche en \(O(h)\), \(h = O(\log n)\) seulement si **équilibré** (AVL : rotations en \(O(1)\), \(h \le 1{,}44 \log_2 n\)) ; les index de bases de données sont des B-arbres.
+- Parcours : préfixe (copier), infixe (ordre trié), suffixe (évaluer, libérer), en largeur (par niveaux).
 - Tas (`heapq`) : min en \(O(1)\), insertion/extraction en \(O(\log n)\) ; top-k en \(O(n \log k)\).
 - Graphes : liste d'adjacence ; BFS (file, non pondéré), DFS (pile, cycles, tri topologique), Dijkstra (tas, poids ≥ 0).
 - PD : sous-structure optimale + sous-problèmes répétés → mémoïsation (`lru_cache`) ou tabulation ; le glouton n'est pas toujours optimal.
+- Un **état** de PD doit contenir toute l'information utile à la transition ; une DP peut encore s'accélérer (plus longue sous-suite croissante : \(O(n^2)\) → \(O(n \log n)\) par dichotomie).
 :::
 
 ---
@@ -267,4 +429,6 @@ print(list(TopologicalSorter(deps).static_order()))   # lève CycleError en cas 
 
 - **Matière** : [[Cours/algo/Index Algorithmique|Index Algorithmique]] · [[Cours/Index général|Index général]]
 - **Précédent** : [[Cours/algo/md/0-complexite-structures-tris|Complexité, structures de données, tris et recherche]]
+- **Suivant** : [[Cours/algo/md/2-graphes-avances|Graphes avancés — poids négatifs, arbres couvrants, composantes fortes et flots]]
+- **Antisèche** : [[Cours/algo/md/aide|Antisèche Algorithmique]]
 - **Récursion fonctionnelle** : [[Cours/prog-fonctionnelle/md/4-recursion-immutabilite|Module 4 — Récursion et structures de données immuables]]

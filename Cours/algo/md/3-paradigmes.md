@@ -233,7 +233,7 @@ for _ in range(5):
     print(round(held_karp(d), 6) == round(brute(d), 6))   # True cinq fois
 ```
 
-::: quiz Quiz 2.1 — Reconnaître une DP
+::: quiz Quiz 4.1 — Reconnaître une DP
 Quelle propriété rend la programmation dynamique **plus efficace** que la récursion naïve ?
 
 - [ ] Les sous-problèmes sont indépendants
@@ -326,7 +326,7 @@ Sur cette instance, la borne fractionnaire est si serrée que seuls 48 nœuds so
 
 C'est le principe des solveurs industriels de programmation linéaire en nombres entiers (Gurobi, CPLEX, CBC, OR-Tools) : relaxation continue pour borner, branchement sur une variable fractionnaire, élagage massif.
 
-::: quiz Quiz 2.2 — Le rôle de la borne
+::: quiz Quiz 4.2 — Le rôle de la borne
 En séparation-évaluation pour un problème de **maximisation**, quelle propriété doit avoir la borne calculée en chaque nœud ?
 
 - [ ] Être une solution réalisable de la branche
@@ -399,9 +399,12 @@ Ressources : [cp-algorithms — programmation dynamique](https://cp-algorithms.c
 | Satisfaction de contraintes | backtracking | élaguer tôt, tests de conflit en \(O(1)\) |
 | Optimisation NP-difficile, taille moyenne | branch and bound | borne optimiste (relaxation) |
 
+---
+
 ## 🔗 Voir aussi
 
-- **Matière** : [[Cours/algo-avancee/Index Algorithmique avancée|Index Algorithmique avancée]] · [[Cours/Index général|Index général]]
-- **Précédent** : [[Cours/algo-avancee/md/0-graphes-avances|Graphes avancés]]
-- **Suivant** : [[Cours/algo-avancee/md/2-structures-avancees|Structures de données avancées]]
+- **Matière** : [[Cours/algo/Index Algorithmique|Index Algorithmique]] · [[Cours/Index général|Index général]]
+- **Précédent** : [[Cours/algo/md/2-graphes-avances|Graphes avancés — poids négatifs, arbres couvrants, composantes fortes et flots]]
+- **Suivant** : [[Cours/algo/md/4-structures-avancees|Structures de données avancées — union-find, arbres de Fenwick et de segments, tries, caches, filtres de Bloom]]
+- **Antisèche** : [[Cours/algo/md/aide|Antisèche Algorithmique]]
 - **Liens** : [[Cours/combinatoire-complexite/md/2-complexite-calculatoire|P, NP et réductions]] · [[Cours/combinatoire-complexite/md/0-denombrement-avance|Séries génératrices (sac à dos)]]

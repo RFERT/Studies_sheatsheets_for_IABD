@@ -1,6 +1,6 @@
 ---
 title: Antisèche Programmation fonctionnelle en Rust
-subtitle: Closures, itérateurs, Option / Result, types algébriques, récursion, monoïdes, parallélisme, parseurs, proptest, async et Python : l'essentiel des 12 modules sur une page.
+subtitle: Closures, itérateurs, Option / Result, types algébriques, récursion, monoïdes, parallélisme, parseurs, proptest, async, Python, monades et λ-calcul : l'essentiel des 14 modules sur une page.
 domains: DATA, BIG DATA, IA
 tags: Rust, programmation fonctionnelle, closures, Fn, FnMut, FnOnce, itérateurs, fold, collect, Option, Result, match, monoïde, rayon, Polars
 niveau: Révision express
@@ -248,7 +248,33 @@ Pièges : générateur épuisé après un passage, closure en boucle (liaison **
 2. Écrire l'état comme une valeur et une transition **pure** `etat → etat`, puis `fold` / `scan`.
 3. Partie 2 = souvent la même chaîne avec un autre `fold` ou une autre clé.
 4. Valider sur l'exemple de l'énoncé avec un `assert_eq!`.
-→ [Module 11](cours.html?c=RUSTFP&m=defis) · [Examen](cours.html?c=RUSTFP&m=examen)
+→ [Module 11](cours.html?c=RUSTFP&m=defis)
+
+## Foncteurs, applicatifs, monades
+
+| Notion | Opération | Lois | Rust |
+|---|---|---|---|
+| foncteur | `map` | identité, composition | `Option::map`, `Iterator::map` |
+| applicatif | combiner l'indépendant | — | `zip`, validation qui **cumule** les erreurs |
+| monade | `pure` + `and_then` | identités gauche/droite, associativité | `and_then`, `flat_map`, `?`, `.await` |
+
+`map` qui renvoie une boîte → `F<F<_>>` → il fallait `and_then`. `collect::<Result<Vec<_>,_>>()` = `traverse`. Pas de trait `Monad` en Rust (pas de HKT) ; GAT pour s'en approcher.
+→ [Module 12](cours.html?c=RUSTFP&m=foncteurs-monades)
+
+## λ-calcul et Curry-Howard
+
+- Termes : \(x\), \(\lambda x.\,M\), \(M\,N\) ; β : \((\lambda x.\,M)\,N \to M[x:=N]\) ; α-conversion contre la **capture**.
+- Church : vrai \(= \lambda t.\lambda f.\,t\), \(\underline n\) applique \(f\) \(n\) fois ; récursion : combinateur \(Y\).
+- Ordre **normal** (paresseux) trouve la forme normale si elle existe ; **applicatif** (strict, Rust) peut diverger → `unwrap_or_else(|| …)`.
+- Typé simple : intypable \(\lambda x.\,x\,x\), tout terme typé termine ; inférence Hindley-Milner.
+
+| Logique | Type Rust |
+|---|---|
+| \(A \Rightarrow B\) | `impl Fn(A) -> B` |
+| \(A \land B\) | `(A, B)` |
+| \(A \lor B\) | `enum Ou<A, B>` |
+| faux | `enum Faux {}` |
+→ [Module 13](cours.html?c=RUSTFP&m=lambda-calcul) · [Examen](cours.html?c=RUSTFP&m=examen)
 
 ## Pièges fréquents
 

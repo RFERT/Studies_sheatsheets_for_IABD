@@ -170,15 +170,29 @@
   document.body.insertBefore(skip, document.body.firstChild);
 
   /* ---------- Menu « Cours » commun ---------- */
-  function ensureManifest(cb) {
-    if (window.COURS) return cb();
-    var existing = document.querySelector("script[data-cours-manifest]");
+  function loadOnce(ready, attr, src, cb) {
+    if (ready()) return cb();
+    var existing = document.querySelector("script[" + attr + "]");
     if (existing) { existing.addEventListener("load", cb); existing.addEventListener("error", cb); return; }
     var s = document.createElement("script");
-    s.src = root + "matieres/cours.js";
-    s.setAttribute("data-cours-manifest", "1");
+    s.src = root + src;
+    s.setAttribute(attr, "1");
     s.onload = cb; s.onerror = cb;
     document.head.appendChild(s);
+  }
+  function ensureManifest(cb) {
+    loadOnce(function () { return !!window.COURS; }, "data-cours-manifest", "matieres/cours.js", cb);
+  }
+  // Catalogue « Compétences pro » : sert à ranger les cours courts à part des grandes matières.
+  function ensureSkills(cb) {
+    loadOnce(function () { return !!window.COMPETENCES; }, "data-skills-manifest", "matieres/competences.js", cb);
+  }
+  function skillCodes() {
+    var set = {};
+    ((window.COMPETENCES && window.COMPETENCES.categories) || []).forEach(function (c) {
+      (c.courses || []).forEach(function (k) { if (k.code) set[String(k.code).toUpperCase()] = 1; });
+    });
+    return set;
   }
   function manifestFolder(s) {
     var mods = (s && s.modules) || [];
@@ -198,23 +212,28 @@
     return set;
   }
   function addManifestToMenu(menu) {
-    ensureManifest(function () {
+    ensureManifest(function () { ensureSkills(function () {
       if (!window.COURS || !Array.isArray(window.COURS.subjects)) return;
       var anchor = menu.querySelector('a[href*="matieres/python/index"]');
       if (!anchor) anchor = menu.querySelector('.xnav-lbl');
       if (!anchor) return;
+      var proAnchor = menu.querySelector('a[href$="competences.html"]');
       var coded = codedFolderSet();
-      var frag = window.COURS.subjects
+      var skills = skillCodes();
+      var big = "", pro = "";
+      window.COURS.subjects
         .filter(function (s) { return (s.modules && s.modules.length) || s.page; })
-        .map(function (s) {
+        .forEach(function (s) {
           var folder = manifestFolder(s);
           // Une matière codée sur-mesure existe déjà dans le menu : on ne double pas.
-          if (folder && coded[folder]) return "";
+          if (folder && coded[folder]) return;
           var href = s.page ? (root + s.page) : (root + "cours.html?c=" + encodeURIComponent(s.code));
-          return '<a href="' + href + '"><span>' + (s.emoji || "📘") + "</span> " + s.name + "</a>";
-        }).join("");
-      if (frag) anchor.insertAdjacentHTML("afterend", frag);
-    });
+          var a = '<a href="' + href + '"><span>' + (s.emoji || "📘") + "</span> " + s.name + "</a>";
+          if (proAnchor && skills[String(s.code).toUpperCase()]) pro += a; else big += a;
+        });
+      if (big) anchor.insertAdjacentHTML("afterend", big);
+      if (pro) proAnchor.insertAdjacentHTML("afterend", pro);
+    }); });
   }
 
   function addManifestCheatsheets(menu) {
@@ -245,7 +264,9 @@
     { e: "∑", t: "Mathématiques", h: root + "matieres/mathematiques/index.html" },
     { e: "🐍", t: "Python & Data Science", h: root + "matieres/python/index.html" },
     { e: "🧮", t: "Bases de données (SQL)", h: root + "matieres/sql/index.html" },
-    { e: "💼", t: "Compétences pro (catalogue)", h: root + "competences.html" },
+    { sep: 1 },
+    { lbl: "Compétences pro" },
+    { e: "💼", t: "Catalogue complet", h: root + "competences.html" },
     { sep: 1 },
     { lbl: "Antisèches" },
     { e: "∑", t: "Aide-mémoire maths (interactif)", h: root + "matieres/mathematiques/aide-memoire.html" },

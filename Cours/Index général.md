@@ -15,10 +15,9 @@
 - 🔧 [[Cours/langage-c/Index Langage C|Langage C]] — Bases du C : outils, premiers programmes, entrées / sorties.
 - 🦀 [[Cours/rust/Index Rust|Rust]] — Ownership, borrowing, types, traits, lifetimes, concurrence et écosystème Cargo.
 - 🧮 [[Cours/sql/Index SQL|SQL]] — Bases de données relationnelles et requêtes SQL.
-- λ [[Cours/prog-fonctionnelle/Index Programmation fonctionnelle|Programmation fonctionnelle]] — Programmation fonctionnelle en Rust : closures, itérateurs, types algébriques, récursion, monoïdes, parallélisme et data.
-- 🧮 [[Cours/algo/Index Algorithmique|Algorithmique]] — Complexité, structures de données, tris, arbres, graphes et programmation dynamique.
+- λ [[Cours/prog-fonctionnelle/Index Programmation fonctionnelle|Programmation fonctionnelle]] — Programmation fonctionnelle en Rust : closures, itérateurs, types algébriques, récursion, monoïdes, parallélisme, parseurs, tests par propriétés, async, monades, λ-calcul et Curry-Howard.
+- 🧮 [[Cours/algo/Index Algorithmique|Algorithmique]] — Grand cours de 3ᵉ année : complexité, structures, tris, graphes (des bases aux flots), paradigmes, structures avancées, algorithmes probabilistes, graphes pour la data, recherche vectorielle, gros volumes, optimisation.
 - 🧩 [[Cours/combinatoire-complexite/Index Combinatoire & complexité|Combinatoire & complexité]] — Récurrences, séries génératrices, Burnside, analyse d'algorithmes, P vs NP, indécidabilité.
-- 🧠 [[Cours/algo-avancee/Index Algorithmique avancée|Algorithmique avancée]] — Graphes avancés, flots, DP avancée, structures avancées, algorithmes probabilistes et de flux.
 - 🔁 [[Cours/cicd/Index CI-CD|CI/CD]] — GitHub Actions, GitLab CI, stratégies de déploiement, secrets et sécurité du pipeline.
 - ☸️ [[Cours/kubernetes/Index Kubernetes|Kubernetes]] — Pods, Deployments, Services, configuration, sondes, autoscaling, Helm.
 - ☁️ [[Cours/cloud/Index Cloud|Cloud computing]] — Modèles de service, calcul, stockage, VPC, IAM, coûts et souveraineté.

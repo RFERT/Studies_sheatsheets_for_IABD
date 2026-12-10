@@ -11,7 +11,7 @@ utilisable sur PC et sur téléphone (Samsung S26 Ultra), hors-ligne, et publiab
 ## 2. État actuel (résumé)
 | Domaine | Contenu |
 |---|---|
-| Matières | **Mathématiques** (modules 0 à 9 + examen blanc + fiches `.md` + aide-mémoire), **Python & Data Science** (modules 0 à 5 + fiches + aide-mémoire), **Rust** (16 modules + checkpoints + examen final, **en Markdown** via le moteur), **Machine Learning** (en Markdown), **Programmation fonctionnelle en Rust** (`RUSTFP`, `Cours/prog-fonctionnelle/`, 12 modules (dont nom, proptest, async, compagnon Python, défis) + examen + antisèche, encarts « λ Côté Haskell et OCaml », widgets `iterateur` / `closure` / `fold` / `railway`, paquet de flashcards `fp`) |
+| Matières | **Mathématiques** (modules 0 à 9 + examen blanc + fiches `.md` + aide-mémoire), **Python & Data Science** (modules 0 à 5 + fiches + aide-mémoire), **Rust** (16 modules + checkpoints + examen final, **en Markdown** via le moteur), **Machine Learning** (en Markdown), **Programmation fonctionnelle en Rust** (`RUSTFP`, `Cours/prog-fonctionnelle/`, 14 modules (dont nom, proptest, async, compagnon Python, défis, foncteurs et monades, λ-calcul et Curry-Howard) + examen + antisèche, encarts « λ Côté Haskell et OCaml », widgets `iterateur` / `closure` / `fold` / `railway`, paquet de flashcards `fp`) |
 | Moteur de cours | Enrichi : callouts `def/theorem/example/data/py/why/jobs`…, coloration de code, bouton copier, temps de lecture, culture stylée (noms + liens pills), sommaire auto. Qualité au niveau des cours codés main |
 | Portail | tableau de bord (progression, séries, objectif hebdo, calendrier d'activité), recherche globale, favoris, reprise du dernier module |
 | Outils | navbar commune, Pomodoro, couleur d'accent, flashcards (répétition espacée), quiz mélangeables, mode examen chronométré, export PDF (maths) |
@@ -25,7 +25,10 @@ Matières encore **à construire** : voir `SUBJECTS` dans `assets/portal.js`, la
 et surtout le **catalogue « Compétences pro »** (`competences.html`, carte « Compétences pro » du portail) :
 57 cours hors cursus en 8 familles (hardware : composants, appareils : PC & smartphones, systèmes & réseaux,
 génie logiciel, architecture/web, DevOps/MLOps, sécurité, soft skills), décrits dans `matieres/competences.js`
-(`code`, `name`, `desc`, `programme`). Le cours **`LANGC`** (C de A à Z) prévoit un module 0 « guide VS Code ».
+(`code`, `name`, `desc`, `programme`). **Classement de l'accueil** (`portal.js` `skillCodes`, `nav.js` `ensureSkills`) :
+tout code présent dans `competences.js` est affiché dans la section « 💼 Compétences pro » (accueil + menu), les autres
+matières sont les **grandes matières** ; `RUSTFP` et `ALGO` (grand cours d'algorithmique, 10 modules + examen, fusion de
+l'ancien `ALGOAV`) en ont été retirés pour devenir des grandes matières. Le cours **`LANGC`** (C de A à Z) prévoit un module 0 « guide VS Code ».
 Ce sont des coquilles « À venir » : **pour en remplir un, écrire le cours Markdown et le déclarer dans
 `matieres/cours.js` avec le même `code`** — la carte passe seule en « Disponible » (ex. `GIT`). Liens profonds :
 `competences.html#c-<code>` (carte) et `#cat-<famille>` ; chaque cours est indexé dans la recherche globale.

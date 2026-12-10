@@ -239,7 +239,7 @@ window.COURS = {
       name: "Programmation fonctionnelle (Rust)",
       emoji: "λ",
       color: "#8e5cd9",
-      desc: "Penser fonctionnel avec Rust : closures, itérateurs paresseux, types algébriques, Option/Result, récursion, monoïdes, rayon, parseurs nom, tests par propriétés, asynchrone, compagnon Python, défis façon Advent of Code. Comparaisons Haskell/OCaml, 4 schémas interactifs, code vérifié.",
+      desc: "Penser fonctionnel avec Rust : closures, itérateurs paresseux, types algébriques, Option/Result, récursion, monoïdes, rayon, parseurs nom, tests par propriétés, asynchrone, compagnon Python, défis façon Advent of Code, puis foncteurs et monades, λ-calcul et Curry-Howard. Comparaisons Haskell/OCaml, 4 schémas interactifs, code vérifié.",
       tags: ["Closures", "Itérateurs", "Option/Result", "rayon"],
       aide: "Cours/prog-fonctionnelle/md/aide.md",
       modules: [
@@ -255,8 +255,32 @@ window.COURS = {
         { id: "async-fonctionnel", title: "L'asynchrone vu sous l'angle fonctionnel", badge: "Module 9", desc: "Futures paresseuses, join_all et try_join_all, streams comme itérateurs asynchrones, concurrence bornée, closures async.", file: "Cours/prog-fonctionnelle/md/9-async-fonctionnel.md" },
         { id: "pf-python", title: "Compagnon : la programmation fonctionnelle en Python", badge: "Module 10", desc: "Générateurs, itertools, functools, immutabilité, match, pièges propres à Python, chaînage Pandas.", file: "Cours/prog-fonctionnelle/md/10-pf-python.md" },
         { id: "defis", title: "Défis : katas et problèmes façon Advent of Code", badge: "Module 11", desc: "10 katas courts et 4 problèmes en deux parties, avec données, réponses et solutions commentées.", file: "Cours/prog-fonctionnelle/md/11-defis.md" },
-        { id: "examen", title: "Examen final", badge: "★ Examen final", desc: "22 questions et 3 exercices de synthèse, avec diagnostic des notions à revoir.", file: "Cours/prog-fonctionnelle/md/12-examen.md" }
+        { id: "foncteurs-monades", title: "Foncteurs, applicatifs et monades : le motif commun", badge: "Module 12", desc: "map et ses lois, GAT, validation applicative qui cumule les erreurs, and_then et les trois lois, ? comme notation do, monade à état.", file: "Cours/prog-fonctionnelle/md/12-foncteurs-monades.md" },
+        { id: "lambda-calcul", title: "Aux fondements : λ-calcul, typage et Curry-Howard", badge: "Module 13", desc: "Interpréteur de λ-calcul en Rust, entiers de Church, ordre normal ou applicatif, vérificateur de types, programmes = preuves.", file: "Cours/prog-fonctionnelle/md/13-lambda-calcul.md" },
+        { id: "examen", title: "Examen final", badge: "★ Examen final", desc: "26 questions et 3 exercices de synthèse, avec diagnostic des notions à revoir.", file: "Cours/prog-fonctionnelle/md/14-examen.md" }
       ]
+    },
+    {
+      code: "ALGO",
+      name: "Algorithmique",
+      emoji: "🧮",
+      color: "#10b981",
+      desc: "Le grand cours d'algorithmique de 3e année : complexité et preuves, structures, tris, arbres équilibrés, graphes (des bases aux flots), glouton, DP, backtracking, structures avancées, algorithmes probabilistes et de flux, puis les algorithmes de la data : PageRank et communautés, recherche vectorielle (HNSW, IVF, PQ), gros volumes (tri externe, MapReduce), optimisation et heuristiques. Code Python vérifié par exécution.",
+      tags: ["complexité", "graphes", "programmation dynamique", "recherche vectorielle", "MapReduce", "heuristiques"],
+      aide: "Cours/algo/md/aide.md",
+      modules: [
+        { id: "complexite", title: "Complexité, structures de données, tris et recherche", badge: "Module 1", desc: "Notation O, coût des structures Python, invariants et preuves, tris (fusion, rapide, comptage, base), dichotomie, coût amorti, techniques d'entretien.", file: "Cours/algo/md/0-complexite-structures-tris.md" },
+        { id: "graphes-dp", title: "Arbres, tas, graphes, récursivité et programmation dynamique", badge: "Module 2", desc: "Récursivité, ABR et AVL, parcours, tas et top-k, BFS/DFS/Dijkstra, tri topologique, mémoïsation, tabulation, plus longue sous-suite croissante.", file: "Cours/algo/md/1-arbres-graphes-dp.md" },
+        { id: "graphes", title: "Graphes avancés — poids négatifs, arbres couvrants, CFC et flots", badge: "Module 3", desc: "Bellman-Ford et arbitrage, Floyd-Warshall, A*, Kruskal/Prim, Kosaraju, Edmonds-Karp, flot max = coupe min, couplage biparti.", file: "Cours/algo/md/2-graphes-avances.md" },
+        { id: "paradigmes", title: "Paradigmes — glouton, DP avancée, backtracking, branch and bound", badge: "Module 4", desc: "Preuve par échange, Huffman, LCS, distance d'édition, sac à dos, TSP de Held-Karp, n reines, séparation-évaluation.", file: "Cours/algo/md/3-paradigmes.md" },
+        { id: "structures", title: "Structures avancées — union-find, Fenwick, segments, trie, LRU, Bloom", badge: "Module 5", desc: "Requêtes d'intervalles en O(log n), autocomplétion, cache O(1), filtre de Bloom dimensionné, B-arbres.", file: "Cours/algo/md/4-structures-avancees.md" },
+        { id: "probabiliste", title: "Algorithmes probabilistes, flux et recherche de motifs", badge: "Module 6", desc: "Quickselect, reservoir sampling, Count-Min, HyperLogLog, MinHash, hachage cohérent, KMP et Rabin-Karp.", file: "Cours/algo/md/5-probabiliste-flux-texte.md" },
+        { id: "graphes-data", title: "Graphes pour la data — PageRank, centralités, communautés", badge: "Module 7", desc: "PageRank et vecteur propre, PageRank personnalisé, intermédiarité de Brandes, modularité, propagation de labels, triangles, Pregel et GNN.", file: "Cours/algo/md/6-graphes-data.md" },
+        { id: "voisins", title: "Plus proches voisins et recherche vectorielle", badge: "Module 8", desc: "Force brute vectorisée, fléau de la dimension, k-d tree, LSH, graphes NSW/HNSW, IVF, quantification par produit, rappel@k.", file: "Cours/algo/md/7-voisins-vectoriel.md" },
+        { id: "gros-volumes", title: "Algorithmique des gros volumes — tri externe, jointures, MapReduce", badge: "Module 9", desc: "Hiérarchie mémoire, modèle à mémoire externe, stockage en colonnes, tri externe, jointures par hachage et tri-fusion, broadcast, combiners, salage, top-k distribué.", file: "Cours/algo/md/8-gros-volumes.md" },
+        { id: "optimisation", title: "Optimisation et heuristiques", badge: "Module 10", desc: "Approximations prouvées, TSP, 2-opt, recuit simulé, algorithmes génétiques, programmation linéaire en nombres entiers avec SciPy.", file: "Cours/algo/md/9-optimisation-heuristiques.md" },
+        { id: "examen", title: "Examen final", badge: "★ Examen final", desc: "24 questions et 3 exercices de synthèse, avec diagnostic des notions à revoir.", file: "Cours/algo/md/10-examen.md" },
+      ],
     },
     // ---------- Catalogue « Compétences info » (codes identiques à matieres/competences.js) ----------
     {
@@ -332,18 +356,6 @@ window.COURS = {
       ],
     },
     {
-      code: "ALGO",
-      name: "Algorithmique & structures de données",
-      emoji: "🧮",
-      color: "#10b981",
-      desc: "Complexité, structures Python (list, deque, set, dict, heapq), tris et dichotomie, techniques d'entretien, arbres, tas, graphes (BFS, DFS, Dijkstra) et programmation dynamique — code vérifié.",
-      tags: ["complexité", "tris", "graphes", "programmation dynamique", "entretiens"],
-      modules: [
-        { id: "complexite", title: "Complexité, structures de données, tris et recherche", badge: "Module 1", desc: "Notation O, coût des structures Python, tri fusion, quicksort, dichotomie, deux pointeurs, fenêtre glissante.", file: "Cours/algo/md/0-complexite-structures-tris.md" },
-        { id: "graphes-dp", title: "Arbres, tas, graphes, récursivité et programmation dynamique", badge: "Module 2", desc: "Récursivité, ABR, tas et top-k, BFS/DFS/Dijkstra, tri topologique, mémoïsation et tabulation.", file: "Cours/algo/md/1-arbres-graphes-dp.md" },
-      ],
-    },
-    {
       code: "COMBI",
       name: "Combinatoire & complexité",
       emoji: "🧩",
@@ -355,21 +367,6 @@ window.COURS = {
         { id: "denombrement", title: "Dénombrement avancé — récurrences, fonctions génératrices et symétries", badge: "Module 1", desc: "Récurrences linéaires, Fibonacci/Binet, séries génératrices (monnaie, partitions d'Euler, Catalan), surjections, dérangements, Burnside, Stirling.", file: "Cours/combinatoire-complexite/md/0-denombrement-avance.md" },
         { id: "analyse", title: "Analyse d'algorithmes — asymptotique, récurrences, amorti, bornes inférieures", badge: "Module 2", desc: "O/Ω/Θ rigoureux, sommes, théorème maître, Karatsuba, analyse amortie (agrégat, potentiel), quicksort moyen, borne Ω(n log n) du tri.", file: "Cours/combinatoire-complexite/md/1-analyse-algorithmes.md" },
         { id: "complexite", title: "Complexité calculatoire — P, NP, réductions et limites du calcul", badge: "Module 3", desc: "P, NP et certificats, réductions polynomiales, Cook-Levin et Karp, pseudo-polynomial, approximation, NP-difficulté en ML, problème de l'arrêt et Rice.", file: "Cours/combinatoire-complexite/md/2-complexite-calculatoire.md" },
-      ],
-    },
-    {
-      code: "ALGOAV",
-      name: "Algorithmique avancée",
-      emoji: "🧠",
-      color: "#0ea5e9",
-      desc: "Niveau 3e année : Bellman-Ford, Floyd-Warshall, A*, arbres couvrants, composantes fortes, flots ; glouton prouvé, DP avancée (LCS, Levenshtein, Held-Karp), backtracking et branch and bound ; union-find, Fenwick, tries, LRU, Bloom ; quickselect, reservoir, Count-Min, HyperLogLog, MinHash, KMP — code testé contre force brute.",
-      tags: ["graphes", "flots", "programmation dynamique", "structures de données", "algorithmes probabilistes", "streaming"],
-      aide: "Cours/algo-avancee/md/aide.md",
-      modules: [
-        { id: "graphes", title: "Graphes avancés — poids négatifs, arbres couvrants, CFC et flots", badge: "Module 1", desc: "Bellman-Ford et arbitrage, Floyd-Warshall, A*, Kruskal/Prim, Kosaraju, Edmonds-Karp, flot max = coupe min, couplage biparti.", file: "Cours/algo-avancee/md/0-graphes-avances.md" },
-        { id: "paradigmes", title: "Paradigmes — glouton, DP avancée, backtracking, branch and bound", badge: "Module 2", desc: "Preuve par échange, Huffman, LCS, distance d'édition, sac à dos, TSP de Held-Karp, n reines, séparation-évaluation.", file: "Cours/algo-avancee/md/1-paradigmes.md" },
-        { id: "structures", title: "Structures avancées — union-find, Fenwick, segments, trie, LRU, Bloom", badge: "Module 3", desc: "Requêtes d'intervalles en O(log n), autocomplétion, cache O(1), filtre de Bloom dimensionné, B-arbres.", file: "Cours/algo-avancee/md/2-structures-avancees.md" },
-        { id: "probabiliste", title: "Algorithmes probabilistes, flux et recherche de motifs", badge: "Module 4", desc: "Quickselect, reservoir sampling, Count-Min, HyperLogLog, MinHash, hachage cohérent, KMP et Rabin-Karp.", file: "Cours/algo-avancee/md/3-probabiliste-flux-texte.md" },
       ],
     },
     {

@@ -52,6 +52,9 @@ Un cours peut être écrit en **Markdown pur** et rendu automatiquement, sans co
   `nav.js` (`addManifestToMenu`) ajoute le cours au menu sur toutes les pages. URL : `cours.html?c=CODE[&m=ID]`.
 - Progression stockée sous `cours-<code>-done` (doneMap des modules).
 - Pour ajouter un cours : créer `Cours/<x>/md/*.md` + ajouter l'entrée dans `matieres/cours.js`. Rien d'autre.
+- **Grandes matières vs « Compétences pro »** : un code présent dans `matieres/competences.js` est rangé dans la
+  section « 💼 Compétences pro » de l'accueil et du menu (`skillCodes` dans portal.js, `ensureSkills` dans nav.js) ;
+  sinon c'est une grande matière (« 📚 Matières »). `RUSTFP` et `ALGO` sont des grandes matières.
 - **Priorité au cours codé (auto)** : si une matière codée sur-mesure existe (même `code` ou même dossier
   `matieres/<x>/` qu'une entrée de `SUBJECTS` dans `portal.js`), le Markdown est ignoré et la page codée est
   utilisée partout (`codedPageFor` dans portal.js, filtre équivalent dans nav.js, redirection dans course.js).

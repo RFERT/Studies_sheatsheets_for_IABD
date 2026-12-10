@@ -139,9 +139,27 @@
       ["fp","Prog. fonctionnelle","<code>collect::&lt;Result&lt;Vec&lt;_&gt;,_&gt;&gt;()</code> version async ?","<code>try_join_all</code> : tout ou rien, s'arrête à la première erreur"],
       ["fp","Prog. fonctionnelle","Limiter à 5 requêtes simultanées ?","<code>stream::iter(ids).map(appel).buffered(5)</code> (ordre conservé) ou <code>buffer_unordered(5)</code>"],
       ["fp","Prog. fonctionnelle","<code>scan</code> et <code>fold</code> en Python ?","<code>itertools.accumulate</code> et <code>functools.reduce</code>"],
-      ["fp","Prog. fonctionnelle","Piège de <code>itertools.groupby</code> ?","Il ne regroupe que les éléments <b>consécutifs</b> : trier d'abord par la même clé"]
+      ["fp","Prog. fonctionnelle","Piège de <code>itertools.groupby</code> ?","Il ne regroupe que les éléments <b>consécutifs</b> : trier d'abord par la même clé"],
+      ["fp", "Prog. fonctionnelle", "Les deux lois d'un foncteur ?", "<b>Identité</b> : <code>x.map(|a| a) == x</code> ; <b>composition</b> : <code>x.map(f).map(g) == x.map(|a| g(f(a)))</code>"],
+      ["fp", "Prog. fonctionnelle", "<code>map</code> renvoie un <code>Option&lt;Option&lt;T&gt;&gt;</code> : que fallait-il ?", "<code>and_then</code> (le <i>bind</i> d'une monade) : « map puis aplatir »"],
+      ["fp", "Prog. fonctionnelle", "Applicatif ou monade pour valider un formulaire ?", "<b>Applicatif</b> : validations indépendantes → on peut <b>cumuler</b> toutes les erreurs ; <code>?</code> s'arrête à la première"],
+      ["fp", "Prog. fonctionnelle", "β-réduction ?", "<code>(λx.M) N → M[x := N]</code>, en renommant (α-conversion) pour éviter la <b>capture</b>"],
+      ["fp", "Prog. fonctionnelle", "Ordre normal vs applicatif sur <code>(λx.y) Ω</code> ?", "Normal (paresseux) : <code>y</code> en 1 pas ; applicatif (strict, Rust) : ne termine jamais"],
+      ["fp", "Prog. fonctionnelle", "Curry-Howard : <code>(A, B)</code>, <code>Fn(A) -> B</code>, <code>enum Faux {}</code> ?", "A <b>et</b> B ; A <b>implique</b> B ; la proposition <b>fausse</b>. Un programme typé est une preuve"],
+      ["algo", "Algorithmique", "Les 3 temps d'une preuve par invariant ?", "<b>Initialisation</b>, <b>conservation</b>, <b>terminaison</b> (+ un <b>variant</b> qui décroît pour prouver l'arrêt)"],
+      ["algo", "Algorithmique", "Trier 50 M d'âges (0 à 120) ?", "Tri par <b>comptage</b> en O(n + k) : pas de comparaison, donc pas de borne n log n"],
+      ["algo", "Algorithmique", "Top-k d'un flux de n valeurs ?", "Tas <b>min</b> de taille k : O(n log k) en temps, O(k) en mémoire"],
+      ["algo", "Algorithmique", "Plus courts chemins avec poids négatifs ?", "<b>Bellman-Ford</b> O(nm), détecte les cycles négatifs ; sans cycle (DAG) : relaxation en ordre topologique O(n + m)"],
+      ["algo", "Algorithmique", "Formule du PageRank ?", "PR(v) = (1−d)/n + d·(Σ PR(u)/deg⁺(u) + pendants/n), d = 0,85 ; vecteur propre de valeur 1"],
+      ["algo", "Algorithmique", "Repérer un compte « pont » entre deux groupes ?", "Centralité d'<b>intermédiarité</b> (Brandes, O(nm)), même si son degré est faible"],
+      ["algo", "Algorithmique", "Vecteurs normalisés : euclidien vs cosinus ?", "‖x − q‖² = 2 − 2 cos(x, q) : mêmes plus proches voisins"],
+      ["algo", "Algorithmique", "HNSW : quel réglage pour plus de rappel ?", "Augmenter <code>efSearch</code> (à la requête, sans reconstruire) ; mesurer rappel@k contre la force brute"],
+      ["algo", "Algorithmique", "Coût d'un tri externe ?", "Séquences triées en RAM + fusion k-voies : 2 à 3 passes, O((N/B) log<sub>M/B</sub>(N/B)) blocs"],
+      ["algo", "Algorithmique", "Combiner MapReduce pour une moyenne ?", "Émettre (somme, nombre) : un <b>monoïde</b> commutatif ; la moyenne des moyennes est fausse"],
+      ["algo", "Algorithmique", "2-approximation de la couverture par sommets ?", "Prendre les <b>deux</b> extrémités de chaque arête non couverte : arêtes disjointes ⇒ OPT ≥ leur nombre"],
+      ["algo", "Algorithmique", "Recuit simulé : accepter une dégradation Δ ?", "Avec probabilité e<sup>−Δ/T</sup>, T décroissante ; garder la meilleure solution vue"]
     ];
-    var DECKS = { math:{name:"∑ Maths",color:"#6c8cff"}, python:{name:"🐍 Python",color:"#3b82f6"}, rust:{name:"🦀 Rust",color:"#f74c00"}, fp:{name:"λ Prog. fonctionnelle",color:"#8e5cd9"} };
+    var DECKS = { math:{name:"∑ Maths",color:"#6c8cff"}, python:{name:"🐍 Python",color:"#3b82f6"}, rust:{name:"🦀 Rust",color:"#f74c00"}, fp:{name:"λ Prog. fonctionnelle",color:"#8e5cd9"}, algo:{name:"🧮 Algorithmique",color:"#10b981"} };
 
     var KEY="esgi-flashcards";
     function load(){ try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};} }

@@ -2281,15 +2281,6 @@
 "emoji": "💼",
 "color": "#ff6b81",
 "type": "cours",
-"t": "Algorithmique & structures de données",
-"u": "competences.html#c-algo",
-"k": "Complexité, tris, arbres, graphes, tables de hachage, programmation dynamique : la base des entretiens techniques. Complexité temporelle et spatiale (notation O) Tableaux, listes, piles, files, tables de hachage Tris et recherche dichotomique Arbres, tas et graphes (BFS, DFS, Dijkstra) Récursivité et programmation dynamique"
-},
-{
-"s": "Compétences pro",
-"emoji": "💼",
-"color": "#ff6b81",
-"type": "cours",
 "t": "Tests logiciels & TDD",
 "u": "competences.html#c-test",
 "k": "Tests unitaires et d'intégration, mocks, couverture et développement piloté par les tests. Pourquoi tester : pyramide des tests pytest : assertions, fixtures, paramétrage Mocks, stubs et isolation Couverture de code et ses limites TDD : rouge, vert, refactor"
@@ -2311,15 +2302,6 @@
 "t": "Design patterns",
 "u": "competences.html#c-pattern",
 "k": "Les solutions éprouvées aux problèmes de conception récurrents, avec exemples en Python. Patterns de création : Factory, Builder, Singleton Patterns de structure : Adapter, Decorator, Facade Patterns de comportement : Strategy, Observer, Command Injection de dépendances Anti-patterns à éviter"
-},
-{
-"s": "Compétences pro",
-"emoji": "💼",
-"color": "#ff6b81",
-"type": "cours",
-"t": "Programmation fonctionnelle (Rust)",
-"u": "competences.html#c-rustfp",
-"k": "Penser fonctionnel : fonctions pures, closures, itérateurs paresseux, types algébriques, Option/Result, récursion, monoïdes et parallélisme sans peur. Penser fonctionnel : pureté, immutabilité, tout est expression Fonctions de première classe et closures (Fn, FnMut, FnOnce) Itérateurs paresseux, fold, scan, collect Types algébriques, Option, Result et combinateurs Récursion et structures immuables Traits, monoïdes, newtype et typestate PF et data : rayon, Polars, Spark, projet d'analyse de logs Parseurs par combinateurs avec nom Tests par propriétés avec proptest L'asynchrone vu sous l'angle fonctionnel (futures, streams) Compagnon : la PF en Python Défis : katas et problèmes façon Advent of Code"
 },
 {
 "s": "Compétences pro",

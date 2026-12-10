@@ -1,6 +1,6 @@
 # Index — Programmation fonctionnelle
 
-> λ Programmation fonctionnelle en Rust : closures, itérateurs, types algébriques, récursion, monoïdes, parallélisme, parseurs, tests par propriétés, asynchrone, compagnon Python et défis.
+> λ Programmation fonctionnelle en Rust : closures, itérateurs, types algébriques, récursion, monoïdes, parallélisme, parseurs, tests par propriétés, asynchrone, compagnon Python, défis, foncteurs et monades, λ-calcul et Curry-Howard.
 
 Retour : [[Cours/Index général|Index général des cours]]
 
@@ -18,7 +18,9 @@ Retour : [[Cours/Index général|Index général des cours]]
 - [[Cours/prog-fonctionnelle/md/9-async-fonctionnel|Module 9 — L'asynchrone vu sous l'angle fonctionnel]]
 - [[Cours/prog-fonctionnelle/md/10-pf-python|Module 10 — Compagnon : la programmation fonctionnelle en Python]]
 - [[Cours/prog-fonctionnelle/md/11-defis|Module 11 — Défis : katas et problèmes façon Advent of Code]]
-- [[Cours/prog-fonctionnelle/md/12-examen|Examen final — Programmation fonctionnelle en Rust]]
+- [[Cours/prog-fonctionnelle/md/12-foncteurs-monades|Module 12 — Foncteurs, applicatifs et monades : le motif commun]]
+- [[Cours/prog-fonctionnelle/md/13-lambda-calcul|Module 13 — Aux fondements : λ-calcul, stratégies d'évaluation, typage et Curry-Howard]]
+- [[Cours/prog-fonctionnelle/md/14-examen|Examen final — Programmation fonctionnelle en Rust]]
 
 ## Antisèches et notes annexes
 
