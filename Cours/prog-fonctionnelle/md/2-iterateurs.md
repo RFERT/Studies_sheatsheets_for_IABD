@@ -469,6 +469,28 @@ La tolérance `1e-12` évite de perdre le dernier point à cause des erreurs d'a
 Une version plus robuste calcule `debut + i * pas` à partir d'un compteur entier `i`, sans accumuler les erreurs.
 :::
 
+::: info λ Côté Haskell et OCaml
+En **Haskell**, toutes les listes sont paresseuses : `[1 ..]` est infinie. `foldl` est le `fold` et `scanl` le `scan`. En **OCaml**, les listes sont strictes et le module `Seq` joue le rôle des itérateurs paresseux.
+
+```haskell
+main :: IO ()
+main = do
+  print (take 5 (filter even (map (^ 2) [1 ..])))   -- [4,16,36,64,100] : liste infinie, paresseuse
+  print (foldl (+) 0 [1 .. 10])                     -- 55
+  print (scanl (+) 0 [1, 2, 3])                     -- [0,1,3,6]
+```
+
+```ocaml
+let () =
+  Seq.ints 1                                  (* suite infinie et paresseuse : 1, 2, 3, … *)
+  |> Seq.map (fun x -> x * x)
+  |> Seq.filter (fun x -> x mod 2 = 0)
+  |> Seq.take 5
+  |> Seq.iter (Printf.printf "%d ");
+  print_newline ()                            (* 4 16 36 64 100 *)
+```
+:::
+
 ::: culture Culture & histoire — l'itérateur, un motif qui a voyagé
 - **1975** : le langage **CLU** de **Barbara Liskov** (MIT) introduit les itérateurs comme construction du langage.
   Liskov recevra le prix Turing en 2008.

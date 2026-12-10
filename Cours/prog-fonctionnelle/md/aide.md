@@ -1,6 +1,6 @@
 ---
 title: Antisèche Programmation fonctionnelle en Rust
-subtitle: Closures, itérateurs, Option / Result, types algébriques, récursion, monoïdes et parallélisme : l'essentiel des 7 modules sur une page.
+subtitle: Closures, itérateurs, Option / Result, types algébriques, récursion, monoïdes, parallélisme, parseurs, proptest, async et Python : l'essentiel des 12 modules sur une page.
 domains: DATA, BIG DATA, IA
 tags: Rust, programmation fonctionnelle, closures, Fn, FnMut, FnOnce, itérateurs, fold, collect, Option, Result, match, monoïde, rayon, Polars
 niveau: Révision express
@@ -171,6 +171,84 @@ Closure rayon : `Fn + Send + Sync` → course aux données = erreur de compilati
 | `fold` par clé | `group_by().agg()` | `groupBy().agg()` |
 
 → [Module 6](cours.html?c=RUSTFP&m=fp-data)
+
+## Parseurs (nom 8)
+
+Un parseur est une fonction `&str → Result<(reste, valeur), erreur>` ; on les **combine**.
+
+```rust
+use nom::{IResult, Parser, Finish};
+use nom::character::complete::{char, u32 as entier};
+use nom::combinator::all_consuming;
+fn heure(i: &str) -> IResult<&str, (u32, u32)> {
+    (entier, char(':'), entier)            // tuple = séquence
+        .map(|(h, _, m)| (h, m))
+        .parse(i)
+}
+// all_consuming(heure).parse("12:30").finish()
+```
+
+`alt((a, b))` choix · `delimited(a, p, b)` entourer · `separated_list0(sep, p)` liste ·
+`fold_many0(p, || init, f)` répétition **associative à gauche** · `map_res` / `verify` valider.
+→ [Module 7](cours.html?c=RUSTFP&m=parseurs-nom)
+
+## Tests par propriétés (proptest)
+
+```rust
+proptest! {
+    #[test]
+    fn idempotent(v in prop::collection::vec(any::<i32>(), 0..100)) {
+        prop_assert_eq!(trier(trier(v.clone())), trier(v));
+    }
+}
+```
+
+| Famille | Exemple |
+|---|---|
+| aller-retour | `parser(formater(x)) == x` |
+| invariant | trié, même longueur |
+| oracle | version lente évidente == version rapide |
+| lois | monoïde : associativité, neutre |
+
+256 cas par défaut, contre-exemple **réduit** (*shrinking*). Le test ne vaut que par son **générateur**. `f64` : pas associatif.
+→ [Module 8](cours.html?c=RUSTFP&m=tests-proprietes)
+
+## Asynchrone
+
+Une `Future` est **paresseuse** : rien ne s'exécute avant `.await` (ou `tokio::spawn`).
+
+| Itérateurs | Futures / streams |
+|---|---|
+| `collect::<Vec<_>>()` | `join_all(it)` |
+| `collect::<Result<Vec<_>,_>>()` | `try_join_all(it)` |
+| itérateur | `Stream` + `StreamExt` |
+| — | `.buffered(n)` : concurrence bornée, ordre conservé |
+
+`timeout(durée, fut).await` → `Result`. async = attentes d'I/O ; **rayon** = calcul CPU. Closures `async |x| …` (Rust 1.85).
+→ [Module 9](cours.html?c=RUSTFP&m=async-fonctionnel)
+
+## PF en Python
+
+| Rust | Python |
+|---|---|
+| `map` / `filter` paresseux | générateur `(f(x) for x in it if p(x))` |
+| `fold` | `functools.reduce(f, it, init)` |
+| `scan` | `itertools.accumulate` |
+| `slice.chunk_by` | `itertools.groupby` (consécutifs !) |
+| `take` | `itertools.islice` |
+| struct immuable | `@dataclass(frozen=True)` |
+| `match` | `match` (3.10+) |
+
+Pièges : générateur épuisé après un passage, closure en boucle (liaison **tardive**), argument par défaut mutable.
+→ [Module 10](cours.html?c=RUSTFP&m=pf-python)
+
+## Réflexes « défis »
+
+1. Parser l'entrée en **types** (`enum`, struct) avant toute logique.
+2. Écrire l'état comme une valeur et une transition **pure** `etat → etat`, puis `fold` / `scan`.
+3. Partie 2 = souvent la même chaîne avec un autre `fold` ou une autre clé.
+4. Valider sur l'exemple de l'énoncé avec un `assert_eq!`.
+→ [Module 11](cours.html?c=RUSTFP&m=defis) · [Examen](cours.html?c=RUSTFP&m=examen)
 
 ## Pièges fréquents
 

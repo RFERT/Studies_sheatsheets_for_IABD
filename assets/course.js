@@ -282,7 +282,9 @@
     bash: "if then else elif fi for while do done case esac function in return export local echo cd",
     sql: "select from where group by order having join left right inner outer on as insert update delete into values create table drop alter index distinct limit union and or not null",
     js: "var let const function return if else for while do switch case break continue new this typeof instanceof class extends super import export default await async yield true false null undefined",
-    c: "auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while bool true false NULL size_t FILE EOF"
+    c: "auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while bool true false NULL size_t FILE EOF",
+    haskell: "module import qualified as hiding where let in do if then else case of data type newtype class instance deriving return otherwise",
+    ocaml: "let rec in and fun function match with when type of if then else begin end module open struct sig val mutable not true false"
   };
   function escHtml(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function highlightCode(host) {
@@ -290,17 +292,22 @@
       var lang = (pre.getAttribute("data-lang") || "").toLowerCase();
       var map = { js: "js", javascript: "js", ts: "js", typescript: "js", py: "python", python: "python",
         rust: "rust", rs: "rust", bash: "bash", sh: "bash", shell: "bash", console: "bash", toml: null, sql: "sql",
-        c: "c", h: "c", json: "js", jsonc: "js", powershell: "bash", ps1: "bash", pwsh: "bash" };
+        c: "c", h: "c", json: "js", jsonc: "js", powershell: "bash", ps1: "bash", pwsh: "bash",
+        haskell: "haskell", hs: "haskell", ocaml: "ocaml", ml: "ocaml" };
       if (!(lang in map)) return;
       var key = map[lang];
       if (!key) return;
       var code = pre.querySelector("code");
       if (!code || code.querySelector("span")) return;
       var comment = (key === "python" || key === "bash") ? "#[^\\n]*"
-        : (key === "sql" ? "--[^\\n]*" : "\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/");
+        : (key === "sql" || key === "haskell") ? "--[^\\n]*"
+        : key === "ocaml" ? "\\(\\*[\\s\\S]*?\\*\\)"
+        : "\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/";
       var kw = KEYWORDS[key].split(" ").join("|");
+      // En Haskell / OCaml, l'apostrophe sert aussi dans les noms (x', 'a) : seul un caractère isolé est un littéral
+      var charLit = (key === "haskell" || key === "ocaml") ? "'(?:[^'\\\\\\n]|\\\\.)'" : "'(?:[^'\\\\]|\\\\.)*'";
       var parts = [
-        '"(?:[^"\\\\]|\\\\.)*"', "'(?:[^'\\\\]|\\\\.)*'",   // 1 chaînes
+        '"(?:[^"\\\\]|\\\\.)*"', charLit,                    // 1 chaînes
         comment,                                              // 2 commentaires
         (key === "c" ? "#\\s*[a-z]+\\b|" : "") + "\\b(?:" + kw + ")\\b", // 3 mots-clés (+ directives C)
         "\\b\\d[\\d_.]*\\b",                                 // 4 nombres

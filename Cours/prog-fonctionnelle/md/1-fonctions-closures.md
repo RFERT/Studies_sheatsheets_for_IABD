@@ -379,6 +379,30 @@ Pour chaque closure, donne le trait le plus précis (`Fn`, `FnMut` ou `FnOnce`) 
 Vérifie avec le widget de la section 2 et souviens-toi : `move` = comment on capture, le corps = quel trait.
 :::
 
+::: info λ Côté Haskell et OCaml
+Les deux langages **curryfient** toutes les fonctions : `ajoute 3` est déjà une fonction, sans closure à écrire. Haskell compose avec l'opérateur `.` (\( f \circ g \)).
+
+```haskell
+ajoute :: Int -> Int -> Int
+ajoute a b = a + b
+
+main :: IO ()
+main = do
+  let plusTrois = ajoute 3          -- application partielle : aucune closure à écrire
+  print (plusTrois 10)              -- 13
+  print (map (* 2) [1, 2, 3])       -- [2,4,6] : section d'opérateur
+  print ((show . (+ 1)) 41)         -- "42" : composition avec l'opérateur (.)
+```
+
+```ocaml
+let ajoute a b = a + b                       (* curryfiée automatiquement *)
+let plus_trois = ajoute 3                    (* application partielle *)
+let composer f g x = g (f x)
+
+let () = Printf.printf "%d %d\n" (plus_trois 10) (composer (fun x -> x + 1) (fun x -> x * 10) 4)   (* 13 50 *)
+```
+:::
+
 ::: culture Culture & histoire — d'où viennent les closures ?
 - **1964** : **Peter Landin** utilise le terme *closure* pour désigner une expression lambda « fermée » par son
   environnement, dans sa machine abstraite SECD qui évalue des expressions fonctionnelles.

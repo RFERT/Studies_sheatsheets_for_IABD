@@ -1,11 +1,11 @@
 ---
 title: Examen final — Programmation fonctionnelle en Rust
-subtitle: 16 questions et 3 exercices de synthèse sur l'ensemble du cours, avec un diagnostic pour savoir quoi réviser.
+subtitle: 22 questions et 3 exercices de synthèse sur l'ensemble du cours, avec un diagnostic pour savoir quoi réviser.
 domains: DATA, BIG DATA, IA
-tags: examen, révision, closures, itérateurs, Option, Result, types algébriques, récursion, monoïde, rayon, Polars
+tags: examen, révision, closures, itérateurs, Option, Result, types algébriques, récursion, monoïde, rayon, Polars, nom, proptest, async, Python
 niveau: Avancé
-duree: 60 min
-objectifs: Vérifier la maîtrise de l'ensemble du cours : pureté, closures et traits `Fn`, paresse des itérateurs, `fold` / `reduce` / `scan` / `collect`, `Option` / `Result` et `?`, types algébriques et pattern matching, récursion, monoïdes et parallélisme. Objectif : **au moins 12/16** avant de passer à la suite.
+duree: 75 min
+objectifs: Vérifier la maîtrise de l'ensemble du cours : pureté, closures et traits `Fn`, paresse des itérateurs, `fold` / `reduce` / `scan` / `collect`, `Option` / `Result` et `?`, types algébriques et pattern matching, récursion, monoïdes et parallélisme, parseurs, tests par propriétés, asynchrone et PF en Python. Objectif : **au moins 16/22** avant de passer à la suite.
 ---
 
 ## Mode d'emploi
@@ -159,6 +159,60 @@ Que vaut `[1, 2, 3].iter().scan(0, |s, &x| { *s += x; Some(*s) }).collect::<Vec<
 > `scan` est un `fold` qui **émet** l'état après chaque élément : sommes cumulées 1, 1 + 2 = 3, 3 + 3 = 6. `fold` n'aurait renvoyé que le dernier état, 6 (module 2).
 :::
 
+::: quiz Question 17
+Avec les combinateurs maison du module 7, que renvoie `paire(nombre, caractere(':'))("12:30")` ?
+- [ ] `Ok(("", (12, 30)))`
+- [x] `Ok(("30", (12, ':')))`
+- [ ] `Err(...)`, car il reste du texte
+- [ ] `Ok((":30", 12))`
+> `nombre` lit `12`, puis `caractere(':')` lit `:` ; la paire renvoie les deux valeurs `(12, ':')` et le **reste** non consommé `"30"`. Un parseur ne se soucie pas de la suite : c'est le rôle de `all_consuming` (module 7).
+:::
+
+::: quiz Question 18
+Pourquoi le parseur d'expressions utilise-t-il `fold_many0` pour la règle `expr = terme (("+" | "-") terme)*` ?
+- [ ] Pour aller plus vite
+- [x] Pour obtenir l'associativité à gauche : `10 - 2 - 3` doit valoir `(10 - 2) - 3 = 5`
+- [ ] Parce que nom n'a pas de récursion
+- [ ] Pour gérer les parenthèses
+> `fold_many0` replie les opérations de gauche à droite à partir du premier terme, comme le `fold` des itérateurs. Une règle récursive `terme "-" expr` regrouperait à droite et donnerait `10 - (2 - 3) = 11` (module 7).
+:::
+
+::: quiz Question 19
+Une propriété proptest passe 256 fois, pourtant un bug existe sur les longues plages de caractères identiques. Cause la plus probable ?
+- [ ] proptest ne teste pas les chaînes
+- [x] Le générateur produit très rarement ce cas (des lettres aléatoires forment rarement dix fois la même lettre d'affilée)
+- [ ] 256 essais suffisent toujours
+- [ ] Le *shrinking* a masqué le bug
+> Un test par propriétés ne vaut que par son générateur. Il faut une stratégie qui fabrique les cas intéressants (ici des plages), ou une propriété plus stricte (module 8).
+:::
+
+::: quiz Question 20
+Trois futures qui attendent chacune 100 ms sont passées à `join_all`. Durée totale approximative ?
+- [x] ~100 ms
+- [ ] ~300 ms
+- [ ] 0 ms, car rien n'est attendu
+- [ ] Impossible à dire sans threads
+> Les trois attentes se chevauchent : c'est de la concurrence, même sur un seul thread. En séquentiel (`.await` l'une après l'autre), ce serait ~300 ms (module 9).
+:::
+
+::: quiz Question 21
+`let f = calcul_async(); println!("A");` — que s'est-il passé quand `A` s'affiche ?
+- [ ] `calcul_async` a fini son travail
+- [ ] `calcul_async` tourne en arrière-plan
+- [x] Rien : la future a été créée mais son corps ne s'exécutera qu'à `f.await`
+- [ ] Une erreur de compilation : il faut `.await` immédiatement
+> En Rust, les futures sont paresseuses, comme les itérateurs. Le compilateur avertit seulement si la future n'est jamais attendue. Pour la lancer en arrière-plan, il faudrait `tokio::spawn` (module 9).
+:::
+
+::: quiz Question 22
+En Python, que renvoie `[k for k, _ in groupby([1, 1, 2, 1])]` ?
+- [ ] `[1, 2]`
+- [x] `[1, 2, 1]`
+- [ ] `{1: 3, 2: 1}`
+- [ ] Une erreur, car la liste n'est pas triée
+> `itertools.groupby` regroupe seulement les éléments **consécutifs** : `1, 1`, puis `2`, puis `1`. Pour un vrai regroupement, trier d'abord ou utiliser `Counter` (module 10).
+:::
+
 ## Partie 2 — Exercices de synthèse
 
 ::: exo Exercice A — Du style impératif au style fonctionnel
@@ -293,6 +347,10 @@ indispensable : la closure renvoyée doit posséder le `Vec` de fonctions.
 | 10 | récursion, pile, appels terminaux | [Module 4 — Récursion](cours.html?c=RUSTFP&m=recursion-immutabilite) |
 | 11, exercice A | monoïdes, agrégations fusionnables | [Module 5 — Traits et abstractions](cours.html?c=RUSTFP&m=traits-abstractions) |
 | 12, 13 | rayon, Polars, paresse à grande échelle | [Module 6 — PF et data](cours.html?c=RUSTFP&m=fp-data) |
+| 17, 18 | parseurs, combinateurs, nom | [Module 7 — Parseurs](cours.html?c=RUSTFP&m=parseurs-nom) |
+| 19 | tests par propriétés, générateurs | [Module 8 — proptest](cours.html?c=RUSTFP&m=tests-proprietes) |
+| 20, 21 | futures paresseuses, concurrence | [Module 9 — Asynchrone](cours.html?c=RUSTFP&m=async-fonctionnel) |
+| 22 | itertools, générateurs Python | [Module 10 — PF en Python](cours.html?c=RUSTFP&m=pf-python) |
 
 ::: tip Et ensuite ?
 - Pratiquer : les puzzles d'[Advent of Code](https://adventofcode.com/) se résolvent très bien avec des chaînes
@@ -306,5 +364,5 @@ indispensable : la closure renvoyée doit posséder le `Vec` de fonctions.
 ## 🔗 Voir aussi
 
 - **Matière** : [[Cours/prog-fonctionnelle/Index Programmation fonctionnelle|Index Programmation fonctionnelle]] · [[Cours/Index général|Index général]]
-- **Précédent** : [[Cours/prog-fonctionnelle/md/6-fp-data|Module 6 — La programmation fonctionnelle au service de la data]]
+- **Précédent** : [[Cours/prog-fonctionnelle/md/11-defis|Module 11 — Défis : katas et problèmes façon Advent of Code]]
 - **Antisèche** : [[Cours/prog-fonctionnelle/md/aide|Antisèche Programmation fonctionnelle]]

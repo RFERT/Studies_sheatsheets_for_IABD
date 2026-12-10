@@ -504,6 +504,38 @@ La profondeur de récursion vaut n, et n reste petit puisque le résultat a \( 2
 est ici parfaitement raisonnable.
 :::
 
+::: info λ Côté Haskell et OCaml
+Dans ces langages, les listes sont des listes chaînées immuables et la récursion est le mode d'itération naturel. **OCaml garantit** l'optimisation des appels terminaux : la version à accumulateur traite un million d'éléments sans souci de pile, ce que Rust ne promet pas. Pas besoin de `Box` en Haskell : le ramasse-miettes gère les types récursifs.
+
+```haskell
+data Arbre = Feuille | Noeud Arbre Int Arbre
+
+inserer :: Int -> Arbre -> Arbre
+inserer x Feuille = Noeud Feuille x Feuille
+inserer x n@(Noeud g v d)
+  | x < v = Noeud (inserer x g) v d
+  | x > v = Noeud g v (inserer x d)
+  | otherwise = n
+
+enListe :: Arbre -> [Int]
+enListe Feuille = []
+enListe (Noeud g v d) = enListe g ++ [v] ++ enListe d
+
+main :: IO ()
+main = print (enListe (foldr inserer Feuille [45, 80, 60, 40, 20, 70, 30, 50]))
+-- [20,30,40,45,50,60,70,80]
+```
+
+```ocaml
+(* OCaml GARANTIT l'optimisation des appels terminaux : pas de débordement de pile *)
+let rec somme_acc acc = function
+  | [] -> acc
+  | x :: reste -> somme_acc (acc + x) reste
+
+let () = Printf.printf "%d\n" (somme_acc 0 (List.init 1_000_000 (fun i -> i + 1)))   (* 500000500000 *)
+```
+:::
+
 ::: culture Culture & histoire — récursion et données persistantes
 - **1960** : l'article de **McCarthy** sur Lisp s'intitule *Recursive Functions of Symbolic Expressions and Their
   Computation by Machine* : la récursion est au cœur de la PF dès l'origine.

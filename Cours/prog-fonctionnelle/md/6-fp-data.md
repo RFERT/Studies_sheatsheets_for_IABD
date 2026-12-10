@@ -430,6 +430,18 @@ seul `fold` dont l'accumulateur est le rapport ; le tri `then(a.0.cmp(b.0))` ren
 | Ingénieur performance / outils data | outils comme Polars, `ruff`, `uv` (écrits en Rust) : itérateurs et parallélisme sans peur |
 :::
 
+::: info λ Côté Haskell
+Le *word count* de MapReduce tient en une ligne : `fromListWith (+)` est un `reduceByKey`. Spark lui-même est écrit en **Scala**, un langage fonctionnel ; `rdd.map(f).reduceByKey(_ + _)` se lit comme ce code.
+
+```haskell
+import qualified Data.Map.Strict as M
+
+main :: IO ()
+main = print (M.toList (M.fromListWith (+) [(m, 1 :: Int) | m <- words "le chat le chien le chat"]))
+-- [("chat",2),("chien",1),("le",3)]
+```
+:::
+
 ::: culture Culture & histoire — de Lisp aux clusters
 - **2004** : **Jeffrey Dean** et **Sanjay Ghemawat** (Google) publient *MapReduce: Simplified Data Processing on
   Large Clusters*, explicitement inspiré de `map` et `reduce` des langages fonctionnels. **Hadoop** en est la
@@ -465,6 +477,6 @@ seul `fold` dont l'accumulateur est le rapport ; le tri `then(a.0.cmp(b.0))` ren
 
 - **Matière** : [[Cours/prog-fonctionnelle/Index Programmation fonctionnelle|Index Programmation fonctionnelle]] · [[Cours/Index général|Index général]]
 - **Précédent** : [[Cours/prog-fonctionnelle/md/5-traits-abstractions|Module 5 — Traits et abstractions fonctionnelles]]
-- **Suivant** : [[Cours/prog-fonctionnelle/md/7-examen|Examen final — Programmation fonctionnelle en Rust]]
+- **Suivant** : [[Cours/prog-fonctionnelle/md/7-parseurs-nom|Module 7 — Parseurs par combinateurs (avec nom)]]
 - **Antisèche** : [[Cours/prog-fonctionnelle/md/aide|Antisèche Programmation fonctionnelle]]
 - **Big Data et concurrence** : [[Cours/big-data/md/1-hadoop-mapreduce|Hadoop — HDFS, MapReduce et YARN]] · [[Cours/big-data/md/2-spark|Apache Spark et PySpark]] · [[Cours/rust/md/17-m15-concurrence-threads-et-channels|Module 15 — Concurrence : threads & channels]]

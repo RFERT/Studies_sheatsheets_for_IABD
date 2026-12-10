@@ -2319,7 +2319,7 @@
 "type": "cours",
 "t": "Programmation fonctionnelle (Rust)",
 "u": "competences.html#c-rustfp",
-"k": "Penser fonctionnel : fonctions pures, closures, itérateurs paresseux, types algébriques, Option/Result, récursion, monoïdes et parallélisme sans peur. Penser fonctionnel : pureté, immutabilité, tout est expression Fonctions de première classe et closures (Fn, FnMut, FnOnce) Itérateurs paresseux, fold, scan, collect Types algébriques, Option, Result et combinateurs Récursion et structures immuables Traits, monoïdes, newtype et typestate PF et data : rayon, Polars, Spark, projet d'analyse de logs"
+"k": "Penser fonctionnel : fonctions pures, closures, itérateurs paresseux, types algébriques, Option/Result, récursion, monoïdes et parallélisme sans peur. Penser fonctionnel : pureté, immutabilité, tout est expression Fonctions de première classe et closures (Fn, FnMut, FnOnce) Itérateurs paresseux, fold, scan, collect Types algébriques, Option, Result et combinateurs Récursion et structures immuables Traits, monoïdes, newtype et typestate PF et data : rayon, Polars, Spark, projet d'analyse de logs Parseurs par combinateurs avec nom Tests par propriétés avec proptest L'asynchrone vu sous l'angle fonctionnel (futures, streams) Compagnon : la PF en Python Défis : katas et problèmes façon Advent of Code"
 },
 {
 "s": "Compétences pro",

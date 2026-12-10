@@ -522,6 +522,43 @@ Chaque étape fait une chose et se lit de haut en bas, sans indentation croissan
 combinateurs sur les `match` imbriqués.
 :::
 
+::: info λ Côté Haskell et OCaml
+Les types somme viennent de là : `data` en Haskell, `type … = … | …` en OCaml. `Maybe` / `option` sont l'`Option` de Rust, et l'opérateur `>>=` de Haskell (*bind*) est exactement `and_then`.
+
+```haskell
+data Forme = Cercle Double | Rectangle Double Double
+
+aire :: Forme -> Double
+aire (Cercle r) = pi * r * r
+aire (Rectangle l h) = l * h
+
+moitieSiPair :: Int -> Maybe Int
+moitieSiPair n = if even n then Just (n `div` 2) else Nothing
+
+main :: IO ()
+main = do
+  print (map aire [Rectangle 3 4, Cercle 1])          -- [12.0,3.141592653589793]
+  print (Just 8 >>= moitieSiPair >>= moitieSiPair)    -- Just 2 : (>>=) est le and_then
+  print (Just 6 >>= moitieSiPair >>= moitieSiPair)    -- Nothing
+```
+
+```ocaml
+type forme = Cercle of float | Rectangle of float * float
+
+let aire = function
+  | Cercle r -> Float.pi *. r *. r
+  | Rectangle (l, h) -> l *. h
+
+let moitie_si_pair n = if n mod 2 = 0 then Some (n / 2) else None
+
+let () =
+  Printf.printf "%.1f\n" (aire (Rectangle (3., 4.)));                    (* 12.0 *)
+  match Option.bind (Option.bind (Some 8) moitie_si_pair) moitie_si_pair with
+  | Some v -> Printf.printf "Some %d\n" v                                (* Some 2 *)
+  | None -> print_endline "None"
+```
+:::
+
 ::: culture Culture & histoire — la fin du null
 - **1965** : **Tony Hoare** introduit la **référence nulle** dans ALGOL W, « parce que c'était si facile à
   implémenter ». En 2009, il la qualifie d'« **erreur à un milliard de dollars** » à cause des innombrables

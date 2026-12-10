@@ -372,6 +372,30 @@ programme : c'est le motif « noyau fonctionnel, coquille impérative » (*funct
 Note : les `f64` n'implémentent pas `Ord` (à cause de `NaN`), d'où `fold` avec `f64::min` au lieu de `.min()`.
 :::
 
+::: info λ Côté Haskell et OCaml
+En **Haskell**, la pureté est **vérifiée par le type** : une fonction qui affiche doit renvoyer `IO …`. En **OCaml**, comme en Rust, rien ne l'impose, mais les `let` sont immuables et l'opérateur `|>` enchaîne les transformations.
+
+```haskell
+carre :: Int -> Int          -- pure : le type ne mentionne aucun effet
+carre x = x * x
+
+saluer :: String -> IO ()    -- effet : visible dans le type IO
+saluer nom = putStrLn ("Bonjour " ++ nom)
+
+main :: IO ()
+main = do
+  print (carre 4)            -- 16
+  saluer "Ada"               -- Bonjour Ada
+```
+
+```ocaml
+let somme_carres_pairs v =
+  v |> List.filter (fun x -> x mod 2 = 0) |> List.map (fun x -> x * x) |> List.fold_left ( + ) 0
+
+let () = Printf.printf "%d\n" (somme_carres_pairs [1; 2; 3; 4; 5; 6])   (* 56 *)
+```
+:::
+
 ::: culture Culture & histoire — des lambdas aux itérateurs Rust
 - **Années 1930** : **Alonzo Church** invente le **λ-calcul**, un modèle du calcul fondé uniquement sur les
   fonctions. C'est l'ancêtre théorique de toute la PF (et l'origine du mot « lambda » pour une fonction anonyme).

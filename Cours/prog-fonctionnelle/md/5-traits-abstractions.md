@@ -422,6 +422,21 @@ Cette version trie tout : \( O(n \log n) \). Pour un très gros flux, on gardera
 en \( O(n \log k) \) et mémoire \( O(k) \). L'interface reste identique : c'est l'avantage d'une abstraction.
 :::
 
+::: info λ Côté Haskell
+Haskell nomme ce que Rust ne peut pas exprimer : la *type class* `Monoid` (`mconcat`, `foldMap`) et `Functor` (`fmap`), valable pour **toutes** les « boîtes » grâce aux types d'ordre supérieur. `Sum` et `Max` sont des *newtypes* qui choisissent le monoïde.
+
+```haskell
+import Data.Semigroup (Max (..), Sum (..))
+
+main :: IO ()
+main = do
+  print (mconcat ["map", "reduce"])               -- "mapreduce" : le monoïde des chaînes
+  print (getSum (foldMap Sum [1 .. 10]))          -- 55
+  print (getMax (foldMap Max [3, 9, 2 :: Int]))   -- 9
+  print (fmap (+ 1) (Just 2), fmap (+ 1) [1, 2, 3])   -- (Just 3,[2,3,4]) : UN fmap pour toutes les boîtes
+```
+:::
+
 ::: culture Culture & histoire — classes de types, monades et monoïdes
 - **1989** : **Philip Wadler** et **Stephen Blott** inventent les **type classes** (*How to make ad-hoc
   polymorphism less ad hoc*), adoptées par Haskell. Les traits de Rust en sont les héritiers directs.

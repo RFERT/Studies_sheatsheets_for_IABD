@@ -239,7 +239,7 @@ window.COURS = {
       name: "Programmation fonctionnelle (Rust)",
       emoji: "λ",
       color: "#8e5cd9",
-      desc: "Penser fonctionnel avec Rust : closures et traits Fn, itérateurs paresseux, types algébriques, Option/Result, récursion, monoïdes, parallélisme avec rayon et lien avec Polars et Spark. 4 schémas interactifs, code vérifié.",
+      desc: "Penser fonctionnel avec Rust : closures, itérateurs paresseux, types algébriques, Option/Result, récursion, monoïdes, rayon, parseurs nom, tests par propriétés, asynchrone, compagnon Python, défis façon Advent of Code. Comparaisons Haskell/OCaml, 4 schémas interactifs, code vérifié.",
       tags: ["Closures", "Itérateurs", "Option/Result", "rayon"],
       aide: "Cours/prog-fonctionnelle/md/aide.md",
       modules: [
@@ -250,7 +250,12 @@ window.COURS = {
         { id: "recursion-immutabilite", title: "Récursion et structures de données immuables", badge: "Module 4", desc: "Récursion et pile, Box et types récursifs, arbre d'expressions, repli d'arbre, partage avec Rc, Cow.", file: "Cours/prog-fonctionnelle/md/4-recursion-immutabilite.md" },
         { id: "traits-abstractions", title: "Traits et abstractions fonctionnelles", badge: "Module 5", desc: "Type classes, monoïdes et agrégations parallèles, traits d'extension, FromIterator, newtype et typestate.", file: "Cours/prog-fonctionnelle/md/5-traits-abstractions.md" },
         { id: "fp-data", title: "La programmation fonctionnelle au service de la data", badge: "Module 6", desc: "rayon sans courses aux données, pipeline ETL, Polars et Spark comme moteurs fonctionnels, projet logs.", file: "Cours/prog-fonctionnelle/md/6-fp-data.md" },
-        { id: "examen", title: "Examen final", badge: "★ Examen final", desc: "16 questions et 3 exercices de synthèse, avec diagnostic des notions à revoir.", file: "Cours/prog-fonctionnelle/md/7-examen.md" }
+        { id: "parseurs-nom", title: "Parseurs par combinateurs (avec nom)", badge: "Module 7", desc: "Un parseur est une fonction : combinateurs maison, puis nom 8 pour les dates, les logs et les expressions arithmétiques.", file: "Cours/prog-fonctionnelle/md/7-parseurs-nom.md" },
+        { id: "tests-proprietes", title: "Tester par propriétés (proptest)", badge: "Module 8", desc: "Allers-retours, invariants, oracles, lois d'un monoïde ; générateurs, shrinking et le cas des f64.", file: "Cours/prog-fonctionnelle/md/8-tests-proprietes.md" },
+        { id: "async-fonctionnel", title: "L'asynchrone vu sous l'angle fonctionnel", badge: "Module 9", desc: "Futures paresseuses, join_all et try_join_all, streams comme itérateurs asynchrones, concurrence bornée, closures async.", file: "Cours/prog-fonctionnelle/md/9-async-fonctionnel.md" },
+        { id: "pf-python", title: "Compagnon : la programmation fonctionnelle en Python", badge: "Module 10", desc: "Générateurs, itertools, functools, immutabilité, match, pièges propres à Python, chaînage Pandas.", file: "Cours/prog-fonctionnelle/md/10-pf-python.md" },
+        { id: "defis", title: "Défis : katas et problèmes façon Advent of Code", badge: "Module 11", desc: "10 katas courts et 4 problèmes en deux parties, avec données, réponses et solutions commentées.", file: "Cours/prog-fonctionnelle/md/11-defis.md" },
+        { id: "examen", title: "Examen final", badge: "★ Examen final", desc: "22 questions et 3 exercices de synthèse, avec diagnostic des notions à revoir.", file: "Cours/prog-fonctionnelle/md/12-examen.md" }
       ]
     },
     // ---------- Catalogue « Compétences info » (codes identiques à matieres/competences.js) ----------

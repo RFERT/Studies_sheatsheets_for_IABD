@@ -131,7 +131,15 @@
       ["fp","Prog. fonctionnelle","<code>map</code> ou <code>and_then</code> sur une <code>Option</code> ?","<code>and_then</code> si la closure renvoie <b>déjà</b> une <code>Option</code> (sinon <code>Option&lt;Option&lt;T&gt;&gt;</code>)"],
       ["fp","Prog. fonctionnelle","Cardinalité de <code>Option&lt;(bool, bool)&gt;</code> ?","1 + 2 × 2 = <b>5</b> (somme de produit)"],
       ["fp","Prog. fonctionnelle","Monoïde ?","Opération <b>associative</b> + élément <b>neutre</b> → agréger par morceaux en parallèle puis fusionner"],
-      ["fp","Prog. fonctionnelle","Pourquoi <code>par_iter().for_each(|x| total += x)</code> ne compile pas ?","rayon exige <code>Fn + Send + Sync</code> : une course aux données est refusée (E0596). Utiliser <code>sum</code> / <code>reduce</code>"]
+      ["fp","Prog. fonctionnelle","Pourquoi <code>par_iter().for_each(|x| total += x)</code> ne compile pas ?","rayon exige <code>Fn + Send + Sync</code> : une course aux données est refusée (E0596). Utiliser <code>sum</code> / <code>reduce</code>"],
+      ["fp","Prog. fonctionnelle","Qu'est-ce qu'un parseur, en PF ?","Une <b>fonction</b> <code>entrée → Result&lt;(reste, valeur), erreur&gt;</code> ; on les assemble avec des combinateurs (<code>alt</code>, <code>delimited</code>, <code>fold_many0</code>)"],
+      ["fp","Prog. fonctionnelle","Pourquoi <code>fold_many0</code> dans <code>expr = terme ((+|-) terme)*</code> ?","Pour l'<b>associativité à gauche</b> : <code>10 - 2 - 3 = (10 - 2) - 3 = 5</code>"],
+      ["fp","Prog. fonctionnelle","Test par propriétés ?","Énoncer une loi vraie pour <b>toute</b> entrée (aller-retour, invariant, oracle, lois) ; proptest génère 256 cas et <b>réduit</b> le contre-exemple"],
+      ["fp","Prog. fonctionnelle","Une <code>Future</code> Rust s'exécute quand ?","Seulement quand on l'attend (<code>.await</code>) ou qu'on la confie à l'exécuteur (<code>tokio::spawn</code>) : elle est <b>paresseuse</b>"],
+      ["fp","Prog. fonctionnelle","<code>collect::&lt;Result&lt;Vec&lt;_&gt;,_&gt;&gt;()</code> version async ?","<code>try_join_all</code> : tout ou rien, s'arrête à la première erreur"],
+      ["fp","Prog. fonctionnelle","Limiter à 5 requêtes simultanées ?","<code>stream::iter(ids).map(appel).buffered(5)</code> (ordre conservé) ou <code>buffer_unordered(5)</code>"],
+      ["fp","Prog. fonctionnelle","<code>scan</code> et <code>fold</code> en Python ?","<code>itertools.accumulate</code> et <code>functools.reduce</code>"],
+      ["fp","Prog. fonctionnelle","Piège de <code>itertools.groupby</code> ?","Il ne regroupe que les éléments <b>consécutifs</b> : trier d'abord par la même clé"]
     ];
     var DECKS = { math:{name:"∑ Maths",color:"#6c8cff"}, python:{name:"🐍 Python",color:"#3b82f6"}, rust:{name:"🦀 Rust",color:"#f74c00"}, fp:{name:"λ Prog. fonctionnelle",color:"#8e5cd9"} };
 
