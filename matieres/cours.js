@@ -576,6 +576,30 @@ window.COURS = {
         { id: "scripts-taches-wsl", title: "Scripts, fonctions, erreurs, tâches planifiées, services et WSL", badge: "Module 2", desc: "Stratégie d'exécution, CmdletBinding et ShouldProcess, -ErrorAction Stop, $LASTEXITCODE, modules, Pester, Register-ScheduledTask, Get-WinEvent, WSL2.", file: "Cours/powershell/md/1-scripts-taches-wsl.md" },
       ],
     },
+    {
+      code: "CLEAN",
+      name: "Clean code, refactoring & SOLID",
+      emoji: "🧼",
+      color: "#10b981",
+      desc: "Nommage, fonctions à un seul niveau d'abstraction, clauses de garde, commentaires utiles, code smells et refactorings sous tests de caractérisation, du notebook au module ; SOLID, DRY/KISS/YAGNI, exceptions métier, EAFP vs LBYL, ruff, mypy, pre-commit, clippy.",
+      tags: ["clean code", "refactoring", "SOLID", "ruff", "pre-commit", "qualité"],
+      modules: [
+        { id: "nommage-refactoring", title: "Nommage, fonctions, code smells et refactoring", badge: "Module 1", desc: "Noms qui révèlent l'intention, E/S séparées du calcul, clauses de garde, smells classiques, tests de caractérisation, notebooks.", file: "Cours/clean-code/md/0-nommage-fonctions-refactoring.md" },
+        { id: "solid-outils", title: "SOLID, gestion des erreurs, linters et formatters", badge: "Module 2", desc: "Les cinq principes en Python, règle de trois, hiérarchie d'exceptions métier, from e, ruff check/format, mypy, .pre-commit-config.yaml.", file: "Cours/clean-code/md/1-solid-erreurs-outils.md" },
+      ],
+    },
+    {
+      code: "PATTERN",
+      name: "Design patterns",
+      emoji: "🧱",
+      color: "#a855f7",
+      desc: "Patterns du Gang of Four adaptés à Python : Factory avec registre, Builder et interface fluide, Singleton (et pourquoi l'éviter), Adapter, Decorator et décorateurs Python, Facade ; Strategy, Observer (callbacks), Command (annulation, migrations), Template Method, Iterator, injection de dépendances, anti-patterns.",
+      tags: ["design patterns", "conception", "Python", "injection de dépendances", "anti-patterns"],
+      modules: [
+        { id: "creation-structure", title: "Création et structure", badge: "Module 1", desc: "Fabrique à registre, builder fluide, singleton = module, adaptateur (XGBClassifier), décorateur avec functools.wraps, façade (Pipeline).", file: "Cours/design-patterns/md/0-creation-structure.md" },
+        { id: "comportement-injection", title: "Comportement, injection de dépendances et anti-patterns", badge: "Module 2", desc: "Stratégies d'imputation, arrêt précoce par observateur, commandes annulables, générateurs, horloge injectée, God object, marteau doré, patternite.", file: "Cours/design-patterns/md/1-comportement-injection-antipatterns.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",

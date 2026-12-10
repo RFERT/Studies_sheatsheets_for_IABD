@@ -40,6 +40,8 @@
 - ⚙️ [[Cours/systemes-exploitation/Index Systèmes d'exploitation|Systèmes d'exploitation]] — Appels système, processus et threads, ordonnancement, mémoire virtuelle, remplacement de pages, mutex, interblocages.
 - 🧊 [[Cours/virtualisation/Index Virtualisation|Virtualisation]] — Hyperviseurs, VM vs conteneurs, surallocation, réseau et disques virtuels, snapshots, clones, sauvegardes, Vagrant.
 - 🪟 [[Cours/powershell/Index PowerShell|Windows & PowerShell]] — Cmdlets, pipeline d'objets, CSV/JSON, encodages, fonctions avancées, erreurs, modules, Pester, tâches planifiées, WSL2.
+- 🧼 [[Cours/clean-code/Index Clean code|Clean code, refactoring & SOLID]] — Nommage, fonctions, code smells, refactoring sous tests, SOLID, DRY/KISS/YAGNI, erreurs propres, ruff, mypy, pre-commit.
+- 🧱 [[Cours/design-patterns/Index Design patterns|Design patterns]] — Factory, Builder, Singleton, Adapter, Decorator, Facade, Strategy, Observer, Command, injection de dépendances, anti-patterns.
 
 ## Modèles
 
