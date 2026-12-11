@@ -61,6 +61,9 @@
 - 📱 [[Cours/smartphone/Index Smartphone|Le smartphone de l'intérieur]] — Anatomie, SoC, 4G/5G, SIM/eSIM, GNSS, capteurs MEMS, photographie computationnelle, biométrie, IP68, réparabilité.
 - 💻 [[Cours/pc-portable/Index PC portable|Le PC portable de l'intérieur]] — Contraintes thermiques, plates-formes x86 et ARM, graphique hybride, extensibilité, autonomie, périphériques, durée de vie.
 - 🤖 [[Cours/mobile-os/Index Android & iOS|Android & iOS : les fonctionnalités internes]] — Architectures, bac à sable, permissions, mémoire et Doze, push, chiffrement, mises à jour, ADB, IA sur l'appareil.
+- 🔩 [[Cours/monter-pc/Index Monter un PC|Choisir & monter un PC]] — Besoin et budget, équilibre, compatibilités vérifiées, montage, premier démarrage, UEFI, pilotes, tests de stabilité.
+- 🧰 [[Cours/maintenance/Index Diagnostic & réparation|Diagnostic, entretien & réparation]] — Méthode, outils, pannes typiques, journal de capteurs, entretien, réparation, effacement sécurisé, fin de vie, empreinte.
+- 📟 [[Cours/embarque/Index Embarqué & IoT|Électronique, embarqué & IoT]] — Loi d'Ohm, microcontrôleurs et Raspberry Pi, GPIO, CAN, PWM, I²C/SPI/UART, MQTT, chaîne IoT, IA embarquée.
 
 ## Modèles
 
