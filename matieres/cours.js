@@ -909,6 +909,18 @@ window.COURS = {
         { id: "code-cas-negociation", title: "Exercices de code, SQL, études de cas data et négociation", badge: "Module 2", desc: "Sept étapes du live coding, deux sommes, k plus fréquents, fenêtre glissante, ROW_NUMBER/SUM OVER/LAG, cadre d'étude de cas en huit étapes, test à la maison, package et questions à poser.", file: "Cours/entretiens/md/1-code-cas-negociation.md" },
       ],
     },
+    {
+      code: "PORTFOLIO",
+      name: "Portfolio & projets perso",
+      emoji: "💼",
+      color: "#0d9488",
+      desc: "Choisir des projets de bout en bout sur données réelles, dépôt GitHub professionnel (arborescence, licence, secrets, fichiers volumineux, README de profil), README orienté résultats, notebooks réexécutables, audit automatique d'un dépôt ; publier sur GitHub Pages par workflow, démo Gradio sur Hugging Face Spaces, raconter ses projets en 30 s, 2 min et 15 min.",
+      tags: ["portfolio", "GitHub", "README", "GitHub Pages", "Hugging Face", "Gradio", "soft skills"],
+      modules: [
+        { id: "projets-depot-readme", title: "Choisir ses projets, un dépôt professionnel, README et notebooks", badge: "Module 1", desc: "Critères d'un bon projet, trio data engineering / ML / spécialité, arborescence, secrets et limite de 100 Mio, licence, README de profil, audit de dépôt en Python, README modèle, notebooks présentables.", file: "Cours/portfolio/md/0-projets-depot-readme.md" },
+        { id: "publier-raconter", title: "Publier ses démos et raconter ses projets", badge: "Module 2", desc: "Quel hébergement pour quelle démo, GitHub Pages par branche ou workflow, chemins relatifs, Spaces (SDK, YAML, secrets, conditions), application Gradio, pitch en trois formats et questions qui creusent.", file: "Cours/portfolio/md/1-publier-raconter.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
