@@ -694,6 +694,7 @@ window.COURS = {
       color: "#22c55e",
       desc: "Cycle en V et effet tunnel, Manifeste agile (valeurs et principes), Scrum selon le Guide 2020 (responsabilités, événements, artefacts, engagements, Definition of Done), agile en data science ; Kanban et limites de WIP, loi de Little, user stories INVEST et Gherkin, découpage vertical, planning poker, prévision Monte-Carlo, Jira et GitHub Projects.",
       tags: ["agile", "Scrum", "Kanban", "user stories", "estimation", "gestion de projet"],
+      aide: "Cours/agile/md/aide.md",
       modules: [
         { id: "manifeste-scrum", title: "Manifeste, cycle en V et Scrum", badge: "Module 1", desc: "Effet tunnel, 4 valeurs et principes clés, Product Owner/Scrum Master/Developers, 5 événements, 3 artefacts, Definition of Done, spikes en data.", file: "Cours/agile/md/0-manifeste-scrum.md" },
         { id: "kanban-estimation", title: "Kanban, user stories, estimation et outils", badge: "Module 2", desc: "Limites de WIP, cycle time = WIP / débit, INVEST, Given/When/Then, découpage vertical, planning poker, vélocité, simulation de Monte-Carlo, GitHub Projects.", file: "Cours/agile/md/1-kanban-stories-estimation.md" },
@@ -706,6 +707,7 @@ window.COURS = {
       color: "#8b5cf6",
       desc: "Objectifs et axes de veille, routine limitée, sources primaires et secondaires en data/IA, fiabilité (SIFT), benchmarks et courbe du hype ; circuit des publications, lecture d'un article en trois passes, grille critique (ablations, contamination), RSS/Atom et API arXiv, Zotero, notes reliées, revue de veille, assistants IA.",
       tags: ["veille", "arXiv", "articles scientifiques", "RSS", "esprit critique", "apprentissage"],
+      aide: "Cours/veille/md/aide.md",
       modules: [
         { id: "sources-fiabilite", title: "Pourquoi, comment et avec quelles sources", badge: "Module 1", desc: "Veille contre consommation, axes et niveaux, routine, sources primaires et secondaires, SIFT, benchmarks et comparaisons d'éditeurs, courbe du hype.", file: "Cours/veille/md/0-pourquoi-sources-fiabilite.md" },
         { id: "articles-outils", title: "Lire un article scientifique, outils et partage", badge: "Module 2", desc: "Prépublication vs relecture, méthode des trois passes, grille critique, filtrage d'un flux Atom d'arXiv en Python, Zotero, Zettelkasten, revue de veille.", file: "Cours/veille/md/1-articles-outils-partage.md" },
@@ -718,6 +720,7 @@ window.COURS = {
       color: "#0891b2",
       desc: "Du MOSFET et de la logique CMOS aux portes (NAND universelle), additionneur construit porte par porte, bascules, registres et horloge ; complément à deux et débordement, IEEE 754 (float64, float32, bfloat16), UTF-8 ; von Neumann et Harvard, bus, CISC vs RISC, assembleur x86-64 et RISC-V, pile et conventions d'appel.",
       tags: ["matériel", "binaire", "portes logiques", "IEEE 754", "assembleur", "RISC-V"],
+      aide: "Cours/architecture-ordinateurs/md/aide.md",
       modules: [
         { id: "transistors-nombres", title: "Du transistor aux nombres", badge: "Module 1", desc: "CMOS, portes et De Morgan, additionneur et soustracteur en NAND, bascules et horloge, complément à deux, débordement NumPy, décodage IEEE 754, UTF-8 et mojibake.", file: "Cours/architecture-ordinateurs/md/0-transistors-portes-nombres.md" },
         { id: "von-neumann-assembleur", title: "Von Neumann, jeux d'instructions et assembleur", badge: "Module 2", desc: "Programme enregistré et processeur jouet, goulot de von Neumann, bus, CISC vs RISC, x86-64 et RISC-V, pile, call/ret, ABI, Compiler Explorer.", file: "Cours/architecture-ordinateurs/md/1-von-neumann-isa-assembleur.md" },
@@ -730,6 +733,7 @@ window.COURS = {
       color: "#7c3aed",
       desc: "Cycle chercher-décoder-exécuter, UAL et FPU, temps = instructions / (IPC × fréquence), mur de la puissance, pipeline et aléas, superscalaire et exécution dans le désordre, prédiction de branchement simulée ; hiérarchie de caches mesurée, cohérence et faux partage, SMT et cœurs hybrides, SIMD, fabrication et chiplets, throttling, Spectre et Meltdown.",
       tags: ["matériel", "CPU", "pipeline", "cache", "SIMD", "Spectre"],
+      aide: "Cours/processeur/md/aide.md",
       modules: [
         { id: "cycle-pipeline", title: "Cycle d'instruction, fréquence, IPC et pipeline", badge: "Module 1", desc: "Unités du cœur, pourquoi les GHz ne suffisent pas, pipeline et aléas, exécution dans le désordre, compteur 2 bits et tableaux triés.", file: "Cours/processeur/md/0-cycle-ipc-pipeline.md" },
         { id: "caches-simd", title: "Caches, multicœur, SIMD, fabrication et failles", badge: "Module 2", desc: "Latences L1 à SSD, lignes vs colonnes NumPy, simulateur de cache, MESI et faux partage, SMT, P/E, AVX, EUV et chiplets, TDP et turbo, Spectre.", file: "Cours/processeur/md/1-caches-multicoeur-simd-fabrication.md" },
@@ -742,6 +746,7 @@ window.COURS = {
       color: "#0d9488",
       desc: "SRAM contre DRAM, rafraîchissement et cold boot, banques, rangées et Rowhammer, DIMM/SO-DIMM/CAMM2, DDR4, DDR5, LPDDR5X, GDDR, HBM et l'IA ; timings convertis en ns, bande passante et canaux, XMP/EXPO, mémoire unifiée, ECC et code de Hamming, swap et OOM, ROM, flash NOR et firmware.",
       tags: ["matériel", "RAM", "DDR5", "HBM", "ECC", "mémoire"],
+      aide: "Cours/memoire-vive/md/aide.md",
       modules: [
         { id: "cellules-generations", title: "Cellules, organisation et générations", badge: "Module 1", desc: "1T1C contre 6T, rafraîchissement, ACTIVATE/READ/PRECHARGE, Rowhammer, formats de barrettes, DDR5 et HBM, mémoire nécessaire à un LLM.", file: "Cours/memoire-vive/md/0-cellules-organisation-generations.md" },
         { id: "timings-ecc", title: "Timings, bande passante, ECC et mémoire virtuelle", badge: "Module 2", desc: "CL en nanosecondes, débit = MT/s × 8 × canaux, contrôleur intégré, mémoire unifiée, Hamming (7,4) corrigé bit par bit, swap, flash NOR.", file: "Cours/memoire-vive/md/1-timings-bande-passante-ecc.md" },
@@ -754,6 +759,7 @@ window.COURS = {
       color: "#ca8a04",
       desc: "Anatomie d'une carte mère et PCB multicouche, sockets LGA/PGA/BGA, VRM multiphases (I = P/U, pertes RI²), formats ATX à Mini-ITX, cartes de portables et de téléphones ; chipset et lien CPU-chipset, PCI Express (générations, codage, débits calculés, bifurcation), M.2, contrôleurs USB/SATA/réseau/audio, puce de firmware, pile CMOS et horloge.",
       tags: ["matériel", "carte mère", "VRM", "PCIe", "chipset", "M.2"],
+      aide: "Cours/carte-mere/md/aide.md",
       modules: [
         { id: "anatomie-vrm", title: "Anatomie, alimentation du processeur et formats", badge: "Module 1", desc: "Composants et connecteurs, couches du PCB, LGA/PGA/BGA, 200 A sous 1,3 V, convertisseur abaisseur multiphase, ATX/micro-ATX/Mini-ITX, package-on-package.", file: "Cours/carte-mere/md/0-anatomie-vrm-formats.md" },
         { id: "chipset-pcie", title: "Chipset, PCI Express et contrôleurs intégrés", badge: "Module 2", desc: "Topologie CPU/chipset, tableau des générations PCIe, x16 contre x8, partage et bifurcation, M.2 NVMe/SATA, USB, réseau, codec audio, pile CR2032 et certificats.", file: "Cours/carte-mere/md/1-chipset-pcie-controleurs.md" },
