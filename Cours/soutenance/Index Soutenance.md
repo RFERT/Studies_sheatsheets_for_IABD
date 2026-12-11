@@ -16,4 +16,4 @@ Retour : [[Cours/Index général|Index général des cours]]
 
 ## Antisèches et notes annexes
 
-- (antisèche à venir)
+- [[Cours/soutenance/md/aide|Antisèche Soutenance & prise de parole]]

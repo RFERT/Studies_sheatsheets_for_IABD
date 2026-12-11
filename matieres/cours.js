@@ -928,6 +928,7 @@ window.COURS = {
       color: "#e11d48",
       desc: "Malédiction du savoir, analyse du public, message clé et pyramide inversée (SCQA), simplifier sans trahir, incertitude en fréquences naturelles, analogies utiles et trompeuses ; présenter à un décideur (options chiffrées, BLUF), résumé exécutif, e-mails efficaces, rapports techniques lisibles.",
       tags: ["communication", "vulgarisation", "décideurs", "écriture", "incertitude", "soft skills"],
+      aide: "Cours/vulgarisation/md/aide.md",
       modules: [
         { id: "public-analogies", title: "Public, simplification, incertitude et analogies", badge: "Module 1", desc: "Tapoteurs et auditeurs, quatre questions sur le public, pyramide inversée, ce qu'on peut omettre, test « fiable à 90 % » en fréquences naturelles, analogies et anthropomorphisme.", file: "Cours/vulgarisation/md/0-public-simplifier-analogies.md" },
         { id: "decideurs-ecrit", title: "Présenter à un décideur, écrire un e-mail et un rapport", badge: "Module 2", desc: "Recommandation, options et retour sur investissement, BLUF, résumé d'une page, e-mail qui obtient une réponse, structure de rapport, analyseur de phrases longues et de jargon.", file: "Cours/vulgarisation/md/1-decideurs-ecrit.md" },
@@ -940,6 +941,7 @@ window.COURS = {
       color: "#7c3aed",
       desc: "Explorer contre expliquer, grande idée, arc narratif et storyboard en titres-phrases, choix du graphique selon le message, hiérarchie de Cleveland et McGill, graphique explicatif avec matplotlib ; attributs préattentifs, palettes, désencombrement, tableaux de bord orientés décision, graphiques trompeurs, facteur de mensonge, paradoxe de Simpson.",
       tags: ["dataviz", "storytelling", "matplotlib", "tableaux de bord", "couleur", "soft skills"],
+      aide: "Cours/storytelling/md/aide.md",
       modules: [
         { id: "recit-graphique", title: "Structurer une histoire et choisir le bon graphique", badge: "Module 1", desc: "99 pierres et une pépite, grande idée, contexte-tension-résolution-action, tableau message → graphique, du graphique par défaut au graphique qui parle, storyboard d'une analyse de churn.", file: "Cours/storytelling/md/0-recit-choisir-graphique.md" },
         { id: "design-pieges", title: "Couleurs, hiérarchie, tableaux de bord et pièges", badge: "Module 2", desc: "Une couleur d'accent, Gestalt, palettes séquentielles/divergentes/qualitatives, KPI contextualisés et indicateurs de vanité, axe tronqué (facteur 41), calculs rénaux et paradoxe de Simpson.", file: "Cours/storytelling/md/1-design-dashboards-pieges.md" },
@@ -952,6 +954,7 @@ window.COURS = {
       color: "#ea580c",
       desc: "CV d'une page orienté résultats et compatible avec les logiciels de tri, profil LinkedIn, méthode STAR pour l'entretien comportemental ; méthode de live coding en sept étapes, classiques (table de hachage, tas, fenêtre glissante), SQL de fenêtrage, cadre d'étude de cas ML, test à la maison, négociation et questions à poser.",
       tags: ["entretien", "CV", "STAR", "live coding", "SQL", "étude de cas", "soft skills"],
+      aide: "Cours/entretiens/md/aide.md",
       modules: [
         { id: "cv-comportemental", title: "CV, profil LinkedIn et entretien comportemental", badge: "Module 1", desc: "CV d'une page, verbes d'action et réalisations chiffrées, logiciels de tri et mots-clés, LinkedIn, méthode STAR, questions sur l'échec, le conflit et la motivation.", file: "Cours/entretiens/md/0-cv-linkedin-comportemental.md" },
         { id: "code-cas-negociation", title: "Exercices de code, SQL, études de cas data et négociation", badge: "Module 2", desc: "Sept étapes du live coding, deux sommes, k plus fréquents, fenêtre glissante, ROW_NUMBER/SUM OVER/LAG, cadre d'étude de cas en huit étapes, test à la maison, package et questions à poser.", file: "Cours/entretiens/md/1-code-cas-negociation.md" },
@@ -964,6 +967,7 @@ window.COURS = {
       color: "#0d9488",
       desc: "Choisir des projets de bout en bout sur données réelles, dépôt GitHub professionnel (arborescence, licence, secrets, fichiers volumineux, README de profil), README orienté résultats, notebooks réexécutables, audit automatique d'un dépôt ; publier sur GitHub Pages par workflow, démo Gradio sur Hugging Face Spaces, raconter ses projets en 30 s, 2 min et 15 min.",
       tags: ["portfolio", "GitHub", "README", "GitHub Pages", "Hugging Face", "Gradio", "soft skills"],
+      aide: "Cours/portfolio/md/aide.md",
       modules: [
         { id: "projets-depot-readme", title: "Choisir ses projets, un dépôt professionnel, README et notebooks", badge: "Module 1", desc: "Critères d'un bon projet, trio data engineering / ML / spécialité, arborescence, secrets et limite de 100 Mio, licence, README de profil, audit de dépôt en Python, README modèle, notebooks présentables.", file: "Cours/portfolio/md/0-projets-depot-readme.md" },
         { id: "publier-raconter", title: "Publier ses démos et raconter ses projets", badge: "Module 2", desc: "Quel hébergement pour quelle démo, GitHub Pages par branche ou workflow, chemins relatifs, Spaces (SDK, YAML, secrets, conditions), application Gradio, pitch en trois formats et questions qui creusent.", file: "Cours/portfolio/md/1-publier-raconter.md" },
@@ -976,6 +980,7 @@ window.COURS = {
       color: "#1d4ed8",
       desc: "Vocabulaire et abréviations du quotidien (ship, deprecate, LGTM, nit), lire une documentation (Diátaxis, versions, MUST/SHOULD/MAY de la RFC 2119), article scientifique en trois passes, issue reproductible, pull request, commits à l'impératif, e-mail ; présenter et décrire un graphique, nombres et points de pourcentage, réunions, prononciation, faux-amis et erreurs typiques des francophones.",
       tags: ["anglais", "vocabulaire", "documentation", "issue", "pull request", "faux-amis", "soft skills"],
+      aide: "Cours/anglais-technique/md/aide.md",
       modules: [
         { id: "vocabulaire-lire-ecrire", title: "Vocabulaire, lire une documentation, écrire une issue, une PR et un e-mail", badge: "Module 1", desc: "Verbes et noms du cycle de vie du code, abréviations de revue, e.g. contre i.e., Diátaxis, RFC 2119 analysée en Python, lecture en trois passes, modèles d'issue, de PR, de commit et d'e-mail.", file: "Cours/anglais-technique/md/0-vocabulaire-lire-ecrire.md" },
         { id: "presenter-faux-amis", title: "Présenter à l'oral, faux-amis et erreurs fréquentes", badge: "Module 2", desc: "Phrases de transition, décrire un graphique, nombres et points de pourcentage, questions et réunions, prononciation du jargon, faux-amis, indénombrables, correcteur de franglais en Python.", file: "Cours/anglais-technique/md/1-presenter-faux-amis.md" },
@@ -988,6 +993,7 @@ window.COURS = {
       color: "#be185d",
       desc: "Ce que le jury évalue, message clé, plan type (projet, alternance, mémoire), budget de temps et repères, diapositives lisibles (titres-assertions, police, contraste WCAG calculé, schémas, code, annexes) ; démo robuste et vérifications automatiques, répétition, trac, tenir le temps, méthode de réponse aux questions du jury, confidentialité et visioconférence.",
       tags: ["soutenance", "présentation", "slides", "démo", "stress", "jury", "soft skills"],
+      aide: "Cours/soutenance/md/aide.md",
       modules: [
         { id: "structure-slides", title: "Structurer une présentation et concevoir des slides lisibles", badge: "Module 1", desc: "Critères du jury, message clé, plan type et variantes, budget de temps en Python, titre-assertion, une idée par diapositive, contraste WCAG calculé, schémas, code, graphiques, diapositives de secours.", file: "Cours/soutenance/md/0-structure-slides.md" },
         { id: "demo-stress-jury", title: "Démo en direct, stress, temps et questions du jury", badge: "Module 2", desc: "Risques et parades de la démo, script de vérification avant démo, répétitions, gestion du trac, parties compressibles, méthode de réponse, types de questions, ne pas savoir, confidentialité, visioconférence.", file: "Cours/soutenance/md/1-demo-stress-jury.md" },
