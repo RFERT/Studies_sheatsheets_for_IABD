@@ -382,6 +382,7 @@ window.COURS = {
       color: "#f97316",
       desc: "Intégration, livraison et déploiement continus : GitHub Actions (matrices, cache, artefacts, protection de branche), GitLab CI, stratégies de déploiement, secrets, OIDC et sécurité de la chaîne d'approvisionnement.",
       tags: ["CI/CD", "GitHub Actions", "GitLab CI", "déploiement", "DevOps"],
+      aide: "Cours/cicd/md/aide.md",
       modules: [
         { id: "ci-github-actions", title: "Intégration continue et GitHub Actions", badge: "Module 1", desc: "CI vs livraison vs déploiement continus, workflows, jobs, matrices, cache, artefacts, Dependabot, protection de branche.", file: "Cours/cicd/md/0-integration-continue-github-actions.md" },
         { id: "gitlab-deploiement", title: "GitLab CI, déploiement automatisé et sécurité du pipeline", badge: "Module 2", desc: "Stages et rules, image construite une fois, blue-green/canary/shadow, rollback, secrets et OIDC, supply chain.", file: "Cours/cicd/md/1-gitlab-deploiement-securite.md" },
@@ -394,6 +395,7 @@ window.COURS = {
       color: "#326ce5",
       desc: "Orchestrer des conteneurs : architecture et réconciliation, pods, Deployments, Services, ConfigMaps et Secrets, volumes, Ingress/Gateway API, sondes, requests/limits, HPA, Helm, Jobs et GPU.",
       tags: ["Kubernetes", "conteneurs", "orchestration", "Helm", "autoscaling"],
+      aide: "Cours/kubernetes/md/aide.md",
       modules: [
         { id: "architecture", title: "Architecture, pods, déploiements et services", badge: "Module 1", desc: "Control plane, boucle de réconciliation, Deployment et rolling update, Services et labels, débogage kubectl.", file: "Cours/kubernetes/md/0-architecture-pods-deployments.md" },
         { id: "configuration-scaling", title: "Configuration, stockage, ressources, autoscaling et Helm", badge: "Module 2", desc: "ConfigMap/Secret, PVC/StatefulSet, Ingress et Gateway API, sondes, QoS, HPA, RBAC, Helm, CronJob et GPU.", file: "Cours/kubernetes/md/1-configuration-reseau-scaling.md" },
@@ -406,6 +408,7 @@ window.COURS = {
       color: "#38bdf8",
       desc: "IaaS/PaaS/FaaS et responsabilité partagée, régions et zones, VM/conteneurs/serverless, stockage objet et bases managées, VPC, IAM au moindre privilège, chiffrement, coûts, FinOps et souveraineté.",
       tags: ["cloud", "AWS", "GCP", "Azure", "IAM", "FinOps"],
+      aide: "Cours/cloud/md/aide.md",
       modules: [
         { id: "modeles-stockage", title: "Modèles de service, calcul, stockage et bases managées", badge: "Module 1", desc: "Définition NIST, responsabilité partagée, régions/AZ, VM vs conteneurs vs fonctions, objet/bloc/fichier, équivalences AWS/GCP/Azure.", file: "Cours/cloud/md/0-modeles-calcul-stockage.md" },
         { id: "reseau-iam-couts", title: "Réseau, identités (IAM), sécurité et maîtrise des coûts", badge: "Module 2", desc: "VPC et sous-réseaux, politiques IAM, rôles vs clés, KMS et audit, egress, spot/réservé, FinOps, SecNumCloud.", file: "Cours/cloud/md/1-reseau-iam-couts.md" },
@@ -418,6 +421,7 @@ window.COURS = {
       color: "#ef4444",
       desc: "OWASP Top 10:2025 : injections SQL et de commande, traversée de chemin, XSS, CSRF, SSRF, injection de prompt ; contrôle d'accès (IDOR), hachage des mots de passe, sessions et JWT, secrets, dépendances, pickle et sécurité du ML — démonstrations exécutables.",
       tags: ["sécurité", "OWASP", "injection", "XSS", "authentification", "supply chain"],
+      aide: "Cours/securite-applicative/md/aide.md",
       modules: [
         { id: "owasp-injections", title: "OWASP Top 10, injections et sécurité du web", badge: "Module 1", desc: "Top 10:2025, injection SQL démontrée puis corrigée, commandes, chemins, XSS et CSP, CSRF, SSRF, LLM.", file: "Cours/securite-applicative/md/0-owasp-injections-web.md" },
         { id: "acces-auth", title: "Contrôle d'accès, authentification, secrets et dépendances", badge: "Module 2", desc: "IDOR, scrypt/Argon2 et compare_digest, MFA, JWT, secrets, pip-audit et SBOM, pickle, attaques sur les modèles, fail closed.", file: "Cours/securite-applicative/md/1-acces-auth-secrets-dependances.md" },
@@ -430,6 +434,7 @@ window.COURS = {
       color: "#14b8a6",
       desc: "Modèles OSI et TCP/IP, MAC et ARP, IPv4/CIDR et sous-réseaux, routage par plus long préfixe, IPv6 ; TCP/UDP et sockets, latence et débit, DNS, DHCP, NAT, HTTPS (HTTP/2, HTTP/3) et diagnostic méthodique.",
       tags: ["réseaux", "TCP/IP", "DNS", "HTTP", "sous-réseaux", "diagnostic"],
+      aide: "Cours/reseaux/md/aide.md",
       modules: [
         { id: "modeles-adressage", title: "Modèles en couches, adressage IP et sous-réseaux", badge: "Module 1", desc: "Encapsulation, MAC/ARP, calculs CIDR, découpage en sous-réseaux, plages privées, routage, IPv6.", file: "Cours/reseaux/md/0-modeles-adressage.md" },
         { id: "transport-dns-http", title: "TCP/UDP, DNS, NAT, HTTP(S) et diagnostic", badge: "Module 2", desc: "Poignée de main, sockets Python, produit débit-délai, résolution DNS, DHCP, NAT, TLS, outils de diagnostic.", file: "Cours/reseaux/md/1-transport-dns-http-diagnostic.md" },
@@ -442,6 +447,7 @@ window.COURS = {
       color: "#017cee",
       desc: "ETL vs ELT, DAGs et tri topologique, architecture d'Airflow 3, TaskFlow (airflow.sdk), opérateurs, XCom ; planification et date logique, idempotence démontrée, retries, capteurs différables, assets, connexions, tests et qualité des données.",
       tags: ["Airflow", "orchestration", "ETL", "pipelines", "data engineering"],
+      aide: "Cours/airflow/md/aide.md",
       modules: [
         { id: "dags-taches", title: "Pipelines de données, DAGs et tâches", badge: "Module 1", desc: "ETL/ELT, orchestrateur vs cron, architecture Airflow 3, @dag/@task, BashOperator, XCom et références.", file: "Cours/airflow/md/0-pipelines-dags-taches.md" },
         { id: "fiabilite-tests", title: "Planification, idempotence, dépendances, tests et supervision", badge: "Module 2", desc: "Date logique (changement Airflow 3), catchup/backfill, idempotence, retries, capteurs, assets, tests, qualité.", file: "Cours/airflow/md/1-planification-fiabilite-tests.md" },
