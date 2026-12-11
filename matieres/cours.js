@@ -921,6 +921,18 @@ window.COURS = {
         { id: "publier-raconter", title: "Publier ses démos et raconter ses projets", badge: "Module 2", desc: "Quel hébergement pour quelle démo, GitHub Pages par branche ou workflow, chemins relatifs, Spaces (SDK, YAML, secrets, conditions), application Gradio, pitch en trois formats et questions qui creusent.", file: "Cours/portfolio/md/1-publier-raconter.md" },
       ],
     },
+    {
+      code: "ANGLAIS",
+      name: "Anglais technique",
+      emoji: "🇬🇧",
+      color: "#1d4ed8",
+      desc: "Vocabulaire et abréviations du quotidien (ship, deprecate, LGTM, nit), lire une documentation (Diátaxis, versions, MUST/SHOULD/MAY de la RFC 2119), article scientifique en trois passes, issue reproductible, pull request, commits à l'impératif, e-mail ; présenter et décrire un graphique, nombres et points de pourcentage, réunions, prononciation, faux-amis et erreurs typiques des francophones.",
+      tags: ["anglais", "vocabulaire", "documentation", "issue", "pull request", "faux-amis", "soft skills"],
+      modules: [
+        { id: "vocabulaire-lire-ecrire", title: "Vocabulaire, lire une documentation, écrire une issue, une PR et un e-mail", badge: "Module 1", desc: "Verbes et noms du cycle de vie du code, abréviations de revue, e.g. contre i.e., Diátaxis, RFC 2119 analysée en Python, lecture en trois passes, modèles d'issue, de PR, de commit et d'e-mail.", file: "Cours/anglais-technique/md/0-vocabulaire-lire-ecrire.md" },
+        { id: "presenter-faux-amis", title: "Présenter à l'oral, faux-amis et erreurs fréquentes", badge: "Module 2", desc: "Phrases de transition, décrire un graphique, nombres et points de pourcentage, questions et réunions, prononciation du jargon, faux-amis, indénombrables, correcteur de franglais en Python.", file: "Cours/anglais-technique/md/1-presenter-faux-amis.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
