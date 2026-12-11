@@ -69,8 +69,12 @@
 .cheat-foot { margin-top: 20px; color: var(--muted); font-size: 13px; text-align: center; }
 .cheat-foot a { color: color-mix(in srgb, var(--sc, var(--primary)) var(--sc-mix), var(--text)); text-decoration: none; }
 
+/* Une visualisation interactive a besoin de place : sa carte occupe toute la largeur. */
+.cheat-card:has(.viz) { column-span: all; }
+
 @media (max-width: 560px) {
-  .cheat-grid { columns: 1; }
+  /* Pas de multicolonne sur mobile : une colonne « fantôme » pouvait déborder à droite. */
+  .cheat-grid { columns: auto; }
   .cheat-card { padding: 2px 13px 10px; }
 }
 

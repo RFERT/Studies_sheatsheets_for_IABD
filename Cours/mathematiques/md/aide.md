@@ -6,7 +6,7 @@ tags: matrices, déterminant, valeurs propres, SVD, combinatoire, Bayes, lois, t
 niveau: Révision express
 ---
 
-Mémo des 11 modules de maths (0 à 10). Les cartes **Matrices** et **Combinatoire** sont volontairement détaillées. Pour les démonstrations et exercices → [cours de maths](matieres/mathematiques/index.html) ; version interactive filtrable → [aide-mémoire maths](matieres/mathematiques/aide-memoire.html).
+Mémo des 11 modules de maths (0 à 10). Les cartes **Matrices** et **Combinatoire** sont volontairement détaillées. Pour les démonstrations et exercices → [cours de maths](matieres/mathematiques/index.html) ; version interactive filtrable → [aide-mémoire maths](matieres/mathematiques/aide-memoire.html). Fiches express détaillées : [🧮 vecteurs, matrices, déterminants](aide.html?c=MATH&f=vecteurs-matrices) · [🪜 suites et séries + prérequis](aide.html?c=MATH&f=suites-series).
 
 ## Logique
 

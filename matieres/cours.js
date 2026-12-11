@@ -21,6 +21,9 @@
                S'il est présent, une antisèche dense/imprimable est générée
                automatiquement à aide.html?c=CODE (lien ajouté au portail, au menu
                « Antisèches » et à la recherche). Rien d'autre à coder.
+     fiches  : (facultatif) fiches express supplémentaires, en plus de l'antisèche :
+               [{ id, title, file, emoji?, short?, desc?, tags? }] → aide.html?c=CODE&f=id
+               (liens auto sur la carte, dans le menu, la recherche et le quiz adaptatif).
      modules : liste ordonnée { id, title, desc?, badge?, file }
        - id    : identifiant du module dans l'URL (?m=id), unique dans la matière
        - file  : chemin du .md (relatif à la racine du site)
@@ -1009,6 +1012,11 @@ window.COURS = {
       desc: "Maths pour la Data, le Big Data & l'IA : logique, matrices, combinatoire, probas, stats, optimisation, graphes, information.",
       tags: ["Matrices", "Combinatoire", "Probas", "Optimisation"],
       aide: "Cours/mathematiques/md/aide.md",
+      // Fiches express (en plus de l'antisèche) : aide.html?c=MATH&f=<id>
+      fiches: [
+        { id: "vecteurs-matrices", emoji: "🧮", title: "Fiche express — Vecteurs, matrices, déterminants", short: "Fiche vecteurs & matrices", desc: "produit scalaire, produit matriciel, inverse, systèmes, déterminant, valeurs propres, NumPy", tags: ["vecteur", "matrice", "déterminant", "inverse", "valeurs propres"], file: "Cours/mathematiques/md/fiche-vecteurs-matrices.md" },
+        { id: "suites-series", emoji: "🪜", title: "Fiche express — Suites et séries (séance 4) + prérequis", short: "Fiche suites & séries", desc: "convergence, arithmético-géométrique, point fixe, diagramme en escalier, série géométrique, critère grossier, descente de gradient", tags: ["suite", "série", "point fixe", "convergence", "série géométrique"], file: "Cours/mathematiques/md/fiche-suites-series.md" },
+      ],
     },
     {
       code: "DATA",

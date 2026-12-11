@@ -2286,6 +2286,138 @@
     return { draw: function () {} };
   }
 
+  /* =========================================================
+     Diagramme en escalier : suites récurrentes u_{n+1} = f(u_n)
+     ========================================================= */
+  var ESC_F = {
+    affine: { label: "a·x + b (arithmético-géométrique)" },
+    cos: { label: "cos x", f: Math.cos, d: function (x) { return -Math.sin(x); } },
+    racine: { label: "√(2 + x)", f: function (x) { return Math.sqrt(2 + x); }, d: function (x) { return 0.5 / Math.sqrt(2 + x); }, min: -2 }
+  };
+  function sub(n) { return "u<sub>" + n + "</sub>"; }
+  function Escalier(body, o) {
+    var key = ESC_F[o.fonction] ? o.fonction : "affine";
+    var a = num(o, "a", 0.5), b = num(o, "b", 3), u0 = num(o, "u0", 0);
+    var st = Stage(body, 0.8, 420, "Diagramme en escalier : la droite y = x, la courbe y = f(x) et la trajectoire de la suite");
+    var P = layout(body);
+    var sF = select(Object.keys(ESC_F).map(function (k) { return [k, ESC_F[k].label]; }), key);
+    var rA = range(-1.5, 1.5, 0.05, a), oA = el("output", "viz-val");
+    var rB = range(-5, 10, 0.5, b), oB = el("output", "viz-val");
+    var rU = range(-5, 12, 0.25, u0), oU = el("output", "viz-val");
+    var bPlay = btn("▶ Animer"), bStep = btn("Pas +1", "Calculer le terme suivant"), bAll = btn("Tout", "Afficher 30 termes"), bReset = btn("↺ Réinitialiser");
+    var cA = ctl("Coefficient a", rA, oA), cB = ctl("Constante b", rB, oB);
+    P.ctls.appendChild(ctl("Fonction f", sF));
+    P.ctls.appendChild(cA);
+    P.ctls.appendChild(cB);
+    P.ctls.appendChild(ctl("Départ u₀", rU, oU));
+    var bar = el("div", "viz-btns");
+    [bPlay, bStep, bAll, bReset].forEach(function (x) { bar.appendChild(x); });
+    P.ctls.appendChild(bar);
+    finish(body, P);
+
+    var k = 0, timer = null;
+    function f(x) { return key === "affine" ? a * x + b : ESC_F[key].f(x); }
+    function suite(n) {
+      var u = [u0];
+      for (var i = 0; i < n; i++) {
+        var v = f(u[i]);
+        if (!isFinite(v) || Math.abs(v) > 1e9) break;
+        u.push(v);
+      }
+      return u;
+    }
+    function pointFixe() {
+      if (key === "affine") return Math.abs(1 - a) < 1e-9 ? null : b / (1 - a);
+      var x = key === "cos" ? 0.7 : 2;
+      for (var i = 0; i < 200; i++) x = ESC_F[key].f(x);
+      return x;
+    }
+    function verdict(l) {
+      if (key !== "affine") {
+        var p = ESC_F[key].d(l);
+        return "Ici f′(ℓ) ≈ " + fmt(p, 3) + " : |f′(ℓ)| &lt; 1, le point fixe <b>attire</b> la suite" +
+          (p < 0 ? " en <b>spirale</b> (pente négative)." : " en <b>escalier</b> (pente positive).");
+      }
+      if (Math.abs(1 - a) < 1e-9) return b === 0 ? "a = 1 et b = 0 : la suite est <b>constante</b>." :
+        "a = 1 : suite <b>arithmétique</b> de raison " + fmt(b, 2) + ", pas de point fixe : elle <b>diverge</b>.";
+      if (Math.abs(u0 - l) < 1e-9) return "u₀ = ℓ : la suite est <b>constante</b> (on part du point fixe).";
+      if (Math.abs(a) < 1e-9) return "a = 0 : la suite vaut ℓ dès u₁.";
+      if (Math.abs(a) < 1) return a > 0 ? "0 &lt; a &lt; 1 : un <b>escalier</b> monotone qui converge vers ℓ." :
+        "−1 &lt; a &lt; 0 : une <b>spirale</b> qui rentre, la suite alterne autour de ℓ et converge.";
+      if (Math.abs(a + 1) < 1e-9) return "a = −1 : la suite <b>oscille</b> entre deux valeurs, sans converger.";
+      return "|a| &gt; 1 : l'écart à ℓ est multiplié par " + fmt(Math.abs(a), 2) + " à chaque pas, la suite <b>diverge</b>" +
+        (a < 0 ? " en spirale qui s'élargit." : ".");
+    }
+    function sync() {
+      var aff = key === "affine";
+      cA.style.display = cB.style.display = aff ? "" : "none";
+      if (ESC_F[key].min != null && u0 < ESC_F[key].min) { u0 = ESC_F[key].min; rU.value = u0; }
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } bPlay.textContent = "▶ Animer"; }
+    function reset() { stop(); k = 0; draw(); }
+    function play() {
+      if (timer) { stop(); return; }
+      if (k >= 30) k = 0;
+      bPlay.textContent = "⏸ Pause";
+      timer = setInterval(function () { k++; if (k >= 30 || suite(k).length <= k) stop(); draw(); }, 450);
+    }
+    function draw() {
+      oA.textContent = fmt(a, 2); oB.textContent = fmt(b, 2); oU.textContent = fmt(u0, 2);
+      var l = pointFixe(), u = suite(k), vue = suite(12);
+      var vals = u.slice(0, 7).map(function (v, i) { return sub(i) + " = " + fmt(v, 3); }).join(" ; ") + (u.length > 7 ? " ; …" : "");
+      P.out.innerHTML = '<div class="viz-kv"><span>n = <b>' + (u.length - 1) + "</b></span><span>" + sub("n") + " = <b>" + fmt(u[u.length - 1], 4) +
+        "</b></span><span>ℓ = <b>" + (l == null ? "—" : fmt(l, 4)) + "</b></span>" +
+        (l == null ? "" : "<span>|" + sub("n") + " − ℓ| = <b>" + fmt(Math.abs(u[u.length - 1] - l), 4) + "</b></span>") + "</div>" +
+        '<p class="viz-msg">' + vals + "</p>" +
+        '<p class="viz-msg">' + (l == null ? verdict(0) : verdict(l)) + "</p>";
+      if (!st.fit()) return;
+      var C = palette(body), ctx = st.ctx;
+      var pts = vue.filter(function (v) { return Math.abs(v) < 40; }).concat([u0]);
+      if (l != null && Math.abs(l) < 40) pts.push(l);
+      var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts);
+      if (hi - lo < 2) { lo -= 1; hi += 1; }
+      var m = (hi - lo) * 0.18; lo -= m; hi += m;
+      var F = Frame(st, lo, hi, lo, hi, 30, true);
+      drawAxes(ctx, F, C);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, st.w, st.h); ctx.clip();
+      ctx.strokeStyle = C.muted; ctx.setLineDash([6, 5]); ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.moveTo(F.X(F.xmin), F.Y(F.xmin)); ctx.lineTo(F.X(F.xmax), F.Y(F.xmax)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = C.primary; ctx.lineWidth = 2.5; ctx.beginPath();
+      var first = true, xmin = ESC_F[key].min != null ? Math.max(F.xmin, ESC_F[key].min) : F.xmin;
+      for (var i = 0; i <= 300; i++) {
+        var x = xmin + (F.xmax - xmin) * i / 300, y = f(x);
+        if (!isFinite(y)) continue;
+        if (first) { ctx.moveTo(F.X(x), F.Y(y)); first = false; } else ctx.lineTo(F.X(x), F.Y(y));
+      }
+      ctx.stroke();
+      txt(ctx, "y = x", F.X(F.xmax) - 6, F.Y(F.xmax) + 14, C.muted, "12px system-ui, sans-serif", "right", "middle");
+      var y0 = F.ymin <= 0 && F.ymax >= 0 ? 0 : F.ymin;
+      ctx.strokeStyle = C.orange; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(F.X(u[0]), F.Y(y0));
+      for (var j = 0; j < u.length - 1; j++) {
+        ctx.lineTo(F.X(u[j]), F.Y(u[j + 1]));         // verticale jusqu'à la courbe : u_{j+1} = f(u_j)
+        ctx.lineTo(F.X(u[j + 1]), F.Y(u[j + 1]));     // horizontale jusqu'à y = x : on reporte u_{j+1}
+      }
+      ctx.stroke();
+      dot(ctx, F.X(u[0]), F.Y(y0), 5, C.orange, C.card);
+      if (l != null) dot(ctx, F.X(l), F.Y(l), 6, C.green, C.card);
+      if (u.length > 1) dot(ctx, F.X(u[u.length - 1]), F.Y(u[u.length - 1]), 5, C.red, C.card);
+      ctx.restore();
+    }
+    sF.addEventListener("change", function () { key = sF.value; sync(); reset(); });
+    rA.addEventListener("input", function () { a = +rA.value; reset(); });
+    rB.addEventListener("input", function () { b = +rB.value; reset(); });
+    rU.addEventListener("input", function () { u0 = +rU.value; sync(); reset(); });
+    bPlay.addEventListener("click", play);
+    bStep.addEventListener("click", function () { stop(); if (k < 30) k++; draw(); });
+    bAll.addEventListener("click", function () { stop(); k = 30; draw(); });
+    bReset.addEventListener("click", reset);
+    sync();
+    draw();
+    return { draw: draw };
+  }
+
   /* ---------- Registre & montage ---------- */
   var WIDGETS = {
     gradient: Gradient, matrice: Matrix, matrix: Matrix, relation: Relation,
@@ -2293,7 +2425,7 @@
     kmeans: KMeans, seuil: Seuil, roc: Seuil, pascal: Pascal, bayes: Bayes, graphe: Graphe, entropie: Entropie,
     activation: Activation, convolution: Convolution, bloom: Bloom, ownership: Ownership, jointure: Jointure,
     mapreduce: MapReduce, hachage: Hachage, attention: Attention, git: GitGraph,
-    iterateur: Iterateur, closure: Closure, fold: Fold, railway: Railway
+    iterateur: Iterateur, closure: Closure, fold: Fold, railway: Railway, escalier: Escalier
   };
   var CATALOG = [
     { id: "relation", emoji: "🔗", title: "Relations binaires",
@@ -2367,7 +2499,10 @@
       course: { label: "Programmation fonctionnelle · Itérateurs", href: "cours.html?c=RUSTFP&m=iterateurs" } },
     { id: "railway", emoji: "🛤️", title: "Option & Result : programmation à deux rails",
       desc: "Tape une saisie et suis la chaîne trim → parse → map_err → and_then → map : dès la première erreur, la suite est court-circuitée. Compare avec la version Option qui perd le message d'erreur.",
-      course: { label: "Programmation fonctionnelle · Types algébriques", href: "cours.html?c=RUSTFP&m=types-algebriques" } }
+      course: { label: "Programmation fonctionnelle · Types algébriques", href: "cours.html?c=RUSTFP&m=types-algebriques" } },
+    { id: "escalier", emoji: "🪜", title: "Suites récurrentes : diagramme en escalier",
+      desc: "Pour u(n+1) = a·u(n) + b (ou cos, √(2+x)) : la droite y = x, la courbe, le point fixe et la trajectoire pas à pas. Escalier si 0 < a < 1, spirale si −1 < a < 0, divergence si |a| > 1.",
+      course: { label: "Maths · Fiche Suites et séries", href: "aide.html?c=MATH&f=suites-series" } }
   ];
 
   var live = [];

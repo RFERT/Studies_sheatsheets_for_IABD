@@ -25,7 +25,8 @@ Matières encore **à construire** : voir `SUBJECTS` dans `assets/portal.js`, la
 et surtout le **catalogue « Compétences pro »** (`competences.html`, carte « Compétences pro » du portail) :
 57 cours hors cursus en 8 familles (hardware : composants, appareils : PC & smartphones, systèmes & réseaux,
 génie logiciel, architecture/web, DevOps/MLOps, sécurité, soft skills), décrits dans `matieres/competences.js`
-(`code`, `name`, `desc`, `programme`). **Classement de l'accueil** (`portal.js` `skillCodes`, `nav.js` `ensureSkills`) :
+(`code`, `name`, `desc`, `programme`). **Fiches express** : champ `fiches:` d'une matière de `cours.js` → `aide.html?c=CODE&f=ID`
+(ex. `MATH` : vecteurs/matrices/déterminants, suites et séries de la séance 4 avec prérequis ; widget `escalier`). **Classement de l'accueil** (`portal.js` `skillCodes`, `nav.js` `ensureSkills`) :
 tout code présent dans `competences.js` est affiché dans la section « 💼 Compétences pro » (accueil + menu), les autres
 matières sont les **grandes matières** ; `RUSTFP` et `ALGO` (grand cours d'algorithmique, 10 modules + examen, fusion de
 l'ancien `ALGOAV`) en ont été retirés pour devenir des grandes matières. Le cours **`LANGC`** (C de A à Z) prévoit un module 0 « guide VS Code ».

@@ -248,10 +248,14 @@
         if (/aide-memoire\.html|cheatsheet-/.test(a.getAttribute("href") || "")) coded[a.getAttribute("href")] = 1;
       });
       var frag = window.COURS.subjects
-        .filter(function (s) { return s.aide; })
+        .filter(function (s) { return s.aide || (s.fiches && s.fiches.length); })
         .map(function (s) {
-          var href = root + "aide.html?c=" + encodeURIComponent(s.code);
-          return '<a href="' + href + '"><span>' + (s.emoji || "⚡") + "</span> Antisèche " + s.name + "</a>";
+          var base = root + "aide.html?c=" + encodeURIComponent(s.code);
+          var html = s.aide ? '<a href="' + base + '"><span>' + (s.emoji || "⚡") + "</span> Antisèche " + s.name + "</a>" : "";
+          (s.fiches || []).forEach(function (f) {
+            html += '<a href="' + base + "&f=" + encodeURIComponent(f.id) + '"><span>' + (f.emoji || "📄") + "</span> " + f.title + "</a>";
+          });
+          return html;
         }).join("");
       if (frag) anchor.insertAdjacentHTML("afterend", frag);
     });

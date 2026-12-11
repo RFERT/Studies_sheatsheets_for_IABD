@@ -641,23 +641,40 @@ function codedPageFor(c) {
   return hit ? hit.href : null;
 }
 
-/* Lien « Antisèche » auto si le sujet déclare un fichier `aide:` (Markdown). */
+/* Lien « Antisèche » auto si le sujet déclare un fichier `aide:` (Markdown),
+   et un lien par fiche express déclarée dans `fiches:` (aide.html?c=CODE&f=ID). */
 function aideExtra(c) {
   return c && c.aide ? { label: "⚡ Antisèche", href: "aide.html?c=" + encodeURIComponent(c.code) } : null;
+}
+function ficheHref(c, f) {
+  return "aide.html?c=" + encodeURIComponent(c.code) + "&f=" + encodeURIComponent(f.id);
 }
 function withAide(extra, c) {
   const list = Array.isArray(extra) ? extra.slice() : [];
   const a = aideExtra(c);
   if (a && !list.some((e) => /antis[eè]che/i.test(e.label || ""))) list.push(a);
+  (Array.isArray(c && c.fiches) ? c.fiches : []).forEach((f) => {
+    const href = ficheHref(c, f);
+    if (!list.some((e) => e.href === href)) list.push({ label: (f.emoji || "📄") + " " + (f.short || f.title), href });
+  });
   return list.length ? list : undefined;
 }
 function pushAideSearch(c) {
-  if (!c.aide || !Array.isArray(window.SEARCH_INDEX)) return;
-  window.SEARCH_INDEX.push({
-    s: c.name, emoji: c.emoji || "📘", color: c.color || "#6c8cff",
-    type: "antisèche", t: "Antisèche " + c.name,
-    u: "aide.html?c=" + encodeURIComponent(c.code),
-    k: "aide-mémoire révision " + (c.desc || "") + " " + (c.tags || []).join(" ")
+  if (!Array.isArray(window.SEARCH_INDEX)) return;
+  if (c.aide) {
+    window.SEARCH_INDEX.push({
+      s: c.name, emoji: c.emoji || "📘", color: c.color || "#6c8cff",
+      type: "antisèche", t: "Antisèche " + c.name,
+      u: "aide.html?c=" + encodeURIComponent(c.code),
+      k: "aide-mémoire révision " + (c.desc || "") + " " + (c.tags || []).join(" ")
+    });
+  }
+  (Array.isArray(c.fiches) ? c.fiches : []).forEach((f) => {
+    window.SEARCH_INDEX.push({
+      s: c.name, emoji: f.emoji || c.emoji || "📘", color: c.color || "#6c8cff",
+      type: "antisèche", t: f.title, u: ficheHref(c, f),
+      k: "fiche express révision antisèche " + (f.desc || "") + " " + (f.tags || []).join(" ") + " " + c.name
+    });
   });
 }
 
@@ -667,8 +684,8 @@ function addCodedCard(c, href) {
   const existing = SUBJECTS.find((s) => !s.fromManifest &&
     ((s.code || "").toLowerCase() === (c.code || "").toLowerCase() || (url && s.href === url)));
   if (existing) {
-    // Matière codée déjà sur le portail : on lui greffe seulement l'antisèche Markdown.
-    if (c.aide) { existing.extra = withAide(existing.extra, c); pushAideSearch(c); }
+    // Matière codée déjà sur le portail : on lui greffe seulement l'antisèche et les fiches Markdown.
+    if (c.aide || c.fiches) { existing.extra = withAide(existing.extra, c); pushAideSearch(c); }
     return;
   }
   if (!url) return;

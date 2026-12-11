@@ -58,6 +58,9 @@
         add({ c: s.code, type: "md", url: m.file, title: m.title, href: "cours.html?c=" + encodeURIComponent(s.code) + "&m=" + encodeURIComponent(m.id) });
       });
       if (s.aide) add({ c: s.code, type: "md", url: s.aide, title: "Antisèche " + s.name, href: "aide.html?c=" + encodeURIComponent(s.code) });
+      (s.fiches || []).forEach(function (f) {
+        add({ c: s.code, type: "md", url: f.file, title: f.title, href: "aide.html?c=" + encodeURIComponent(s.code) + "&f=" + encodeURIComponent(f.id) });
+      });
       (s.extra || []).forEach(function (e) {
         if (/^matieres\/.+\.html$/.test(e.href || "")) add({ c: s.code, type: "html", url: e.href, title: e.label, href: e.href });
       });

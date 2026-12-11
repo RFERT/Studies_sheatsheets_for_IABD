@@ -26,7 +26,7 @@ checked = 0
 VIZ_WIDGETS = {"gradient", "matrice", "matrix", "relation", "regression", "normale", "gauss",
                "kmeans", "seuil", "roc", "pascal", "bayes", "graphe", "entropie", "activation",
                "convolution", "bloom", "ownership", "jointure", "mapreduce", "hachage", "attention", "git",
-               "iterateur", "closure", "fold", "railway"}
+               "iterateur", "closure", "fold", "railway", "escalier"}
 
 
 def md_paths_from_manifest():

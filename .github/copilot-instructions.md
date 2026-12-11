@@ -66,6 +66,8 @@ Un cours peut être écrit en **Markdown pur** et rendu automatiquement, sans co
   Intégration AUTO : `portal.js` ajoute un lien « ⚡ Antisèche » sur la carte + recherche ; `nav.js` l'ajoute à la
   section « Antisèches » ; `course.js` met un bouton sur la page de la matière. URL : `aide.html?c=CODE`.
   Modèle : `Cours/_modeles/_MODELE-aide-memoire.md` ; exemple réel : `Cours/git/md/aide.md`.
+  **Fiches express** en plus : `fiches: [{ id, title, file, emoji?, short? }]` → `aide.html?c=CODE&f=id` (même moteur,
+  liens auto carte/menu/recherche/quiz ; la CI vérifie chaque `file:`). Exemple : `MATH` (vecteurs-matrices, suites-series).
 - **Visualisations** : bloc `::: viz <widget> <légende>` (+ options `clé: valeur`) → `<figure class="viz">` monté par
   `assets/viz.js` (chargé à la demande par course.js / cheatsheet.js ; CSS `viz.css` injecté par viz.js).
   Widgets : `relation`, `matrice`, `gradient`, `regression`, `normale`… (liste complète : `CATALOG` dans `viz.js`,

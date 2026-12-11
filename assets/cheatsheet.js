@@ -5,6 +5,8 @@
    sous forme de fiche dense en colonnes (imprimable / PDF).
    Réutilise le parseur window.MD et le design de course.css.
    URL : aide.html?c=<codeMatière>
+   Fiches express supplémentaires (champ `fiches: [{ id, title, file }]`) :
+   aide.html?c=<codeMatière>&f=<idFiche>
    ========================================================= */
 (function () {
   "use strict";
@@ -112,12 +114,15 @@
   }
 
   function render(subject, host) {
+    var fiche = currentFiche(subject);
+    var file = fiche ? fiche.file : subject.aide;
+    var label = fiche ? "Fiche express" : "Antisèche";
     host.innerHTML = '<div class="course-loading">⏳ Chargement de l’antisèche…</div>';
-    fetchText(subject.aide).then(function (src) {
+    fetchText(file).then(function (src) {
       var parsed = window.MD.render(src);
       var meta = parsed.meta || {};
-      var title = meta.title || ("Antisèche " + subject.name);
-      document.title = title + " — Antisèche";
+      var title = meta.title || (fiche ? fiche.title : "Antisèche " + subject.name);
+      document.title = title + " — " + label;
 
       var actions =
         '<div class="cheat-actions">' +
@@ -132,33 +137,54 @@
       host.className = "cheat-wrap";
       host.innerHTML =
         '<div class="breadcrumb"><a href="index.html">Accueil</a> › ' +
-        '<a href="cours.html?c=' + encodeURIComponent(subject.code) + '">' + esc(subject.name) + "</a> › Antisèche</div>" +
+        '<a href="cours.html?c=' + encodeURIComponent(subject.code) + '">' + esc(subject.name) + "</a> › " + label + "</div>" +
         '<div class="cheat-head"><h1>' + subject.emoji + " " + esc(title) + "</h1>" +
         (meta.subtitle ? '<p class="lede">' + window.MD.inline(meta.subtitle) + "</p>" : "") +
-        domainsHTML(meta) + chipsHTML(meta) + actions + "</div>";
+        domainsHTML(meta) + chipsHTML(meta) + actions + siblingsHTML(subject, fiche) + "</div>";
 
       host.appendChild(buildGrid(parsed.html));
       host.insertAdjacentHTML("beforeend",
-        '<div class="cheat-foot">⚡ Antisèche générée depuis <code>' + esc(subject.aide) +
+        '<div class="cheat-foot">⚡ ' + label + ' générée depuis <code>' + esc(file) +
         '</code> · <a href="cours.html?c=' + encodeURIComponent(subject.code) + '">aller au cours</a></div>');
 
       setBrand(subject);
       enhance(host);
       wireQuizzes(host);
-      wireActions(subject, src, host);
+      wireActions(subject, src, host, fiche);
       typeset(host);
     }).catch(function (err) {
       host.className = "cheat-wrap";
       host.innerHTML = '<div class="course-error"><h2>😕 Impossible de charger l’antisèche</h2>' +
-        "<p>Fichier : <code>" + esc(subject.aide) + "</code><br>" + esc(String(err)) + "</p>" +
+        "<p>Fichier : <code>" + esc(file) + "</code><br>" + esc(String(err)) + "</p>" +
         "<p>En <code>file://</code>, certains navigateurs bloquent la lecture locale. Ouvre via GitHub Pages " +
         "ou <code>python -m http.server</code>.</p>" +
         '<p><a class="btn" href="cours.html?c=' + encodeURIComponent(subject.code) + '">← Cours ' + esc(subject.name) + "</a></p></div>";
     });
   }
 
+  /* ---------- Fiches express (champ `fiches:` du manifeste, URL ?c=CODE&f=ID) ---------- */
+  function currentFiche(subject) {
+    var id = qs("f");
+    if (!id || !Array.isArray(subject.fiches)) return null;
+    return subject.fiches.find(function (f) { return f.id === id; }) || null;
+  }
+  // Liens vers l'antisèche principale et les autres fiches de la même matière.
+  function siblingsHTML(subject, fiche) {
+    var list = Array.isArray(subject.fiches) ? subject.fiches : [];
+    if (!list.length) return "";
+    var base = "aide.html?c=" + encodeURIComponent(subject.code);
+    var links = [];
+    if (subject.aide) links.push(fiche ? '<a class="chip" href="' + base + '">⚡ Antisèche complète</a>' : '<span class="chip">⚡ Antisèche complète</span>');
+    list.forEach(function (f) {
+      var t = (f.emoji ? f.emoji + " " : "📄 ") + esc(f.title);
+      links.push(fiche && fiche.id === f.id ? '<span class="chip">' + t + "</span>" :
+        '<a class="chip" href="' + base + "&f=" + encodeURIComponent(f.id) + '">' + t + "</a>");
+    });
+    return '<div class="meta-row cheat-siblings" aria-label="Autres fiches de la matière">' + links.join("") + "</div>";
+  }
+
   /* ---------- Actions (imprimer / copier / télécharger) ---------- */
-  function wireActions(subject, src, host) {
+  function wireActions(subject, src, host, fiche) {
     var p = host.querySelector("#act-print");
     if (p) p.addEventListener("click", function () { window.print(); });
     var tts = host.querySelector("#act-tts");
@@ -189,14 +215,14 @@
     var sh = host.querySelector("#act-share");
     if (sh) {
       if (!window.ESGIShare) sh.style.display = "none";
-      else sh.addEventListener("click", function () { window.ESGIShare.open(location.href, "Antisèche " + subject.name); });
+      else sh.addEventListener("click", function () { window.ESGIShare.open(location.href, fiche ? fiche.title : "Antisèche " + subject.name); });
     }
     var d = host.querySelector("#act-dl");
     if (d) d.addEventListener("click", function () {
       var blob = new Blob([src], { type: "text/markdown;charset=utf-8" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "antiseche-" + subject.code.toLowerCase() + ".md";
+      a.download = fiche ? "fiche-" + fiche.id + ".md" : "antiseche-" + subject.code.toLowerCase() + ".md";
       document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
     });
@@ -345,7 +371,7 @@
         '<p><a class="btn" href="index.html">← Accueil</a></p></div>';
       return;
     }
-    if (!subject.aide) {
+    if (!subject.aide && !currentFiche(subject)) {
       host.className = "cheat-wrap";
       host.innerHTML = '<div class="course-error"><h2>Pas encore d’antisèche</h2>' +
         "<p>La matière <b>" + esc(subject.name) + "</b> n’a pas de champ <code>aide:</code> dans le manifeste.</p>" +
