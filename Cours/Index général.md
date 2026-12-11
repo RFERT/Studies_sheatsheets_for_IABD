@@ -66,6 +66,7 @@
 - 📟 [[Cours/embarque/Index Embarqué & IoT|Électronique, embarqué & IoT]] — Loi d'Ohm, microcontrôleurs et Raspberry Pi, GPIO, CAN, PWM, I²C/SPI/UART, MQTT, chaîne IoT, IA embarquée.
 - 🗣️ [[Cours/vulgarisation/Index Vulgarisation|Vulgarisation & communication]] — Public, message clé, simplifier sans trahir, fréquences naturelles, analogies, décideurs, e-mails, rapports.
 - 📊 [[Cours/storytelling/Index Storytelling|Data storytelling & dataviz]] — Grande idée, récit, choix du graphique, couleur et désencombrement, tableaux de bord, graphiques trompeurs, Simpson.
+- 🎯 [[Cours/entretiens/Index Entretiens|Préparation aux entretiens]] — CV, LinkedIn, STAR, live coding, SQL de fenêtrage, étude de cas ML, négociation, questions à poser.
 
 ## Modèles
 

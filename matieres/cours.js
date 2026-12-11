@@ -897,6 +897,18 @@ window.COURS = {
         { id: "design-pieges", title: "Couleurs, hiérarchie, tableaux de bord et pièges", badge: "Module 2", desc: "Une couleur d'accent, Gestalt, palettes séquentielles/divergentes/qualitatives, KPI contextualisés et indicateurs de vanité, axe tronqué (facteur 41), calculs rénaux et paradoxe de Simpson.", file: "Cours/storytelling/md/1-design-dashboards-pieges.md" },
       ],
     },
+    {
+      code: "ENTRETIEN",
+      name: "Préparation aux entretiens",
+      emoji: "🎯",
+      color: "#ea580c",
+      desc: "CV d'une page orienté résultats et compatible avec les logiciels de tri, profil LinkedIn, méthode STAR pour l'entretien comportemental ; méthode de live coding en sept étapes, classiques (table de hachage, tas, fenêtre glissante), SQL de fenêtrage, cadre d'étude de cas ML, test à la maison, négociation et questions à poser.",
+      tags: ["entretien", "CV", "STAR", "live coding", "SQL", "étude de cas", "soft skills"],
+      modules: [
+        { id: "cv-comportemental", title: "CV, profil LinkedIn et entretien comportemental", badge: "Module 1", desc: "CV d'une page, verbes d'action et réalisations chiffrées, logiciels de tri et mots-clés, LinkedIn, méthode STAR, questions sur l'échec, le conflit et la motivation.", file: "Cours/entretiens/md/0-cv-linkedin-comportemental.md" },
+        { id: "code-cas-negociation", title: "Exercices de code, SQL, études de cas data et négociation", badge: "Module 2", desc: "Sept étapes du live coding, deux sommes, k plus fréquents, fenêtre glissante, ROW_NUMBER/SUM OVER/LAG, cadre d'étude de cas en huit étapes, test à la maison, package et questions à poser.", file: "Cours/entretiens/md/1-code-cas-negociation.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",
