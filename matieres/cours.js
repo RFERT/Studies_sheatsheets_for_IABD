@@ -772,6 +772,7 @@ window.COURS = {
       color: "#475569",
       desc: "Disque dur (temps d'accès calculé, CMR/SMR), flash NAND (SLC à QLC, 3D NAND, usure), contrôleur de SSD (FTL, wear leveling, ramasse-miettes, TRIM, cache SLC, amplification d'écriture) ; SATA, NVMe, eMMC, UFS ; IOPS, débit, latence et loi de Little, fio ; SMART et TBW ; RAID et parité XOR ; systèmes de fichiers ; 3-2-1.",
       tags: ["matériel", "SSD", "disque dur", "NVMe", "RAID", "systèmes de fichiers"],
+      aide: "Cours/stockage/md/aide.md",
       modules: [
         { id: "hdd-flash", title: "Disque dur, mémoire flash et contrôleur de SSD", badge: "Module 1", desc: "Plateaux et demi-rotation, ~100 IOPS, cellules SLC à QLC, pages et blocs, FTL, TRIM, cache SLC, amplification d'écriture simulée, choix d'un support.", file: "Cours/stockage/md/0-hdd-flash-controleur.md" },
         { id: "interfaces-raid", title: "Interfaces, performances, santé, RAID et systèmes de fichiers", badge: "Module 2", desc: "SATA vs NVMe vs UFS, IOPS = profondeur de file / latence, fio, smartctl, durée de vie TBW, RAID 0 à 10, reconstruction XOR, ZFS et copie à l'écriture.", file: "Cours/stockage/md/1-interfaces-performances-raid.md" },
@@ -784,6 +785,7 @@ window.COURS = {
       color: "#16a34a",
       desc: "Latence contre débit, pipeline graphique et shaders, SM, warps et SIMT, divergence, mémoire partagée et accès coalescés ; VRAM nécessaire pour l'inférence et l'entraînement, modèle roofline, Tensor Cores, FP16/BF16/FP8/INT8 et précision mixte, iGPU, NPU, TPU, CUDA et alternatives, PyTorch sur GPU, nvidia-smi.",
       tags: ["matériel", "GPU", "CUDA", "IA", "VRAM", "Tensor Cores"],
+      aide: "Cours/gpu/md/aide.md",
       modules: [
         { id: "pipeline-architecture", title: "Du pipeline graphique à l'architecture parallèle", badge: "Module 1", desc: "Brigade de commis contre chefs, vertex et fragment shaders, GPGPU, SM et warps de 32, occupation, divergence, hiérarchie mémoire, FlashAttention.", file: "Cours/gpu/md/0-pipeline-architecture.md" },
         { id: "vram-precision", title: "VRAM, Tensor Cores, précisions, NPU et CUDA", badge: "Module 2", desc: "Mémoire par modèle, roofline et génération limitée par la mémoire, FP16 qui déborde, BF16, NPU en TOPS, CUDA/ROCm/Metal, autocast, nvidia-smi.", file: "Cours/gpu/md/1-vram-precision-cuda.md" },
@@ -796,6 +798,7 @@ window.COURS = {
       color: "#eab308",
       desc: "Alimentation à découpage, rails, 80 PLUS et protections, dimensionnement, ATX 3.x ; batteries lithium-ion (chimies, Wh contre mAh, cycles, vieillissement), BMS, charge CC/CV, USB Power Delivery et PPS, Qi2 ; puissance en V²f, états P et C, DVFS, veille S0ix/S3/S4, TDP, PL1/PL2, résistance thermique, refroidissement, PUE.",
       tags: ["matériel", "énergie", "batterie", "USB PD", "refroidissement", "throttling"],
+      aide: "Cours/energie/md/aide.md",
       modules: [
         { id: "alimentation-batteries", title: "Alimentation de PC, batteries lithium-ion et charge", badge: "Module 1", desc: "AC vers DC, le rail 12 V, rendement et coût annuel, protections, Wh = mAh × V, limite de 100 Wh, vieillissement, BMS, USB PD 100/240 W, Qi2.", file: "Cours/energie/md/0-alimentation-batteries-charge.md" },
         { id: "gestion-refroidissement", title: "Gestion d'énergie, chaleur et refroidissement", badge: "Module 2", desc: "Coût du turbo en V²f, états P et C, Modern Standby, PL1/PL2, T = T_air + P × ΣR, caloducs et chambres à vapeur, téléphones passifs, PUE.", file: "Cours/energie/md/1-gestion-energie-refroidissement.md" },
@@ -808,6 +811,7 @@ window.COURS = {
       color: "#db2777",
       desc: "Pixels et sous-pixels, densité (ppp) et distance de vision, LCD TN/IPS/VA, mini-LED, OLED et marquage, Hz, temps de réponse, LTPO ; espaces colorimétriques, gamma, luminance et contraste WCAG (palettes accessibles), HDR, scintillement PWM, tactile capacitif et stylets, chaîne d'affichage, VSync, VRR, débits vidéo.",
       tags: ["matériel", "écran", "OLED", "couleur", "accessibilité", "tactile"],
+      aide: "Cours/ecrans/md/aide.md",
       modules: [
         { id: "pixels-dalles", title: "Pixels, LCD, OLED et fréquence de rafraîchissement", badge: "Module 1", desc: "ppp et distance « rétine », IPS contre VA, mini-LED et halos, OLED et burn-in, 60 à 240 Hz, flou de mouvement, LTPO.", file: "Cours/ecrans/md/0-pixels-lcd-oled-hz.md" },
         { id: "couleur-tactile", title: "Couleur, HDR, tactile et chaîne d'affichage", badge: "Module 2", desc: "sRGB et P3, contraste WCAG calculé, palette Okabe-Ito, nits et HDR, PWM, grille capacitive, stylets EMR, framebuffer, tearing, VRR, DSC.", file: "Cours/ecrans/md/1-couleur-tactile-chaine.md" },
@@ -820,6 +824,7 @@ window.COURS = {
       color: "#0284c7",
       desc: "Noms et débits USB, USB-C (Alt Mode, câbles e-marker), Thunderbolt 4/5, docks et eGPU, HDMI et DisplayPort, CNA et codecs Bluetooth ; bandes radio, QAM, OFDM, MIMO, débit PHY et limite de Shannon, Wi-Fi 6/6E/7, Bluetooth LE, NFC, UWB, Ethernet (PHY, MAC, MTU, câbles, 2,5 et 10 Gbit/s).",
       tags: ["matériel", "USB-C", "Thunderbolt", "Wi-Fi", "Bluetooth", "Ethernet"],
+      aide: "Cours/connectique/md/aide.md",
       modules: [
         { id: "usb-video-audio", title: "USB, Thunderbolt, HDMI, DisplayPort et audio", badge: "Module 1", desc: "Traduire USB 3.2 Gen 2, USB-C n'est qu'une prise, câbles actifs, Thunderbolt 4 et 5, docks, HDMI 2.1 et DP 2.1, codecs Bluetooth, temps de copie.", file: "Cours/connectique/md/0-usb-thunderbolt-video-audio.md" },
         { id: "radios-ethernet", title: "Radios (Wi-Fi, Bluetooth, NFC, UWB) et Ethernet", badge: "Module 2", desc: "Débit PHY calculé et limite de Shannon, pourquoi AX5400 ment, Wi-Fi 7 et MLO, BLE, NFC, UWB, trame Ethernet, câbles 6A, réseau de laboratoire.", file: "Cours/connectique/md/1-radios-ethernet.md" },
@@ -832,6 +837,7 @@ window.COURS = {
       color: "#9333ea",
       desc: "Séquence de démarrage et codes POST, BIOS contre UEFI (phases SEC à BDS), MBR contre GPT, ESP et entrées de démarrage, Secure Boot (PK, KEK, db, dbx, shim, MOK, révocations) ; TPM 2.0 et PCR, démarrage mesuré simulé, BitLocker/FileVault/LUKS et clés de récupération, enclaves sécurisées, Android Verified Boot, mises à jour de firmware et de microcode.",
       tags: ["matériel", "UEFI", "Secure Boot", "TPM", "chiffrement", "sécurité"],
+      aide: "Cours/firmware/md/aide.md",
       modules: [
         { id: "demarrage-secure-boot", title: "Démarrage, UEFI, GPT et Secure Boot", badge: "Module 1", desc: "Du bouton à l'écran de connexion, entraînement mémoire, UEFI contre BIOS, limite de 2 Tio du MBR, ESP, clés PK/KEK/db/dbx, shim, BlackLotus, double démarrage.", file: "Cours/firmware/md/0-demarrage-uefi-secure-boot.md" },
         { id: "tpm-enclaves", title: "TPM, chiffrement, enclaves, téléphones et mises à jour", badge: "Module 2", desc: "Extension de PCR simulée, scellement, BitLocker TPM + PIN, clé de récupération, Secure Enclave, TrustZone, dm-verity, déverrouillage du bootloader, fwupd.", file: "Cours/firmware/md/1-tpm-enclaves-mises-a-jour.md" },

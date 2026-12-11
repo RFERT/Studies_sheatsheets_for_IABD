@@ -166,7 +166,7 @@ Règle générale : un GPU est intéressant quand il y a **beaucoup** de calcul 
 - **2012** : AlexNet (Krizhevsky, Sutskever, Hinton) gagne la compétition ImageNet en s'entraînant sur **deux** cartes GeForce GTX 580 : début de la révolution du Deep Learning sur GPU.
 - **2018** : premières cartes grand public avec ray tracing matériel et Tensor Cores (génération Turing).
 
-Ressources : [NVIDIA : CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/), [Making Deep Learning Go Brrrr From First Principles (Horace He)](https://horace.io/brrr_intro.html), [FlashAttention (2022)](https://arxiv.org/abs/2205.14135), [A trip through the Graphics Pipeline (Fabian Giesen)](https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/).
+Ressources : [NVIDIA : CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/), [Making Deep Learning Go Brrrr From First Principles (Horace He)](https://horace.io/brrr_intro.html), [FlashAttention (2022)](https://arxiv.org/abs/2205.14135), [A trip through the Graphics Pipeline (Fabian Giesen)](https://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/).
 :::
 
 ## Synthèse

@@ -16,4 +16,4 @@ Retour : [[Cours/Index général|Index général des cours]]
 
 ## Antisèches et notes annexes
 
-- (antisèche à venir)
+- [[Cours/gpu/md/aide|Antisèche GPU & accélérateurs pour l'IA]]
