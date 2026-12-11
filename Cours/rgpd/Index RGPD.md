@@ -11,4 +11,4 @@ Retour : [[Cours/Index général|Index général des cours]]
 
 ## Antisèches et notes annexes
 
-- (antisèche à venir)
+- [[Cours/rgpd/md/aide|Antisèche RGPD, éthique & IA responsable]]

@@ -290,6 +290,7 @@ window.COURS = {
       color: "#06b6d4",
       desc: "Conteneur vs VM, images et couches, Dockerfile efficace, volumes, réseaux, variables d'environnement, Docker Compose et images de production.",
       tags: ["Docker", "Dockerfile", "Compose", "conteneurs"],
+      aide: "Cours/docker/md/aide.md",
       modules: [
         { id: "conteneurs", title: "Conteneurs, images et Dockerfile", badge: "Module 1", desc: "Namespaces et cgroups, couches, CLI, Dockerfile et cache de build, registres.", file: "Cours/docker/md/0-conteneurs-images.md" },
         { id: "compose", title: "Volumes, réseaux et Docker Compose", badge: "Module 2", desc: "Persistance, DNS interne, configuration, stack Compose, multi-stage et sécurité.", file: "Cours/docker/md/1-compose-production.md" },
@@ -302,6 +303,7 @@ window.COURS = {
       color: "#3b82f6",
       desc: "Être à l'aise dans un terminal : arborescence, fichiers, permissions, sudo, pipes et filtres (grep, sed, awk), processus, services, scripts bash et SSH.",
       tags: ["bash", "permissions", "grep/sed/awk", "SSH"],
+      aide: "Cours/linux/md/aide.md",
       modules: [
         { id: "fichiers", title: "Fichiers, arborescence et permissions", badge: "Module 1", desc: "Chemins, manipulation et recherche de fichiers, droits rwx, octal, utilisateurs et sudo.", file: "Cours/linux/md/0-fichiers-permissions.md" },
         { id: "pipes", title: "Pipes, processus, scripts bash et SSH", badge: "Module 2", desc: "Redirections, filtres de texte, processus, systemd, scripts robustes, cron, clés SSH.", file: "Cours/linux/md/1-pipes-processus-ssh.md" },
@@ -314,6 +316,7 @@ window.COURS = {
       color: "#8b5cf6",
       desc: "HTTP, méthodes et codes de statut, conception REST, puis FastAPI : validation Pydantic, documentation automatique, authentification et service d'un modèle de ML testé.",
       tags: ["HTTP", "REST", "FastAPI", "Pydantic", "ML en production"],
+      aide: "Cours/api/md/aide.md",
       modules: [
         { id: "http-rest", title: "HTTP et conception d'une API REST", badge: "Module 1", desc: "Requêtes et réponses, méthodes, idempotence, codes de statut, ressources, pagination, versions.", file: "Cours/api/md/0-http-rest.md" },
         { id: "fastapi", title: "FastAPI — de la route au modèle de ML en production", badge: "Module 2", desc: "Routes typées, Pydantic, dépendances, clé d'API et JWT, servir un Pipeline, tests.", file: "Cours/api/md/1-fastapi-ml.md" },
@@ -326,6 +329,7 @@ window.COURS = {
       color: "#06b6d4",
       desc: "Industrialiser le ML : cycle de vie, suivi d'expériences et registre MLflow, versionnement DVC, déploiement progressif, dérives (PSI) et réentraînement.",
       tags: ["MLflow", "DVC", "déploiement", "monitoring", "dérive"],
+      aide: "Cours/mlops/md/aide.md",
       modules: [
         { id: "cycle-suivi", title: "Cycle de vie, suivi d'expériences et versionnement", badge: "Module 1", desc: "Dette technique du ML, maturité, MLflow (runs, registre, alias), DVC et pipelines.", file: "Cours/mlops/md/0-cycle-suivi-versions.md" },
         { id: "deploiement", title: "Déployer et surveiller un modèle", badge: "Module 2", desc: "Batch, API, streaming ; shadow, canary, A/B ; dérives, PSI, réentraînement.", file: "Cours/mlops/md/1-deploiement-monitoring.md" },
@@ -338,6 +342,7 @@ window.COURS = {
       color: "#ef4444",
       desc: "Données personnelles, principes et bases légales du RGPD, droits des personnes, anonymisation ; biais, équité, explicabilité et AI Act (calendrier 2026 à jour).",
       tags: ["RGPD", "anonymisation", "équité", "SHAP", "AI Act"],
+      aide: "Cours/rgpd/md/aide.md",
       modules: [
         { id: "rgpd", title: "RGPD — données personnelles, bases légales, droits et anonymisation", badge: "Module 1", desc: "Principes de l'article 5, bases légales, droits, AIPD, pseudonymisation vs anonymisation, k-anonymat.", file: "Cours/rgpd/md/0-rgpd-donnees-personnelles.md" },
         { id: "ia-responsable", title: "IA responsable — biais, équité, explicabilité et AI Act", badge: "Module 2", desc: "Sources de biais, métriques d'équité, SHAP et permutation, niveaux de risque et calendrier de l'AI Act.", file: "Cours/rgpd/md/1-ia-responsable-ai-act.md" },
@@ -350,6 +355,7 @@ window.COURS = {
       color: "#10b981",
       desc: "Pyramide des tests, pytest (assertions, fixtures, paramétrage), tests de code data, mocks et injection de dépendances, couverture et TDD — exemples exécutés et vérifiés.",
       tags: ["pytest", "fixtures", "mocks", "couverture", "TDD"],
+      aide: "Cours/tests/md/aide.md",
       modules: [
         { id: "pytest", title: "Tester avec pytest", badge: "Module 1", desc: "Pourquoi tester, pyramide, assert, approx, fixtures, parametrize, tests de données.", file: "Cours/tests/md/0-pytest.md" },
         { id: "mocks-tdd", title: "Mocks, couverture et TDD", badge: "Module 2", desc: "Doubles de test, injection, monkeypatch, couverture de branches, rouge-vert-refactor, CI.", file: "Cours/tests/md/1-mocks-couverture-tdd.md" },
