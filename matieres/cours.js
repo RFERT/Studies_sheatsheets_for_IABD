@@ -460,6 +460,7 @@ window.COURS = {
       color: "#a855f7",
       desc: "Hachage et paradoxe des anniversaires, HMAC, AES-GCM (et pourquoi pas ECB), nonces, aléa et dérivation de clés ; RSA et Diffie-Hellman à la main, X25519/Ed25519, certificats X.509, TLS 1.3, post-quantique (ML-KEM) — code exécuté.",
       tags: ["cryptographie", "hachage", "AES", "RSA", "TLS", "post-quantique"],
+      aide: "Cours/cryptographie/md/aide.md",
       modules: [
         { id: "hachage-symetrique", title: "Hachage, intégrité et chiffrement symétrique", badge: "Module 1", desc: "Propriétés du hachage, collisions mesurées, HMAC et pseudonymisation, ECB démontré, AES-GCM, nonces, HKDF, KMS.", file: "Cours/cryptographie/md/0-hachage-symetrique.md" },
         { id: "asymetrique-tls", title: "Asymétrique, signatures, certificats et TLS", badge: "Module 2", desc: "RSA et DH avec petits nombres, X25519 + HKDF + AES-GCM, Ed25519, certificat X.509, TLS 1.3, Shor et ML-KEM.", file: "Cours/cryptographie/md/1-asymetrique-tls-pki.md" },
@@ -472,6 +473,7 @@ window.COURS = {
       color: "#7c3aed",
       desc: "Décrire l'infrastructure en code : déclaratif vs impératif, Terraform/OpenTofu (providers, ressources, variables, plan, graphe, for_each), état distant verrouillé, dérive, import/moved, modules, environnements, CI avec OIDC, tests.",
       tags: ["IaC", "Terraform", "OpenTofu", "cloud", "DevOps"],
+      aide: "Cours/iac/md/aide.md",
       modules: [
         { id: "terraform-bases", title: "Infrastructure as Code et bases de Terraform", badge: "Module 1", desc: "Pourquoi l'IaC, HCL, cycle init/plan/apply, lire un plan (-/+), graphe de dépendances, for_each vs count.", file: "Cours/iac/md/0-terraform-bases.md" },
         { id: "etat-modules", title: "État distant, modules, environnements et travail en équipe", badge: "Module 2", desc: "État et secrets, backend S3 verrouillé, dérive, import/moved, modules, environnements, CI, policy as code, terraform test.", file: "Cours/iac/md/1-etat-modules-equipe.md" },
@@ -484,6 +486,7 @@ window.COURS = {
       color: "#f59e0b",
       desc: "Logs structurés, métriques (compteur, jauge, histogramme), percentiles, cardinalité Prometheus, traces OpenTelemetry, RED/USE ; SLI/SLO et budgets d'erreur, alertes par taux de consommation, incidents, dérive des modèles (PSI, KS).",
       tags: ["observabilité", "monitoring", "Prometheus", "OpenTelemetry", "SLO", "MLOps"],
+      aide: "Cours/observabilite/md/aide.md",
       modules: [
         { id: "logs-metriques-traces", title: "Logs, métriques et traces", badge: "Module 1", desc: "Logs JSON corrélés, types de métriques, la moyenne ment (p99), explosion de cardinalité, spans et OpenTelemetry.", file: "Cours/observabilite/md/0-logs-metriques-traces.md" },
         { id: "slo-alertes", title: "SLI, SLO, alertes, incidents et surveillance des modèles", badge: "Module 2", desc: "Budget d'erreur, burn rate 14,4, post-mortem sans blâme, dérive des données et des prédictions (PSI, KS).", file: "Cours/observabilite/md/1-slo-alertes-incidents.md" },
@@ -496,6 +499,7 @@ window.COURS = {
       color: "#0ea5e9",
       desc: "Classes, quantificateurs gloutons/paresseux, ancres, groupes nommés, module re (search, fullmatch, finditer, sub) ; lookarounds, drapeaux, ReDoS, grep/sed (BRE, ERE, PCRE), pandas .str et SQL.",
       tags: ["regex", "Python", "re", "grep", "sed", "pandas", "texte"],
+      aide: "Cours/regex/md/aide.md",
       modules: [
         { id: "bases", title: "Classes, quantificateurs, ancres et groupes", badge: "Module 1", desc: "Chaînes brutes, glouton vs paresseux, groupes nommés, choisir entre search, match, fullmatch, findall, sub et split.", file: "Cours/regex/md/0-bases.md" },
         { id: "avance-outils", title: "Lookarounds, performance, pandas et ligne de commande", badge: "Module 2", desc: "Assertions avant/arrière, drapeaux et Unicode, backtracking catastrophique (ReDoS), grep/sed, .str.extract, PostgreSQL.", file: "Cours/regex/md/1-avance-outils.md" },
@@ -508,6 +512,7 @@ window.COURS = {
       color: "#8b5cf6",
       desc: "Couplage et cohésion, monolithe modulaire vs microservices, couches et hexagonale (ports et adaptateurs), loi de Conway ; synchrone vs asynchrone, idempotence, outbox, saga, résilience, cache, loi de Little, CAP, architectures de service de modèles ML, ADR.",
       tags: ["architecture", "microservices", "hexagonale", "scalabilité", "cache", "MLOps"],
+      aide: "Cours/architecture-logicielle/md/aide.md",
       modules: [
         { id: "monolithe-hexagonale", title: "Monolithe, microservices, couches et hexagonale", badge: "Module 1", desc: "Qualités non fonctionnelles, monolithe distribué, loi de Conway, inversion des dépendances avec typing.Protocol.", file: "Cours/architecture-logicielle/md/0-monolithe-couches-hexagonale.md" },
         { id: "communication-scalabilite", title: "Communication, scalabilité et architectures data/IA", badge: "Module 2", desc: "Événements, idempotence, outbox, retries avec jitter, répartition de charge, cache-aside, loi de Little, inférence batch/en ligne, lambda/kappa, ADR.", file: "Cours/architecture-logicielle/md/1-communication-scalabilite.md" },
@@ -520,6 +525,7 @@ window.COURS = {
       color: "#f97316",
       desc: "HTML sémantique et accessibilité (RGAA, WCAG), cascade et spécificité, modèle de boîte, flexbox, grid, responsive mobile first ; JavaScript moderne comparé à Python, DOM sans XSS, événements et délégation, boucle d'événements, fetch, CORS, GitHub Pages.",
       tags: ["web", "HTML", "CSS", "JavaScript", "accessibilité", "fetch", "GitHub Pages"],
+      aide: "Cours/web/md/aide.md",
       modules: [
         { id: "html-css", title: "HTML sémantique, accessibilité et CSS responsive", badge: "Module 1", desc: "Balises sémantiques, a11y, cascade et spécificité, box-sizing, flexbox vs grid, media queries et unités relatives.", file: "Cours/web/md/0-html-css.md" },
         { id: "javascript-dom-fetch", title: "JavaScript, DOM, fetch et publication", badge: "Module 2", desc: "JS pour pythonistes, textContent vs innerHTML, délégation d'événements, microtâches, fetch et response.ok, CORS, GitHub Pages.", file: "Cours/web/md/1-javascript-dom-fetch.md" },
