@@ -873,6 +873,30 @@ window.COURS = {
         { id: "protocoles-mqtt-edge", title: "Protocoles (I²C, SPI, UART, MQTT) et IA embarquée", badge: "Module 2", desc: "Temps UART et I²C, balayage d'adresses, filtre de sujets MQTT testé, QoS, Mirai et CRA, chaîne IoT, détection d'anomalies en périphérie, TinyML, ruches connectées.", file: "Cours/embarque/md/1-protocoles-mqtt-edge-ai.md" },
       ],
     },
+    {
+      code: "VULGA",
+      name: "Vulgarisation & communication",
+      emoji: "🗣️",
+      color: "#e11d48",
+      desc: "Malédiction du savoir, analyse du public, message clé et pyramide inversée (SCQA), simplifier sans trahir, incertitude en fréquences naturelles, analogies utiles et trompeuses ; présenter à un décideur (options chiffrées, BLUF), résumé exécutif, e-mails efficaces, rapports techniques lisibles.",
+      tags: ["communication", "vulgarisation", "décideurs", "écriture", "incertitude", "soft skills"],
+      modules: [
+        { id: "public-analogies", title: "Public, simplification, incertitude et analogies", badge: "Module 1", desc: "Tapoteurs et auditeurs, quatre questions sur le public, pyramide inversée, ce qu'on peut omettre, test « fiable à 90 % » en fréquences naturelles, analogies et anthropomorphisme.", file: "Cours/vulgarisation/md/0-public-simplifier-analogies.md" },
+        { id: "decideurs-ecrit", title: "Présenter à un décideur, écrire un e-mail et un rapport", badge: "Module 2", desc: "Recommandation, options et retour sur investissement, BLUF, résumé d'une page, e-mail qui obtient une réponse, structure de rapport, analyseur de phrases longues et de jargon.", file: "Cours/vulgarisation/md/1-decideurs-ecrit.md" },
+      ],
+    },
+    {
+      code: "STORY",
+      name: "Data storytelling & dataviz",
+      emoji: "📊",
+      color: "#7c3aed",
+      desc: "Explorer contre expliquer, grande idée, arc narratif et storyboard en titres-phrases, choix du graphique selon le message, hiérarchie de Cleveland et McGill, graphique explicatif avec matplotlib ; attributs préattentifs, palettes, désencombrement, tableaux de bord orientés décision, graphiques trompeurs, facteur de mensonge, paradoxe de Simpson.",
+      tags: ["dataviz", "storytelling", "matplotlib", "tableaux de bord", "couleur", "soft skills"],
+      modules: [
+        { id: "recit-graphique", title: "Structurer une histoire et choisir le bon graphique", badge: "Module 1", desc: "99 pierres et une pépite, grande idée, contexte-tension-résolution-action, tableau message → graphique, du graphique par défaut au graphique qui parle, storyboard d'une analyse de churn.", file: "Cours/storytelling/md/0-recit-choisir-graphique.md" },
+        { id: "design-pieges", title: "Couleurs, hiérarchie, tableaux de bord et pièges", badge: "Module 2", desc: "Une couleur d'accent, Gestalt, palettes séquentielles/divergentes/qualitatives, KPI contextualisés et indicateurs de vanité, axe tronqué (facteur 41), calculs rénaux et paradoxe de Simpson.", file: "Cours/storytelling/md/1-design-dashboards-pieges.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",

@@ -64,6 +64,8 @@
 - 🔩 [[Cours/monter-pc/Index Monter un PC|Choisir & monter un PC]] — Besoin et budget, équilibre, compatibilités vérifiées, montage, premier démarrage, UEFI, pilotes, tests de stabilité.
 - 🧰 [[Cours/maintenance/Index Diagnostic & réparation|Diagnostic, entretien & réparation]] — Méthode, outils, pannes typiques, journal de capteurs, entretien, réparation, effacement sécurisé, fin de vie, empreinte.
 - 📟 [[Cours/embarque/Index Embarqué & IoT|Électronique, embarqué & IoT]] — Loi d'Ohm, microcontrôleurs et Raspberry Pi, GPIO, CAN, PWM, I²C/SPI/UART, MQTT, chaîne IoT, IA embarquée.
+- 🗣️ [[Cours/vulgarisation/Index Vulgarisation|Vulgarisation & communication]] — Public, message clé, simplifier sans trahir, fréquences naturelles, analogies, décideurs, e-mails, rapports.
+- 📊 [[Cours/storytelling/Index Storytelling|Data storytelling & dataviz]] — Grande idée, récit, choix du graphique, couleur et désencombrement, tableaux de bord, graphiques trompeurs, Simpson.
 
 ## Modèles
 
