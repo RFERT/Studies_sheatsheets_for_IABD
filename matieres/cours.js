@@ -933,6 +933,18 @@ window.COURS = {
         { id: "presenter-faux-amis", title: "Présenter à l'oral, faux-amis et erreurs fréquentes", badge: "Module 2", desc: "Phrases de transition, décrire un graphique, nombres et points de pourcentage, questions et réunions, prononciation du jargon, faux-amis, indénombrables, correcteur de franglais en Python.", file: "Cours/anglais-technique/md/1-presenter-faux-amis.md" },
       ],
     },
+    {
+      code: "ORAL",
+      name: "Soutenance & prise de parole",
+      emoji: "🎤",
+      color: "#be185d",
+      desc: "Ce que le jury évalue, message clé, plan type (projet, alternance, mémoire), budget de temps et repères, diapositives lisibles (titres-assertions, police, contraste WCAG calculé, schémas, code, annexes) ; démo robuste et vérifications automatiques, répétition, trac, tenir le temps, méthode de réponse aux questions du jury, confidentialité et visioconférence.",
+      tags: ["soutenance", "présentation", "slides", "démo", "stress", "jury", "soft skills"],
+      modules: [
+        { id: "structure-slides", title: "Structurer une présentation et concevoir des slides lisibles", badge: "Module 1", desc: "Critères du jury, message clé, plan type et variantes, budget de temps en Python, titre-assertion, une idée par diapositive, contraste WCAG calculé, schémas, code, graphiques, diapositives de secours.", file: "Cours/soutenance/md/0-structure-slides.md" },
+        { id: "demo-stress-jury", title: "Démo en direct, stress, temps et questions du jury", badge: "Module 2", desc: "Risques et parades de la démo, script de vérification avant démo, répétitions, gestion du trac, parties compressibles, méthode de réponse, types de questions, ne pas savoir, confidentialité, visioconférence.", file: "Cours/soutenance/md/1-demo-stress-jury.md" },
+      ],
+    },
     // Matières codées sur-mesure : seule l'antisèche est générée depuis le Markdown.
     {
       code: "MATH",

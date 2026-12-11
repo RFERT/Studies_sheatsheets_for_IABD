@@ -69,6 +69,7 @@
 - 🎯 [[Cours/entretiens/Index Entretiens|Préparation aux entretiens]] — CV, LinkedIn, STAR, live coding, SQL de fenêtrage, étude de cas ML, négociation, questions à poser.
 - 💼 [[Cours/portfolio/Index Portfolio|Portfolio & projets perso]] — Choix des projets, dépôt professionnel, README, notebooks, GitHub Pages, Spaces Gradio, pitch de projet.
 - 🇬🇧 [[Cours/anglais-technique/Index Anglais technique|Anglais technique]] — Vocabulaire, lire une doc et un article, écrire issue/PR/commit/e-mail, présenter, nombres, prononciation, faux-amis.
+- 🎤 [[Cours/soutenance/Index Soutenance|Soutenance & prise de parole]] — Message clé, plan, temps, slides lisibles et contraste, démo robuste, trac, questions du jury.
 
 ## Modèles
 
