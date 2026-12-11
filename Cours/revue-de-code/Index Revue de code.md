@@ -17,4 +17,4 @@ Retour : [[Cours/Index général|Index général des cours]]
 
 ## Antisèches et notes annexes
 
-- (antisèche à venir)
+- [[Cours/revue-de-code/md/aide|Antisèche Revue de code & collaboration]]

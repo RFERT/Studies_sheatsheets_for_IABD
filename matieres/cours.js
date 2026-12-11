@@ -616,6 +616,7 @@ window.COURS = {
       color: "#a855f7",
       desc: "Patterns du Gang of Four adaptés à Python : Factory avec registre, Builder et interface fluide, Singleton (et pourquoi l'éviter), Adapter, Decorator et décorateurs Python, Facade ; Strategy, Observer (callbacks), Command (annulation, migrations), Template Method, Iterator, injection de dépendances, anti-patterns.",
       tags: ["design patterns", "conception", "Python", "injection de dépendances", "anti-patterns"],
+      aide: "Cours/design-patterns/md/aide.md",
       modules: [
         { id: "creation-structure", title: "Création et structure", badge: "Module 1", desc: "Fabrique à registre, builder fluide, singleton = module, adaptateur (XGBClassifier), décorateur avec functools.wraps, façade (Pipeline).", file: "Cours/design-patterns/md/0-creation-structure.md" },
         { id: "comportement-injection", title: "Comportement, injection de dépendances et anti-patterns", badge: "Module 2", desc: "Stratégies d'imputation, arrêt précoce par observateur, commandes annulables, générateurs, horloge injectée, God object, marteau doré, patternite.", file: "Cours/design-patterns/md/1-comportement-injection-antipatterns.md" },
@@ -628,6 +629,7 @@ window.COURS = {
       color: "#14b8a6",
       desc: "Objectifs réels de la revue, PR petites et bien décrites, checklist de relecture (dont pièges data/ML), Conventional Comments ; messages de commit, Conventional Commits et SemVer, trunk-based vs GitFlow, squash merge, EditorConfig, pre-commit, CI requise, rulesets, CODEOWNERS, Dependabot.",
       tags: ["revue de code", "pull request", "Git", "Conventional Commits", "CI", "collaboration"],
+      aide: "Cours/revue-de-code/md/aide.md",
       modules: [
         { id: "objectifs-pr", title: "Objectifs, pull requests et commentaires", badge: "Module 1", desc: "Standard de Google, taille des PR, description pourquoi/quoi/comment vérifier, fuite de données en revue, Conventional Comments.", file: "Cours/revue-de-code/md/0-objectifs-pr-commentaires.md" },
         { id: "conventions-automatisation", title: "Conventions d'équipe et automatisation", badge: "Module 2", desc: "Commits conventionnels et calcul de version, stratégies de branches et de fusion, hook commit-msg, rulesets, CODEOWNERS, Dependabot.", file: "Cours/revue-de-code/md/1-conventions-automatisation.md" },
@@ -640,6 +642,7 @@ window.COURS = {
       color: "#0ea5e9",
       desc: "Diátaxis, README qui permet de démarrer, docstrings Google/NumPy avec doctest, Sphinx et MkDocs Material + mkdocstrings, docs-as-code ; diagrammes Mermaid, modèle C4, ADR, OpenAPI avec FastAPI, contrats d'API, CHANGELOG et CONTRIBUTING.",
       tags: ["documentation", "README", "docstrings", "MkDocs", "Mermaid", "ADR", "OpenAPI"],
+      aide: "Cours/documentation/md/aide.md",
       modules: [
         { id: "readme-docstrings", title: "README, docstrings et documentation générée", badge: "Module 1", desc: "Quatre types de documentation, README copiable, docstrings comme contrat, doctest en CI, mkdocs.yml, publication.", file: "Cours/documentation/md/0-readme-docstrings-generation.md" },
         { id: "schemas-adr-api", title: "Schémas Mermaid, ADR et documentation d'API", badge: "Module 2", desc: "Flowchart, séquence, entité-association, C4, ADR jamais réécrits, OpenAPI riche avec Field et responses, Keep a Changelog.", file: "Cours/documentation/md/1-schemas-adr-api.md" },
@@ -652,6 +655,7 @@ window.COURS = {
       color: "#6366f1",
       desc: "Raccourcis VS Code, multi-curseur, réglages d'espace de travail, launch.json avec debugpy, WSL, Remote SSH, Dev Containers, terminal efficace (historique, alias, fzf, ripgrep) ; venv, pip-tools, uv, conda-forge, fichiers de verrouillage, variables d'environnement, secrets et rotation, dotfiles.",
       tags: ["VS Code", "terminal", "uv", "environnements virtuels", "secrets", "dotfiles"],
+      aide: "Cours/environnement-dev/md/aide.md",
       modules: [
         { id: "vscode-terminal", title: "VS Code, débogueur intégré et terminal efficace", badge: "Module 1", desc: "F2, Ctrl+Shift+P, multi-curseur, .vscode/settings.json, launch.json (module, envFile), devcontainer.json, alias, fzf, ripgrep.", file: "Cours/environnement-dev/md/0-vscode-debogueur-terminal.md" },
         { id: "environnements-secrets", title: "Environnements Python, secrets et dotfiles", badge: "Module 2", desc: "Déclaré vs verrouillé, uv add/sync/run, conda-forge et licence Anaconda, configuration par l'environnement, révoquer un secret, chezmoi, winget.", file: "Cours/environnement-dev/md/1-environnements-secrets-dotfiles.md" },
@@ -664,6 +668,7 @@ window.COURS = {
       color: "#f43f5e",
       desc: "Besoins fonctionnels et non fonctionnels, cas d'utilisation (include, extend, description textuelle), diagrammes de classes (multiplicités, composition, héritage) et traduction en Python ; diagrammes de séquence et d'activité, MCD/MLD, règles de passage, héritage en base, normalisation, PlantUML.",
       tags: ["UML", "modélisation", "diagramme de classes", "Merise", "SQL", "conception"],
+      aide: "Cours/uml/md/aide.md",
       modules: [
         { id: "cas-utilisation-classes", title: "Besoins, cas d'utilisation et diagrammes de classes", badge: "Module 1", desc: "Besoins vérifiables, include vs extend, scénarios alternatifs, associations et multiplicités, agrégation vs composition, dataclasses.", file: "Cours/uml/md/0-cas-utilisation-classes.md" },
         { id: "sequence-donnees", title: "Séquence, activité et du modèle au schéma de données", badge: "Module 2", desc: "Messages synchrones et asynchrones, fragments, fork/join, Merise vs UML, règles de passage, trois stratégies d'héritage, contraintes SQLite, 3NF.", file: "Cours/uml/md/1-sequence-activite-donnees.md" },
@@ -676,6 +681,7 @@ window.COURS = {
       color: "#dc2626",
       desc: "Triade CIA, surface d'attaque, modèle de menace STRIDE, MITRE ATT&CK, pare-feu à états (ufw, nftables), VPN WireGuard et bastions, segmentation et zero trust ; durcissement Linux (SSH, fail2ban, Lynis), cadre légal (art. 323-1), phases d'un test d'intrusion, CVSS, CTF et plateformes d'entraînement.",
       tags: ["cybersécurité", "pare-feu", "STRIDE", "durcissement", "pentest", "CTF"],
+      aide: "Cours/cybersecurite/md/aide.md",
       modules: [
         { id: "menace-parefeu", title: "Surface d'attaque, modèle de menace, pare-feu, VPN et segmentation", badge: "Module 1", desc: "CIA, moindre privilège, défense en profondeur, STRIDE appliqué à une API, ordre des règles, ufw/nftables, Docker et le pare-feu, WireGuard, DMZ, zero trust.", file: "Cours/cybersecurite/md/0-menace-parefeu-segmentation.md" },
         { id: "durcissement-pentest", title: "Durcissement Linux, test d'intrusion et CTF", badge: "Module 2", desc: "sshd_config, fail2ban et détection de force brute, Lynis, article 323-1, convention de test, phases et rapport, CVSS 4.0, Root-Me, PortSwigger, laboratoire isolé.", file: "Cours/cybersecurite/md/1-durcissement-pentest-ctf.md" },
