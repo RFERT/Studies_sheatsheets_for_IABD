@@ -17,4 +17,4 @@ Retour : [[Cours/Index général|Index général des cours]]
 
 ## Antisèches et notes annexes
 
-- (antisèche à venir)
+- [[Cours/monter-pc/md/aide|Antisèche Choisir & monter un PC]]

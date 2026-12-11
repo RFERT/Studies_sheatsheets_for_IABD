@@ -16,4 +16,4 @@ Retour : [[Cours/Index général|Index général des cours]]
 
 ## Antisèches et notes annexes
 
-- (antisèche à venir)
+- [[Cours/smartphone/md/aide|Antisèche Le smartphone de l'intérieur]]

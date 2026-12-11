@@ -850,6 +850,7 @@ window.COURS = {
       color: "#f97316",
       desc: "Anatomie et carte mère empilée, SoC (CPU hybride, GPU, NPU, ISP, DSP, modem), téléphonie (cellules, bandes, 4G/5G, VoLTE, SIM/eSIM), GNSS et trilatération, A-GPS ; capteurs MEMS et podomètre, caméras et photographie computationnelle (empilement, HDR, nuit), biométrie et taux d'erreur, haptique et micros, IP68, réparabilité.",
       tags: ["matériel", "smartphone", "SoC", "5G", "GNSS", "capteurs"],
+      aide: "Cours/smartphone/md/aide.md",
       modules: [
         { id: "anatomie-localisation", title: "Anatomie, SoC, téléphonie et localisation", badge: "Module 1", desc: "Vue éclatée, blocs d'un SoC et fabricants, bandes basses et hautes, 2G à 5G SA, eSIM et IMEI, trilatération par moindres carrés, A-GPS, double fréquence.", file: "Cours/smartphone/md/0-anatomie-soc-telephonie-localisation.md" },
         { id: "capteurs-cameras", title: "Capteurs, caméras, biométrie, audio et robustesse", badge: "Module 2", desc: "Podomètre sur signal bruité, binning et périscope, empilement et RSB en √N, Face ID et compromis de seuil, LRA et beamforming, IP68, étiquette européenne 2025.", file: "Cours/smartphone/md/1-capteurs-cameras-biometrie.md" },
@@ -862,6 +863,7 @@ window.COURS = {
       color: "#64748b",
       desc: "Enveloppe thermique et performance soutenue, plates-formes Intel Core Ultra, AMD Ryzen AI, Apple M et Snapdragon X (émulation, pilotes ARM64, NPU), graphique hybride Optimus et MUX, mémoire soudée/SO-DIMM/LPCAMM2, SSD M.2 ; budget de puissance et autonomie, rapport de batterie, Windows Hello, charge USB-C et docks, durée de vie et fin de support.",
       tags: ["matériel", "PC portable", "ARM", "autonomie", "graphique hybride", "réparabilité"],
+      aide: "Cours/pc-portable/md/aide.md",
       modules: [
         { id: "plateformes-graphique", title: "Contraintes, plates-formes, graphique hybride et extensibilité", badge: "Module 1", desc: "15 contre 45 W pour une même puce, Rosetta 2 et Prism, NPU Copilot+, Optimus contre MUX, TGP, mémoire soudée, M.2 2230 à 2280, choix d'un portable d'alternance.", file: "Cours/pc-portable/md/0-contraintes-plateformes-graphique.md" },
         { id: "usage-durabilite", title: "Énergie au quotidien, périphériques, ports et durée de vie", badge: "Module 2", desc: "Budget de puissance par scénario, powercfg /batteryreport, Windows Hello IR, chargeur USB-C trop faible, charge limitée à 80 %, fin de Windows 10, diagnostic d'autonomie.", file: "Cours/pc-portable/md/1-usage-energie-durabilite.md" },
@@ -874,6 +876,7 @@ window.COURS = {
       color: "#22c55e",
       desc: "Architectures Android (Linux, HAL, ART) et iOS (XNU), bac à sable (UID, SELinux, signatures), permissions et audit d'un manifeste, cycle de vie, low memory killer, Doze et tâches de fond ; notifications push FCM/APNs, chiffrement et verrouillage, sauvegardes, Treble et Mainline, ADB, root et jailbreak, IA embarquée et quantification.",
       tags: ["mobile", "Android", "iOS", "permissions", "ADB", "IA embarquée"],
+      aide: "Cours/mobile-os/md/aide.md",
       modules: [
         { id: "architecture-permissions", title: "Architecture, bac à sable, permissions, mémoire et énergie", badge: "Module 1", desc: "Couches Android et iOS, un UID par application, permissions à l'exécution et granulaires, audit d'AndroidManifest en Python, jetsam, Doze, WorkManager.", file: "Cours/mobile-os/md/0-architecture-bac-a-sable-permissions.md" },
         { id: "services-ia", title: "Notifications, sécurité, mises à jour, ADB et IA embarquée", badge: "Module 2", desc: "FCM et APNs, chiffrement par fichier, avant le premier déverrouillage, Treble et Mainline, commandes ADB, root, IA locale contre cloud, quantification INT8 mesurée.", file: "Cours/mobile-os/md/1-services-securite-ia-embarquee.md" },
@@ -886,6 +889,7 @@ window.COURS = {
       color: "#78716c",
       desc: "Du besoin (bureautique, data, IA locale, jeu) à la répartition du budget, goulots d'étranglement, vérification des compatibilités automatisée en Python (socket, mémoire, dimensions, alimentation) ; montage pas à pas et électricité statique, premier démarrage et LED de diagnostic, UEFI (XMP/EXPO), pilotes, tests de stabilité et de performance.",
       tags: ["matériel", "montage", "configuration", "compatibilité", "UEFI", "tests"],
+      aide: "Cours/monter-pc/md/aide.md",
       modules: [
         { id: "besoin-compatibilites", title: "Besoin, équilibre et compatibilités", badge: "Module 1", desc: "Priorités par usage, répartition du budget, goulots mesurés, tableau des compatibilités, script qui trouve un ventirad trop haut, configuration data/IA à 2 000 €.", file: "Cours/monter-pc/md/0-besoin-equilibre-compatibilites.md" },
         { id: "montage-tests", title: "Montage, premier démarrage, réglages et tests", badge: "Module 2", desc: "Ordre de montage, ESD, test hors boîtier, entraînement DDR5, LED CPU/DRAM/VGA/BOOT, XMP/EXPO, MemTest86, OCCT, comparaison aux références.", file: "Cours/monter-pc/md/1-montage-demarrage-tests.md" },
@@ -898,6 +902,7 @@ window.COURS = {
       color: "#b45309",
       desc: "Méthode de diagnostic, outils (HWiNFO, CrystalDiskInfo, smartctl, MemTest86, journaux), pannes typiques (surchauffe, mémoire, disque, alimentation, écran, batterie gonflée), analyse d'un journal de capteurs avec pandas ; entretien, réparation d'un smartphone, effacement sécurisé (NIST SP 800-88), reconditionnement, recyclage D3E, empreinte carbone et durée de vie.",
       tags: ["matériel", "diagnostic", "réparation", "entretien", "effacement", "environnement"],
+      aide: "Cours/maintenance/md/aide.md",
       modules: [
         { id: "methode-pannes", title: "Méthode, outils de surveillance et pannes typiques", badge: "Module 1", desc: "Symptôme, hypothèses classées, isolement, outils et journaux, codes d'arrêt, tableau des pannes, détection de throttling dans un journal lissé, Kernel-Power 41.", file: "Cours/maintenance/md/0-methode-outils-pannes.md" },
         { id: "entretien-fin-de-vie", title: "Entretien, réparation et fin de vie", badge: "Module 2", desc: "Air comprimé et pâte thermique, batterie, écran et port de charge, bonus réparation, NIST SP 800-88 rév. 2, reconditionnement, D3E, empreinte amortie sur la durée de vie.", file: "Cours/maintenance/md/1-entretien-reparation-fin-de-vie.md" },
@@ -910,6 +915,7 @@ window.COURS = {
       color: "#0f766e",
       desc: "Tension, courant, résistance, loi d'Ohm, résistance de LED et pont diviseur, numérique/analogique, CAN et PWM, microcontrôleurs (Arduino, ESP32, Pico) contre Raspberry Pi, GPIO en MicroPython et gpiozero, autonomie sur pile ; I²C, SPI, UART, MQTT (jokers, QoS, testament, TLS), chaîne IoT de bout en bout, détection en périphérie et TinyML.",
       tags: ["matériel", "IoT", "Arduino", "Raspberry Pi", "MQTT", "TinyML"],
+      aide: "Cours/embarque/md/aide.md",
       modules: [
         { id: "electricite-microcontroleurs", title: "Électricité, microcontrôleurs, Arduino et Raspberry Pi", badge: "Module 1", desc: "Résistance de LED normalisée, pont 5 V vers 3,3 V, CAN 12 bits et TMP36, PWM, MCU contre SBC, MicroPython et gpiozero, autonomie d'un ESP32 sur piles.", file: "Cours/embarque/md/0-electricite-microcontroleurs-gpio.md" },
         { id: "protocoles-mqtt-edge", title: "Protocoles (I²C, SPI, UART, MQTT) et IA embarquée", badge: "Module 2", desc: "Temps UART et I²C, balayage d'adresses, filtre de sujets MQTT testé, QoS, Mirai et CRA, chaîne IoT, détection d'anomalies en périphérie, TinyML, ruches connectées.", file: "Cours/embarque/md/1-protocoles-mqtt-edge-ai.md" },

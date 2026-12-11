@@ -16,4 +16,4 @@ Retour : [[Cours/Index général|Index général des cours]]
 
 ## Antisèches et notes annexes
 
-- (antisèche à venir)
+- [[Cours/mobile-os/md/aide|Antisèche Android & iOS : les fonctionnalités internes]]
