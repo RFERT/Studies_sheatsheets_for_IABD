@@ -17,4 +17,4 @@ Retour : [[Cours/Index général|Index général des cours]]
 
 ## Antisèches et notes annexes
 
-- (antisèche à venir)
+- [[Cours/cloud/md/aide|Antisèche Cloud computing (AWS, GCP, Azure)]]

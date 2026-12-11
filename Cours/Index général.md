@@ -45,6 +45,31 @@
 - 📝 [[Cours/documentation/Index Documentation|Documentation technique]] — Diátaxis, README, docstrings et doctest, MkDocs/Sphinx, Mermaid, C4, ADR, OpenAPI, CHANGELOG.
 - ⌨️ [[Cours/environnement-dev/Index Environnement de dev|Environnement de dev & productivité]] — VS Code, débogueur, Dev Containers, terminal, venv/uv/conda, verrouillage, variables d'environnement, secrets, dotfiles.
 - 📐 [[Cours/uml/Index UML|Modélisation & conception (UML)]] — Cas d'utilisation, classes, séquence, activité, du MCD au schéma SQL, héritage en base, normalisation, PlantUML.
+- 🕵️ [[Cours/cybersecurite/Index Cybersécurité|Cybersécurité systèmes & réseaux]] — Menace et STRIDE, pare-feu, VPN, segmentation, zero trust, durcissement Linux, cadre légal du pentest, CVSS, CTF.
+- 🗂️ [[Cours/agile/Index Agile|Gestion de projet Agile]] — Manifeste, cycle en V, Scrum (Guide 2020), Kanban et WIP, user stories INVEST, estimation, prévision Monte-Carlo.
+- 📡 [[Cours/veille/Index Veille|Veille technologique]] — Axes et routine de veille, sources, fiabilité, lecture d'articles en trois passes, RSS et API arXiv, notes, partage.
+- 🧩 [[Cours/architecture-ordinateurs/Index Architecture des ordinateurs|Architecture des ordinateurs]] — Transistors et portes, additionneur, registres, complément à deux, IEEE 754, UTF-8, von Neumann, ISA, assembleur.
+- 🧠 [[Cours/processeur/Index Processeur|Le processeur (CPU) de l'intérieur]] — Cycle d'instruction, IPC, pipeline, prédiction de branchement, caches, multicœur, SIMD, fabrication, Spectre/Meltdown.
+- 🧮 [[Cours/memoire-vive/Index Mémoire vive|La mémoire vive (RAM)]] — DRAM/SRAM, organisation, générations DDR/LPDDR/GDDR/HBM, timings, débit, canaux, mémoire unifiée, ECC, swap.
+- 🔌 [[Cours/carte-mere/Index Carte mère|Carte mère, chipset & bus]] — Anatomie, sockets, VRM, formats, chipset, PCI Express et débits, M.2, contrôleurs intégrés, firmware et pile CMOS.
+- 💾 [[Cours/stockage/Index Stockage|Stockage : HDD, SSD, UFS]] — Disque dur, flash NAND, contrôleur de SSD, interfaces, IOPS/débit/latence, SMART, TBW, RAID, systèmes de fichiers.
+- 🎮 [[Cours/gpu/Index GPU|GPU & accélérateurs pour l'IA]] — CPU vs GPU, pipeline graphique, SM et warps, mémoire partagée, VRAM et LLM, roofline, précisions, NPU/TPU, CUDA, nvidia-smi.
+- 🔋 [[Cours/energie/Index Énergie|Énergie : alimentation, batterie & refroidissement]] — Alimentation et 80 PLUS, batteries lithium-ion, BMS, USB PD, DVFS, veille, TDP et throttling, refroidissement.
+- 📺 [[Cours/ecrans/Index Écrans|Écrans & tactile]] — Pixels et densité, LCD/mini-LED/OLED, Hz et LTPO, couleur et contraste WCAG, HDR, PWM, tactile, chaîne d'affichage.
+- 🔗 [[Cours/connectique/Index Connectique|Ports, connectique & radios]] — USB et USB-C, Thunderbolt, HDMI/DisplayPort, audio, Wi-Fi 6/7 et Shannon, Bluetooth, NFC, UWB, Ethernet.
+- 🛡️ [[Cours/firmware/Index Firmware|Firmware, démarrage & sécurité matérielle]] — Démarrage, UEFI, GPT, Secure Boot, TPM et démarrage mesuré, chiffrement de disque, enclaves, démarrage vérifié, mises à jour.
+- 📱 [[Cours/smartphone/Index Smartphone|Le smartphone de l'intérieur]] — Anatomie, SoC, 4G/5G, SIM/eSIM, GNSS, capteurs MEMS, photographie computationnelle, biométrie, IP68, réparabilité.
+- 💻 [[Cours/pc-portable/Index PC portable|Le PC portable de l'intérieur]] — Contraintes thermiques, plates-formes x86 et ARM, graphique hybride, extensibilité, autonomie, périphériques, durée de vie.
+- 🤖 [[Cours/mobile-os/Index Android & iOS|Android & iOS : les fonctionnalités internes]] — Architectures, bac à sable, permissions, mémoire et Doze, push, chiffrement, mises à jour, ADB, IA sur l'appareil.
+- 🔩 [[Cours/monter-pc/Index Monter un PC|Choisir & monter un PC]] — Besoin et budget, équilibre, compatibilités vérifiées, montage, premier démarrage, UEFI, pilotes, tests de stabilité.
+- 🧰 [[Cours/maintenance/Index Diagnostic & réparation|Diagnostic, entretien & réparation]] — Méthode, outils, pannes typiques, journal de capteurs, entretien, réparation, effacement sécurisé, fin de vie, empreinte.
+- 📟 [[Cours/embarque/Index Embarqué & IoT|Électronique, embarqué & IoT]] — Loi d'Ohm, microcontrôleurs et Raspberry Pi, GPIO, CAN, PWM, I²C/SPI/UART, MQTT, chaîne IoT, IA embarquée.
+- 🗣️ [[Cours/vulgarisation/Index Vulgarisation|Vulgarisation & communication]] — Public, message clé, simplifier sans trahir, fréquences naturelles, analogies, décideurs, e-mails, rapports.
+- 📊 [[Cours/storytelling/Index Storytelling|Data storytelling & dataviz]] — Grande idée, récit, choix du graphique, couleur et désencombrement, tableaux de bord, graphiques trompeurs, Simpson.
+- 🎯 [[Cours/entretiens/Index Entretiens|Préparation aux entretiens]] — CV, LinkedIn, STAR, live coding, SQL de fenêtrage, étude de cas ML, négociation, questions à poser.
+- 💼 [[Cours/portfolio/Index Portfolio|Portfolio & projets perso]] — Choix des projets, dépôt professionnel, README, notebooks, GitHub Pages, Spaces Gradio, pitch de projet.
+- 🇬🇧 [[Cours/anglais-technique/Index Anglais technique|Anglais technique]] — Vocabulaire, lire une doc et un article, écrire issue/PR/commit/e-mail, présenter, nombres, prononciation, faux-amis.
+- 🎤 [[Cours/soutenance/Index Soutenance|Soutenance & prise de parole]] — Message clé, plan, temps, slides lisibles et contraste, démo robuste, trac, questions du jury.
 
 ## Modèles
 
